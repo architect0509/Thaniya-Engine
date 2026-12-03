@@ -29,7 +29,11 @@ const CSHOST={
   /* ---- 게임 세계 연결 (정적 클래스 Hero.main · Dialog · Message · Inventory · SceneManager · UIGroup) ----
      화면마다 자기 세계에 맞게 넘깁니다. 넘기지 않은 기능은 「아직 실행할 수 없습니다」로 알려 줍니다 */
   heroMain:null,       /* (m) → 주인공(Hero) 프록시 또는 null */
-  say:null,            /* (이름, 문장) 대화창 열기 */
+  say:null,            /* (이름, 문장, 초상화) 대화창 열기 */
+  dialogChoice:null,   /* (이름, 질문, 선택지[], 부른 스크립트 csCur) 선택지 대화창 */
+  dialogInfo:null,     /* ('get', 이름) result · resultText · typeSpeed · isTyping / ('set', 'typeSpeed', 값) / ('skip') */
+  lighting:null,       /* ('get'|'set', darkness|enabled|color, 값) 씬 어둠 */
+  staticOf:null,       /* (클래스 이름) → 정적 필드 프록시 또는 null — GameState.day */
   dialogOpen:null,     /* () → 대화창이 열려 있는지 */
   dialogClose:null,    /* () 대화창 닫기 */
   message:null,        /* (문장, 초) 화면 알림 */
@@ -224,7 +228,7 @@ function parseCS(code){
     const type=fm[1].replace(/\s/g,''),name=fm[2],def=fm[3];
     if(def&&/\b(public|private|protected|internal)\s/.test(def)){errs.push({line,msg:'error CS1002: ; expected'});return}
     const has=x=>attrs.find(q=>q.n===x),exposed=(mods.includes('public')||has('SerializeField'))&&!mods.includes('static')&&!mods.includes('const')&&!has('HideInInspector');
-    res.fields.push({type,name,def,exposed,line});
+    res.fields.push({type,name,def,exposed,line,stat:mods.includes('static')||mods.includes('const')});
     if(name===res.cls)errs.push({line,msg:`error CS0542: '${name}': 멤버 이름은 바깥 클래스 이름과 같을 수 없습니다 (클래스 '${res.cls}' 안에 같은 이름의 변수)`});
     if(def&&!mods.includes('static')&&!mods.includes('const')){const dm=/\b(transform|gameObject|GetComponent|this|name|tag|enabled)\b/.exec(def.replace(/"(?:[^"\\]|\\.)*"/g,'""'));
       if(dm)errs.push({line,msg:`error CS0236: 필드 이니셜라이저는 비정적 필드, 메서드 또는 속성 '${dm[1]}'을(를) 참조할 수 없습니다`})}
@@ -411,12 +415,20 @@ function csParser(toks,src){
     if(is('{'))return{t:'lam',ps,body:block(),blk:true,p:t0.p};
     return{t:'lam',ps,body:expr(),blk:false,p:t0.p};
   }
+  /* 제네릭 메서드 인자: Foo<int>( · FromJson<List<int>>( · Dictionary<string,int> 처럼 겹친 것도 (2026-12-03) */
+  function genAt(){
+    if(!is('<'))return null;let d=0,k=0,ga='';
+    for(;k<40;k++){const q=pk(k);if(!q||q.k==='eof')return null;const v=q.v;
+      if(v==='<')d++;else if(v==='>')d--;else if(v==='>>')d-=2;else if(!(q.k==='id'||v===','||v==='['||v===']'||v==='.'||v==='?'))return null;
+      ga+=v;if(d<=0){if(d<0)return null;break}}
+    if(d!==0||!is('(',k+1))return null;
+    return{ga:ga.slice(1,-1),n:k+1};
+  }
   function post(){
     let e=prim();
     for(;;){
       if(is('.')){i++;const n=pk();if(n.k!=='id')throw err('멤버 이름이 필요합니다');i++;
-        if(is('<')&&pk(1).k==='id'&&is('>',2)&&is('(',3)){const ga=pk(1).v;i+=3;e={t:'mem',o:e,n:n.v,ga,p:e.p}}
-        else e={t:'mem',o:e,n:n.v,p:e.p};continue}
+        {const G=genAt();if(G){i+=G.n;e={t:'mem',o:e,n:n.v,ga:G.ga,p:e.p}}else e={t:'mem',o:e,n:n.v,p:e.p}}continue}
       if(is('(')){const t0=toks[i++];e={t:'call',f:e,a:args(),p:e.p==null?t0.p:e.p};continue}
       if(is('[')){i++;const ix=expr();eat(']');e={t:'idx',o:e,i:ix,p:e.p};continue}
       if(is('++')||is('--')){e={t:'post',op:toks[i++].v,e,p:e.p};continue}
@@ -448,7 +460,7 @@ function csParser(toks,src){
       }
       if(CS_KW.has(t.v))throw err(`'${t.v}'을(를) 여기에 쓸 수 없습니다`);
       i++;
-      if(is('<')&&pk(1).k==='id'&&is('>',2)&&is('(',3)){const ga=pk(1).v;i+=3;return{t:'id',n:t.v,ga,p:t.p}}
+      {const G=genAt();if(G){i+=G.n;return{t:'id',n:t.v,ga:G.ga,p:t.p}}}
       return{t:'id',n:t.v,p:t.p};
     }
     throw err(t.k==='eof'?'문장이 끝나지 않았습니다':`예상하지 못한 '${t.v}'`);
@@ -533,6 +545,27 @@ const CsL=(a,ty,arr)=>({__l:1,a,ty:ty||'',arr:!!arr});
 const isCsL=v=>!!v&&v.__l===1;
 const CsD=(ty)=>({__d:1,m:new Map(),ty:ty||''});
 const isCsD=v=>!!v&&v.__d===1;
+/* JsonUtility 변환: C# 값 ↔ JSON (오브젝트 참조 · 프록시는 건너뜀) */
+function csToJ(v){
+  if(v==null||typeof v==='number'||typeof v==='boolean'||typeof v==='string')return v==null?null:v;
+  if(isCsV(v))return v.v3?{x:v.x,y:v.y,z:v.z}:{x:v.x,y:v.y};
+  if(isCsL(v))return v.a.map(csToJ);
+  if(isCsD(v)){const o={};for(const[k,x]of v.m.values())o[csFmt(k)]=csToJ(x);return o}
+  if(typeof v.__rtf==='function'){const rt=v.__rtf(),o={},st=v.__stat||new Set();for(const k of Object.keys(rt.f)){if(st.has(k))continue;const x=rt.f[k];if(x&&(x.__ref||x.__h))continue;o[k]=csToJ(x)}return o}
+  return undefined;
+}
+function csFromJ(j,ty,cur){
+  ty=String(ty||'').replace(/\s/g,'');
+  if(isCsV(cur)||ty==='Vector2'||ty==='Vector3'){const o=j||{};return CsV(o.x,o.y,o.z,ty==='Vector3'||(cur&&cur.v3))}
+  const lm=/^(?:List<(.+)>|(.+)\[\])$/.exec(ty);
+  if(isCsL(cur)||lm){const et=lm?(lm[1]||lm[2]):(cur&&cur.ty)||'';const l=CsL((Array.isArray(j)?j:[]).map(x=>csFromJ(x,et,null)),et,!!(lm&&lm[2])||(cur&&cur.arr));return l}
+  const dm=/^Dictionary<([^,]+),(.+)>$/.exec(ty);
+  if(isCsD(cur)||dm){const kt=dm?dm[1]:'string',vt=dm?dm[2]:'';const d=CsD(dm?dm[1]+','+dm[2]:(cur&&cur.ty)||'');if(j&&typeof j==='object')for(const k of Object.keys(j)){const kk=kt in CS_NUM?+k:k;d.m.set(csKey(kk),[kk,csFromJ(j[k],vt,null)])}return d}
+  if(ty in CS_NUM||typeof cur==='number')return+j||0;
+  if(ty==='bool'||typeof cur==='boolean')return!!j;
+  if(ty==='string'||typeof cur==='string')return j==null?'':String(j);
+  return j;
+}
 /* Dictionary 키: 게임 오브젝트 프록시는 매번 새로 만들어지므로 실제 오브젝트로 비교 */
 const csKey=k=>k&&typeof k==='object'?(k.__o||(isCsV(k)?'v:'+k.x+','+k.y+','+k.z:k)):k;
 const csKV=(k,v)=>csH('KeyValuePair',n=>{if(n==='Key')return k;if(n==='Value')return v;throw csUnsup('KeyValuePair.'+n)});
@@ -914,6 +947,8 @@ function csRefVal(v,T,cx){
 function csIdNoLocal(n,cx){
   const r=csField(n,cx);if(r.ok)return r.v;
   if(Object.prototype.hasOwnProperty.call(CS_STAT,n))return CS_STAT[n];
+  /* 내 스크립트 클래스 이름 → 정적(static) 필드 · 메서드 (GameState.day) */
+  if(typeof CSHOST.staticOf==='function'&&/^[A-Z]/.test(n)){const st=CSHOST.staticOf(n);if(st)return st}
   const o=cx.o;
   if(n==='transform'){if(CSHOST.isUiEl(o))throw csUnsup(n);return CSHOST.trProxy(cx.m,o)}
   if(n==='gameObject'){if(CSHOST.isUiEl(o)&&!CSHOST.uiGo)throw csUnsup(n);return CSHOST.goProxy(cx.m,o)}
@@ -1234,13 +1269,39 @@ const CS_STAT={
   RigidbodyType2D:csH('RigidbodyType2D',n=>{if(n==='Dynamic'||n==='Kinematic'||n==='Static')return n;throw csUnsup('RigidbodyType2D.'+n)}),
   Resources:Object.assign(csH('Resources',null,(n,a)=>{if(n==='Load'){const r=typeof CSHOST.prefabByName==='function'?CSHOST.prefabByName(csFmt(a[0])):null;return r}throw csUnsup('Resources.'+n+'()')}),
     {callG(n,T,a){if(n==='Load'){if(T!=='GameObject')throw csUnsup('Resources.Load<'+T+'>()');return typeof CSHOST.prefabByName==='function'?CSHOST.prefabByName(csFmt(a[0])):null}throw csUnsup('Resources.'+n+'<'+T+'>()')}}),
+  /* JsonUtility: ToJson(this · List · Dictionary · 값) · FromJsonOverwrite(json, this) · FromJson<List<int>>(json) — 저장 · 불러오기 (2026-12-03) */
+  JsonUtility:Object.assign(csH('JsonUtility',null,(n,a)=>{
+    if(n==='ToJson'){const pretty=a.length>1&&!!a[1];return JSON.stringify(csToJ(a[0]),null,pretty?2:0)}
+    if(n==='FromJsonOverwrite'){const t=a[1];if(!t||typeof t.__rtf!=='function')throw new Error('FromJsonOverwrite(json, this) — 두 번째 인자에는 this 나 내 스크립트 컴포넌트를 넣으세요');
+      let j;try{j=JSON.parse(csFmt(a[0]))}catch(e){throw new Error('ArgumentException: JSON 형식이 올바르지 않습니다')}if(!j||typeof j!=='object')return null;
+      const rt=t.__rtf();for(const k of Object.keys(j)){if(!Object.prototype.hasOwnProperty.call(rt.f,k)||(t.__stat&&t.__stat.has(k)))continue;const cur=rt.f[k];if(cur&&cur.__ref)continue;rt.f[k]=csFromJ(j[k],(rt.ty||{})[k],cur)}return null}
+    if(n==='FromJson')throw new Error('FromJson은 형식을 붙여 쓰세요: JsonUtility.FromJson<List<int>>(json) · 내 스크립트 값은 FromJsonOverwrite(json, this)');
+    throw csUnsup('JsonUtility.'+n+'()')}),
+    {callG(n,T,a){if(n!=='FromJson')throw csUnsup('JsonUtility.'+n+'<'+T+'>()');let j;try{j=JSON.parse(csFmt(a[0]))}catch(e){throw new Error('ArgumentException: JSON 형식이 올바르지 않습니다')}
+      if(/^(List|Dictionary)</.test(T)||T in CS_NUM||T==='string'||T==='bool'||T==='Vector2'||T==='Vector3')return csFromJ(j,T,null);
+      throw new Error(`JsonUtility.FromJson<${T}>: 이 엔진은 스크립트 안에 클래스를 여러 개 둘 수 없어요 — 내 스크립트 값은 JsonUtility.FromJsonOverwrite(json, this) 로 불러오세요`)}}),
   Camera:csH('Camera',n=>{if(n==='main'){const m=csCur&&csCur.m,c=m&&CSHOST.startCamera(m);return c?CSHOST.camProxy(m,c):null}throw csUnsup('Camera.'+n)}),
   /* ---- 게임 세계 기능 (CSHOST 의 연결 함수로 동작) ---- */
   Hero:csH('Hero',n=>{if(n==='main'){const m=csCur&&csCur.m;return m?csHook('heroMain','Hero.main')(m):null}throw csUnsup('Hero.'+n)}),
-  Dialog:csH('Dialog',n=>{if(n==='isOpen')return!!csHook('dialogOpen','Dialog.isOpen')();throw csUnsup('Dialog.'+n)},(n,a)=>{
-    if(n==='Show'){csHook('say','Dialog.Show()')(a.length>1?csFmt(a[0]):'',csFmt(a.length>1?a[1]:a[0]));return null}
+  /* 대화창: Show(이름, 대사[, 초상화 스프라이트 이름]) · Choice(이름, 질문, 선택지…) → 고르면 Dialog.result · OnDialogChoice(int)
+     typeSpeed: 한 글자씩 나오는 속도(글자/초, 0 = 한 번에) — RPG 대화 (2026-12-03) */
+  Dialog:csH('Dialog',n=>{
+    if(n==='isOpen')return!!csHook('dialogOpen','Dialog.isOpen')();
+    if(n==='result'||n==='choice'||n==='resultText'||n==='typeSpeed'||n==='isTyping')return csHook('dialogInfo','Dialog.'+n)('get',n);
+    throw csUnsup('Dialog.'+n)},(n,a)=>{
+    if(n==='Show'){csHook('say','Dialog.Show()')(a.length>1?csFmt(a[0]):'',csFmt(a.length>1?a[1]:a[0]),a.length>2&&a[2]!=null?csFmt(a[2]):'');return null}
+    if(n==='Choice'||n==='Ask'){
+      if(a.length<3)throw new Error('Dialog.'+n+'(이름, 질문, 선택지1, 선택지2 …) 처럼 선택지를 하나 이상 넣으세요');
+      let opts=a.slice(2);if(opts.length===1&&opts[0]&&typeof opts[0]==='object'&&isCsL(opts[0]))opts=opts[0].a.slice();
+      opts=opts.map(v=>csFmt(v));if(!opts.length)throw new Error('Dialog.'+n+'()에 선택지가 없습니다');if(opts.length>6)throw new Error('Dialog.'+n+'() 선택지는 6개까지입니다');
+      csHook('dialogChoice','Dialog.'+n+'()')(csFmt(a[0]),csFmt(a[1]),opts,csCur||null);return null}
     if(n==='Close'){csHook('dialogClose','Dialog.Close()')();return null}
-    throw csUnsup('Dialog.'+n+'()')}),
+    if(n==='Skip'){csHook('dialogInfo','Dialog.Skip()')('skip');return null}
+    throw csUnsup('Dialog.'+n+'()')},(n,v)=>{
+    if(n==='typeSpeed'){csHook('dialogInfo','Dialog.typeSpeed 대입')('set',n,Math.max(0,csN(v)));return}
+    throw csUnsup('Dialog.'+n+' 대입')}),
+  /* 씬의 어둠(조명)을 플레이 중에 바꿈 — 낮밤 · 동굴 들어가기 연출. 씬이 바뀌어도 바꾼 값이 이어짐 (2026-12-03) */
+  Lighting:csH('Lighting',n=>csHook('lighting','Lighting.'+n)('get',n),null,(n,v)=>{csHook('lighting','Lighting.'+n+' 대입')('set',n,v)}),
   Message:csH('Message',null,(n,a)=>{if(n==='Show'){csHook('message','Message.Show()')(csFmt(a[0]),a.length>1?Math.max(.1,csN(a[1])):1.6);return null}throw csUnsup('Message.'+n+'()')}),
   Inventory:csH('Inventory',n=>{if(n==='count'||n==='Count'){const inv=csHook('inventory','Inventory')();return inv?Object.keys(inv).length:0}throw csUnsup('Inventory.'+n)},(n,a)=>{
     const inv=csHook('inventory','Inventory.'+n+'()')();if(!inv)return null;const k=a.length?csFmt(a[0]):'',c=a.length>1?Math.round(csN(a[1])):1;
@@ -1320,4 +1381,4 @@ function csPrefsSave(){try{localStorage.setItem(csPrefsK||csPrefsKey(),JSON.stri
 function csPrefsClear(){const k=csPrefsKey();try{localStorage.removeItem(k)}catch(e){}csPrefsD=null}
 /* 연결 함수 꺼내기: 화면이 넘기지 않았으면 「아직 실행할 수 없습니다」 */
 function csHook(k,label){const f=CSHOST[k];if(typeof f!=='function')throw csUnsup(label);return f}
-function csThis(cx){return{__h:cx.s.name,__o:cx.o,name:cx.o.name,get:n=>csIdNoLocal(n,cx),set:(n,v)=>csSetField(n,v,cx),call:(n,a)=>{if(cx.pr.r.methods[n])return csCallUser(cx,n,a);throw csUnsup(n+'()')}}}
+function csThis(cx){return{__h:cx.s.name,__o:cx.o,__rtf:()=>cx.rt,__stat:new Set((cx.pr&&cx.pr.r.fields||[]).filter(f=>f.stat).map(f=>f.name)),name:cx.o.name,get:n=>csIdNoLocal(n,cx),set:(n,v)=>csSetField(n,v,cx),call:(n,a)=>{if(cx.pr.r.methods[n])return csCallUser(cx,n,a);throw csUnsup(n+'()')}}}

@@ -4,9 +4,12 @@
    · 나중에 스크립트가 넣는 <style>(타임라인 · 비주얼 스크립트 · 투어 …)도 지켜보다가 같이 바꾼다
    · 1px 이하(테두리 · 머리카락 선) · @media 조건 · url(…) 안은 그대로 둔다
    · CSS zoom을 쓰지 않으므로 getBoundingClientRect · 마우스 좌표 · 캔버스 계산은 그대로 맞는다
-   배율은 설정(thaniya.settings.v1.y 의 uiScale, %)에 저장된다. 기본 90% (예전 기본값 80%로 저장된 설정은 90%로 봄 · uiScaleV 2). */
+   배율은 설정(thaniya.settings.v1.y 의 uiScale, %)에 저장된다. 기본 90% (터치 화면은 100%) (예전 기본값 80%로 저장된 설정은 90%로 봄 · uiScaleV 2). */
 (function(){
-  var KEY='thaniya.settings.v1.y',DEF=90,MIN=60,MAX=130;
+  var KEY='thaniya.settings.v1.y',MIN=60,MAX=130;
+  /* 터치 화면(휴대폰 · 태블릿)은 손가락으로 누르기 쉽게 기본 100% (2026-12-03) */
+  var TOUCH=false;try{TOUCH=matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches}catch(e){}
+  var DEF=TOUCH?100:90;
   var pct=DEF;
   try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&+v.uiScale>=MIN&&+v.uiScale<=MAX)pct=(v.uiScaleV!==2&&Math.round(+v.uiScale)===80)?DEF:Math.round(+v.uiScale)}catch(e){}
   var orig=new WeakMap(),busy=false;

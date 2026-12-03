@@ -863,7 +863,9 @@ const UI0={libW:200,sideW:260,flip:false};
 let UI=Object.assign({},UI0);try{const v=JSON.parse(localStorage.getItem(UIK)||'null');if(v&&typeof v==='object'){if(+v.libW>=140&&+v.libW<=460)UI.libW=+v.libW;if(+v.sideW>=180&&+v.sideW<=520)UI.sideW=+v.sideW;UI.flip=!!v.flip}}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 const BOX=document.getElementById('vsBox');
-const E={gid:null,path:[],sel:new Set(),selK:null,view:{},undo:[],redo:[],lib:true,side:true,libQ:'',libOpen:{},dbg:null,addAt:null,wire:null};
+/* 휴대폰(좁은 화면)에서는 노드 목록 · 속성 패널을 닫은 채 시작 → 그래프가 먼저 보임 (위 막대 버튼으로 서랍처럼 연다) */
+const VS_NARROW=(()=>{try{return matchMedia('(max-width:900px),(max-height:500px) and (pointer:coarse)').matches}catch(e){return false}})();
+const E={gid:null,path:[],sel:new Set(),selK:null,view:{},undo:[],redo:[],lib:!VS_NARROW,side:!VS_NARROW,libQ:'',libOpen:{},dbg:null,addAt:null,wire:null};
 /* path = [{t:'node'|'state', id}] — 루트 그래프에서 안쪽으로 들어간 길 */
 function rootG(){return E.gid?gOf(E.gid):null}
 function curG(){let g=rootG();if(!g)return null;const ok=[];for(const s of E.path){let nx=null;if(s.t==='node'&&g.kind==='flow'){const n=g.nodes.find(q=>q.id===s.id);nx=n&&n.sub}else if(s.t==='state'&&g.kind==='state'){const st=g.states.find(q=>q.id===s.id);nx=st&&st.g}if(!nx)break;ok.push(s);g=nx}if(ok.length!==E.path.length)E.path=ok;return g}
