@@ -1920,6 +1920,12 @@ html.is-playing .panel[data-id="insp"] .pbody::before{content:"▶ 플레이 중
 .awfr{width:58px!important;text-align:center;font-family:var(--f-mono)}
 .awfps{display:inline-flex;align-items:center;gap:5px;color:var(--mute)}.awfps input{width:50px}
 .awlen{font-size:11px;color:var(--mute);font-family:var(--f-mono)}
+.gmdl .gth{position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(120,170,255,.18),rgba(20,22,28,.6))}
+.gmdl .mdth{width:100%;height:100%;object-fit:contain;display:block}.mdic{display:flex;align-items:center;justify-content:center;width:100%;height:100%}.mdic .ic{width:42%;height:42%;color:#9ec3ff}
+.mdrow .mdth{border-radius:4px;flex:none;object-fit:contain;background:#1c1f26}.mddet .mdth{border-radius:6px;flex:none;object-fit:contain;background:#1c1f26}
+.mddet .ahead{align-items:center;gap:8px}.mddet .mdan{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}.mddet .mdan i{font-style:normal;font:500 10px var(--f-mono);padding:0 5px;border-radius:999px;background:rgba(120,170,255,.16);color:#bcd5ff}
+.mdhelp{margin:6px 0 10px;padding-left:20px;line-height:1.7}.mdhelp li{margin:2px 0}
+.mdinsp{display:flex;align-items:center;gap:8px;margin:2px 0 6px;padding:5px 6px;border-radius:7px;background:rgba(255,255,255,.04)}.mdinsp .mdth{border-radius:6px;background:#1c1f26;object-fit:contain}.mdinsp small{color:var(--fg2,#aaa);font-size:11px;line-height:1.4}
 .gaud .gth{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(124,108,240,.28),rgba(42,179,198,.18))}
 .gaud .auic .ic{width:42%;height:42%;color:#c9c2ff}.gaud .auic{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
 .gaud .aupl{position:absolute;right:4px;bottom:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center}
@@ -2108,6 +2114,11 @@ body.popbody .pcol{display:none}
   input[type=range]{min-height:28px}
   button,a,select,input,label,summary,[role=button]{touch-action:manipulation}
 }
+html.game-mode body{background:#000}html.game-mode #edLoad,html.game-mode #prjLoad{display:none!important}
+html.game-mode .play .pbar .exit,html.game-mode .play .pbar .pmode{display:none!important}
+html.game-mode .play .help{opacity:.55}
+#gameBoot{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0b0c10;color:#eceef3;font:600 18px system-ui,sans-serif;cursor:pointer}#gameBoot small{font-weight:400;font-size:12px;color:#8b90a3}
+#gameEnd{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:rgba(5,6,10,.82);color:#eceef3;font:15px system-ui,sans-serif;text-align:center}#gameEnd b{font-size:22px}#gameEnd button{margin-top:10px;padding:9px 22px;border-radius:10px;border:0;background:#e9bd0c;color:#1a1400;font:600 15px system-ui;cursor:pointer}
 </style><script>if(window.UIScale)UIScale.refresh()</script>
 
 <div class="app" id="app">
@@ -2222,7 +2233,7 @@ body.popbody .pcol{display:none}
 <div id="floatLayer"></div>
 <div id="dropLine"></div>
 <div class="menu" id="menu" hidden></div>
-<input type="file" id="aFile" accept="image/png,.png,audio/*,.mid,.midi,.mp3,.wav,.ogg,.oga,.m4a,.aac,.flac,.webm,.opus,.ttf,.otf,.woff,.woff2" multiple hidden>
+<input type="file" id="aFile" accept="image/png,.png,.glb,.gltf,.obj,.mtl,.stl,.ply,.bin,.blend,.fbx,.jpg,.jpeg,model/gltf-binary,audio/*,.mid,.midi,.mp3,.wav,.ogg,.oga,.m4a,.aac,.flac,.webm,.opus,.ttf,.otf,.woff,.woff2" multiple hidden>
 
 <div id="panelStore" hidden>
   <section class="panel" data-id="hier">
@@ -2351,16 +2362,19 @@ body.popbody .pcol{display:none}
 
 <script>try{EDLOAD.set(.1,'엔진 모듈 불러오는 중')}catch(e){}</script>
 <script src="js/engine/volume-fx.js?v=20261126b"></script>
-<script src="js/engine/render3d.js?v=20261126b"></script>
+<script src="js/engine/render3d.js?v=20261207n"></script>
+<script src="js/engine/model3d.js?v=20261207p"></script>
 <script src="js/engine/particles.js?v=20261126b"></script>
-<script src="js/engine/script-engine.js?v=20261203m"></script>
-<script src="js/engine/script-editor.js?v=20261203m"></script>
+<script src="js/engine/script-engine.js?v=20261207a"></script>
+<script src="js/engine/script-editor.js?v=20261207h"></script>
 <script src="js/engine/anim-editor.js?v=20261126b"></script>
 <script src="js/engine/timeline.js?v=20261126b"></script>
 <script src="js/engine/ui-builder.js?v=20261126b"></script>
 <script src="js/engine/visual-script.js?v=20261203m"></script>
 <script src="examples/examples.js?v=20261126a"></script>
-<script src="js/engine/tour.js?v=20261126b"></script>
+<script src="js/engine/tour.js?v=20261207a"></script>
+<script src="js/engine/motion3d.js?v=20261207b"></script>
+<script src="js/engine/exporter.js?v=20261207m"></script>
 <script>try{EDLOAD.set(.2,'편집기 준비 중')}catch(e){}</script>
 <script>
 (()=>{
@@ -2415,14 +2429,18 @@ const PRJ_IDX='thaniya.projects.v1';
 const LEARN_EMBED=PRJ_Q.get('learn')==='1'&&window.parent!==window;
 if(LEARN_EMBED)document.documentElement.classList.add('learn-embed');
 /* 학습 › 예제 열기: edit.html?ex=<예제 id> — 임시 작업 공간(자동 저장 안 함), 저장을 눌러야 새 내 프로젝트가 됨 */
-const EX_ID=(PRJ_Q.get('ex')||'').replace(/[^\w-]/g,'').slice(0,40),EXAMPLE=!!EX_ID&&!LEARN_EMBED;
+/* 내보낸 HTML 게임(index.html + game/game.js): window.THANIYA_GAME 이 있으면 편집기를 숨기고 그 게임만 바로 실행 (예제 열기와 같은 임시 작업 공간) */
+const GAME_MODE=!!(window.THANIYA_GAME&&typeof window.THANIYA_GAME==='object'&&window.THANIYA_GAME.maps);
+const GAME_SLUG=GAME_MODE?String(window.THANIYA_GAME.slug||window.THANIYA_GAME.name||'game').replace(/[^\w-]/g,'').slice(0,40)||'game':'';
+if(GAME_MODE)document.documentElement.classList.add('game-mode');
+const EX_ID=GAME_MODE?'thaniya-game':(PRJ_Q.get('ex')||'').replace(/[^\w-]/g,'').slice(0,40),EXAMPLE=GAME_MODE||!!EX_ID&&!LEARN_EMBED;
 /* 에셋(이미지 · 오디오 · 글꼴)은 프로젝트마다 따로: IndexedDB 레코드 키 = 「프로젝트id::에셋id」 (aid = 원래 id, pj = 프로젝트)
    · 예전(프로젝트 구분 없던) 레코드는 그 프로젝트를 처음 열 때 한 번 복사해 옴 (새 프로젝트 · 학습 실습장은 가져오지 않음)
    · 기본 에셋 넣기 기록(버전 · 지운 목록)도 프로젝트마다 */
-const ASCOPE=LEARN_EMBED?'learnlab':EXAMPLE?'example':PRJ_ID;
+const ASCOPE=GAME_MODE?'game-'+GAME_SLUG:LEARN_EMBED?'learnlab':EXAMPLE?'example':PRJ_ID;
 const askey=id=>ASCOPE+'::'+id;
 const ascoped=r=>Object.assign(r,{aid:r.id,id:askey(r.id),pj:ASCOPE});
-const KEY=LEARN_EMBED?'thaniya.learnlab.pj':EXAMPLE?'thaniya.example.pj':PRJ_ID==='default'?'dungeon-map-maker.v2':'thaniya.pj.'+PRJ_ID, LKEY=LEARN_EMBED?'thaniya.learnlab.layout':'dungeon-map-maker.layout.v2';
+const KEY=GAME_MODE?'thaniya.game.'+GAME_SLUG:LEARN_EMBED?'thaniya.learnlab.pj':EXAMPLE?'thaniya.example.pj':PRJ_ID==='default'?'dungeon-map-maker.v2':'thaniya.pj.'+PRJ_ID, LKEY=LEARN_EMBED?'thaniya.learnlab.layout':'dungeon-map-maker.layout.v2';
 /* 스크립트 미리보기 · 복사/붙여넣기 상태 */
 let palScript=null,hClip=null,pClip=null,clipCtx='hier',pasteQ=0;
 const TYPES={
@@ -2705,6 +2723,7 @@ let lastImported=null;
 async function importFiles(files){
   {const mi=[...files].filter(isMidiFile);if(mi.length){files=[...files].filter(f=>!isMidiFile(f));openMidiInMusic(mi[0]);if(mi.length>1)toast(_t('MIDI 파일은 한 번에 하나씩 열 수 있어요'));if(!files.length)return}}
   {const au=[...files].filter(isAudFile);if(au.length){files=[...files].filter(f=>!isAudFile(f));importAudio(au);if(!files.length)return}}
+  {const md=[...files].filter(isModelFile);if(md.length){const sd=M3D.sideFiles([...files]),used=await sd.refs();const mine=[...files].filter(f=>isModelFile(f)||used.has(f)||MDL_SIDE.test(f.name||''));files=[...files].filter(f=>!mine.includes(f));importModels(mine);if(!files.length)return}}
   {const fo=[...files].filter(isFontFile);if(fo.length){files=[...files].filter(f=>!isFontFile(f));importFonts(fo);if(!files.length)return}}
   let ok=0,last=null;
   for(const f of files){
@@ -2755,6 +2774,7 @@ async function loadSavedAssets(){
       li++;try{EDLOAD.set(.32+.5*li/Math.max(1,LN),'에셋 불러오는 중',li+' / '+LN)}catch(e){}
       if(r&&r.kind==='audio'){if(!audios.some(x=>x.id===r.id))audios.push(r);continue}
       if(r&&r.kind==='font'){if(!fonts.some(x=>x.id===r.id)){fonts.push(r);fntLoad(r)}continue}
+      if(r&&r.kind==='model'){if(!models.some(x=>x.id===r.id))models.push(r);continue}
       if(byId.has(r.id))continue;
       try{const img=await loadImg(r.src);const a=Object.assign({},r,{img,w:img.naturalWidth,h:img.naturalHeight,saved:true});reindexAsset(a);assets.push(a);P.nextN=Math.max(P.nextN,a.n+1)}catch(e){}
     }
@@ -4123,7 +4143,7 @@ function render(){
   g.fillStyle=bgOf(m);g.fillRect(x0*TS,y0*TS,(x1-x0+1)*TS,(y1-y0+1)*TS);
   /* 3D 씬: 궤도 카메라로 3D를 그림 (UI 레이어를 편집할 때는 UI 캔버스만) */
   if(is3D(m)&&!isTmLayer(layerSel)){if(layerSel!=='ui'&&r3ok()){try{s3Draw(g,w,h,dpr,m,PL)}catch(e){console.error(e)}return}
-    if(layerSel!=='ui'){g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#e9bd0c';g.font='13px sans-serif';g.textAlign='center';g.fillText(_t('이 브라우저는 WebGL2를 지원하지 않아 3D 화면을 그릴 수 없다'),w/2,h/2);return}
+    if(layerSel!=='ui'){g.setTransform(dpr,0,0,dpr,0,0);r3Msg(g,w/2,h/2);return}
     if(!$('#optUiHide').checked)drawUiEditor(g,m);return}
   const oa=PL||layerSel==='obj'?1:.55,tm=performance.now()/1000;
   /* 위치: 플레이 중에는 실제 위치(주인공·몬스터·스크립트로 움직인 위치, 부모를 따라간 위치) */
@@ -4663,13 +4683,17 @@ const R3=window.R3D||null;let r3s=null,r3g=null;
 const colVis=(o,isSel)=>{const v=typeof setv!=='undefined'?setv.colShow:'all';return v==='all'||(v==='sel'&&isSel)};
 const colRgba=a=>{const h=(typeof setv!=='undefined'&&setv.colColor)||'#7ee787';return`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`};
 const r3ok=()=>!!R3&&R3.ok();
+/* 3D가 안 될 때 화면 안내 (WebGL2가 없음 / GPU가 멈췄거나 막힘) */
+function r3Msg(g,cx,cy,sc){sc=sc||1;const none=R3&&R3.why&&R3.why()==='none';g.textAlign='center';g.fillStyle='#e9bd0c';g.font='600 '+(13*sc)+'px sans-serif';
+  g.fillText(_t(none?'이 브라우저는 WebGL2를 지원하지 않아 3D 화면을 그릴 수 없다':'3D 화면을 잠시 그릴 수 없어요 — 그래픽(GPU)이 멈췄거나 브라우저가 3D를 막았어요'),cx,cy);
+  if(!none){g.fillStyle='#c9ccd6';g.font=(11.5*sc)+'px sans-serif';g.fillText(_t('저절로 다시 시도해요 · 계속되면 페이지를 새로고침하거나 브라우저를 다시 시작하세요'),cx,cy+20*sc);g.fillText(_t('브라우저 설정 → 시스템 → 「가능한 경우 그래픽 가속 사용」이 켜져 있는지도 확인하세요'),cx,cy+38*sc);setTimeout(()=>{try{need()}catch(e){}},2100)}}
 const SKY_DEF=()=>({top:'#05070f',hor:'#1d2540',gnd:'#14141a',mode:'sky',color:'#0b0f1c'});
 const SKY_PRE={night:{top:'#05070f',hor:'#1d2540',gnd:'#14141a'},day:{top:'#4a77b4',hor:'#c9d6e2',gnd:'#5e5851'},dusk:{top:'#2c3a6b',hor:'#f2a46b',gnd:'#4a3a3a'},overcast:{top:'#8e98a3',hor:'#c4c8cc',gnd:'#5a5a5a'},mint:{top:'#5fc7c0',hor:'#e6f4e8',gnd:'#6b7d5a'}};
 const SKY_PRE_N={night:'밤',day:'낮',dusk:'노을',overcast:'흐림',mint:'민트'};
 const skyOf=m=>Object.assign(SKY_DEF(),m&&m.sky||{});
 const SHAPE_N={cube:'큐브',sphere:'구',capsule:'캡슐',cylinder:'원기둥',plane:'평면',quad:'쿼드'};
 const MESH_DEF=s=>({shape:s||'cube',color:'#d8d8de',gloss:.2,shadow:true});
-const normMesh=q=>{const r=Object.assign(MESH_DEF(),q&&typeof q==='object'?q:{});if(!SHAPE_N[r.shape])r.shape='cube';r.gloss=clamp(+r.gloss||0,0,1);if(!/^#[0-9a-f]{6}$/i.test(r.color))r.color='#d8d8de';if(r.on!==false)delete r.on;if(!r.tex)delete r.tex;if(!r.emit)delete r.emit;else r.emit=true;r.shadow=r.shadow!==false;return r};
+const normMesh=q=>{const r=Object.assign(MESH_DEF(),q&&typeof q==='object'?q:{});if(!SHAPE_N[r.shape]&&!(r.shape==='model'&&typeof r.model==='string'))r.shape='cube';if(r.shape!=='model'){delete r.model;delete r.anim;delete r.speed;delete r.glossSet}r.gloss=clamp(+r.gloss||0,0,1);if(!/^#[0-9a-f]{6}$/i.test(r.color))r.color='#d8d8de';if(r.on!==false)delete r.on;if(!r.tex)delete r.tex;if(!r.emit)delete r.emit;else r.emit=true;r.shadow=r.shadow!==false;return r};
 const p3=o=>[+o.x||0,+o.y||0,+o.z||0];
 const r3=o=>{const q=o.props||{};return[+q.rx||0,+q.ry||0,+q.rot||0]};
 const s3=o=>{const q=o.props||{};return[+q.sx||1,+q.sy||1,+q.sz||1]};
@@ -4685,12 +4709,15 @@ function r3Items(m){
   const out=[],M=R3.math;
   for(const o of m.objs){
     if(!objOn(m,o))continue;const q=o.props||{},P=p3(o),R=r3(o),S=s3(o);
+    if(q.mesh&&q.mesh.shape==='model'){if(q.mesh.on===false)continue;out.push(...mdlItems(o,q.mesh,M.trs(P,R,S)));continue}
     if(q.mesh){if(q.mesh.on===false)continue;out.push({id:o.id,o,shape:q.mesh.shape,M:M.trs(P,R,S),color:q.mesh.color,unlit:!!q.mesh.emit,gloss:q.mesh.gloss,tex:q.mesh.tex?sprTex(q.mesh.tex):null,cast:q.mesh.shadow!==false});continue}
     if(q.renderOff)continue;
     const st=q.sprite?sprTex(q.sprite):null;
     if(st){out.push({id:o.id,o,shape:'quad',M:M.trs(P,R,[S[0]*st.w/16,S[1]*st.h/16,S[2]]),color:'#ffffff',gloss:0,tex:st,cast:false});continue}
     if(o.type!=='empty')out.push({id:o.id,o,shape:'quad',M:M.trs(P,R,[S[0]*2,S[1]*2,S[2]]),color:'#ffffff',gloss:0,tex:artTex(o),cast:false});
   }
+  /* 3D 모션(Motion3D): 휴식 자세 위에 관절 회전을 곱해서 그림 (저장된 위치 · 콜라이더는 그대로) */
+  if(window.MOTION3D){try{const MD=MOTION3D.matrices(m,play);if(MD.size)out.forEach(it=>{const d=it.o&&MD.get(it.id);if(d)it.M=M.mul(d,it.M)})}catch(e){console.error(e)}}
   const tg=tmGround(m);if(tg)out.push(tg);
   return out;
 }
@@ -4718,8 +4745,8 @@ const CAM3_NONE={pos:[0,1,-10],rot:[0,0,0],fov:60,near:.3,far:1000};
 /* 게임 뷰 · 플레이: 시작 카메라로 3D를 그리고 2D 캔버스에 옮김 */
 function d3Play(p,g,W,H,d){
   const m=p.m;g.setTransform(1,0,0,1,0,0);
-  if(!r3ok()){g.fillStyle='#202228';g.fillRect(0,0,W*d,H*d);g.fillStyle='#e9bd0c';g.font=(13*d)+'px sans-serif';g.textAlign='center';g.fillText(_t('이 브라우저는 WebGL2를 지원하지 않아 3D 화면을 그릴 수 없다'),W*d/2,H*d/2);p.view={ox:0,oy:0,s:1,W,H};return}
-  if(!r3g)r3g=R3.create();const co=startCamera(m),cam=co?cam3Of(co):CAM3_NONE;
+  if(!r3ok()){g.fillStyle='#202228';g.fillRect(0,0,W*d,H*d);r3Msg(g,W*d/2,H*d/2,d);p.view={ox:0,oy:0,s:1,W,H};return}
+  if(r3g&&r3g.lost&&r3g.lost())r3g=null;if(!r3g)r3g=R3.create();if(!r3g){g.fillStyle="#202228";g.fillRect(0,0,W*d,H*d);r3Msg(g,W*d/2,H*d/2,d);p.view={ox:0,oy:0,s:1,W,H};return}const co=startCamera(m),cam=co?cam3Of(co):CAM3_NONE;
   const fz=R3.math.m3v(R3.math.rot3(...cam.rot),[0,0,1]);
   const M=r3g.render({W:W*d,H:H*d,cam,items:r3Items(m),lights:r3Lights(m),sky:skyOf(m),amb:.6,focus:[cam.pos[0]+fz[0]*12,cam.pos[1]+fz[1]*12,cam.pos[2]+fz[2]*12],shRange:28});
   g.drawImage(r3g.canvas,0,0);p.view={ox:0,oy:0,s:1,W,H,m3:M};
@@ -4746,7 +4773,7 @@ const AX3=[[1,0,0,'#ef5b6b','X'],[0,1,0,'#5cc08a','Y'],[0,0,1,'#5b8fd9','Z']];
 function s3GizmoLen(o){const c=S3.cam,P=p3(o);return Math.max(.2,Math.hypot(P[0]-c.pos[0],P[1]-c.pos[1],P[2]-c.pos[2])*.16)}
 function s3Proj(v){return R3.math.project(S3.M,v,S3.w,S3.h)}
 function s3Draw(g,w,h,dpr,m,PL){
-  if(!r3s)r3s=R3.create();
+  if(r3s&&r3s.lost&&r3s.lost())r3s=null;if(!r3s)r3s=R3.create();if(!r3s){r3Msg(g,w/2,h/2);return}
   const v=v3Of(m),cam=v3Cam(v),items=r3Items(m),selIds=new Set(s3Sel().map(o=>o.id));grpMembers(m).forEach(o=>selIds.add(o.id));
   const M=r3s.render({W:w*dpr,H:h*dpr,cam,items,lights:r3Lights(m),sky:skyOf(m),amb:.6,grid:$('#optGrid').checked,sel:selIds,focus:v.t,shRange:Math.max(20,v.dist*1.6)});
   g.setTransform(1,0,0,1,0,0);g.drawImage(r3s.canvas,0,0);
@@ -4803,6 +4830,13 @@ const hkOf=h=>h?h.k+(h.ax!=null?h.ax:'')+(h.c!=null?h.c:''):'';
 function m3Euler(R){const sx=clamp(-R[5],-1,1),x=Math.asin(sx);let y,z;
   if(Math.abs(Math.cos(x))>1e-6){y=Math.atan2(R[2],R[8]);z=Math.atan2(R[3],R[4])}else{z=0;y=Math.atan2(-R[6],R[0])}
   const d=a=>+(((a*180/Math.PI)%360+540)%360-180).toFixed(3);return[d(x),d(y),d(z)]}
+/* 3D 모션 모델(3D 모션 컴포넌트가 붙은 오브젝트)은 돌리면 자식 부위도 함께 돈다 (유니티 계층처럼 · 다른 오브젝트는 예전처럼 위치만 따라감) */
+const m3T3=a=>[a[0],a[3],a[6],a[1],a[4],a[7],a[2],a[5],a[8]];
+function rotKids3(m,o,R0,R1){
+  if(!o||!o.props||!o.props.motion3)return;
+  const D=m3mul3(R1,m3T3(R0)),P=p3(o);
+  descOf(m,o).forEach(q=>{const c=p3(q),v=R3.math.m3v(D,[c[0]-P[0],c[1]-P[1],c[2]-P[2]]);q.x=rd4(P[0]+v[0]);q.y=rd4(P[1]+v[1]);q.z=rd4(P[2]+v[2]);if(!q.z)delete q.z;setRot3(q,m3Euler(m3mul3(D,R3.math.rot3(...r3(q)))))});
+}
 function rodr(a,deg){const t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t),C=1-c,[x,y,z]=a;
   return[c+x*x*C,x*y*C-z*s,x*z*C+y*s, y*x*C+z*s,c+y*y*C,y*z*C-x*s, z*x*C-y*s,z*y*C+x*s,c+z*z*C]}
 function setRot3(o,e){const P=o.props;[['rx',e[0]],['ry',e[1]],['rot',e[2]]].forEach(([k,v])=>{if(Math.abs(v)<1e-4)delete P[k];else P[k]=v})}
@@ -4862,7 +4896,7 @@ function s3DragApply(D,mx,my,ctrl){
   if(h.k==='rot'){const s0=D.sc,a0=Math.atan2(D.y-s0[1],D.x-s0[0]),a1=Math.atan2(my-s0[1],mx-s0[0]);let da=(a1-a0)*180/Math.PI;da=((da+540)%360)-180;
     D.acc=(D.acc||0)+da-(D.prevDa||0);D.prevDa=da;let ang=D.acc;
     const A=AX3[h.ax],P=D.p0,c=S3.cam.pos,facing=A[0]*(c[0]-P[0])+A[1]*(c[1]-P[1])+A[2]*(c[2]-P[2])>0;if(!facing)ang=-ang;if(ctrl)ang=Math.round(ang/15)*15;
-    setRot3(o,m3Euler(m3mul3(rodr([A[0],A[1],A[2]],ang),R3.math.rot3(...D.r0))));return}
+    {const R0=R3.math.rot3(...r3(o));setRot3(o,m3Euler(m3mul3(rodr([A[0],A[1],A[2]],ang),R3.math.rot3(...D.r0))));rotKids3(m,o,R0,R3.math.rot3(...r3(o)))}return}
   if(h.k==='sc'){const A=locAx(o)[h.ax],s0=s3Proj(D.p0),s1=s3Proj([D.p0[0]+A[0]*L,D.p0[1]+A[1]*L,D.p0[2]+A[2]*L]);if(!s0||!s1)return;
     const vx=s1[0]-s0[0],vy=s1[1]-s0[1],l=Math.hypot(vx,vy)||1,t=(dx*vx+dy*vy)/l/l;let f=Math.max(.01,1+t);const S=D.s0.slice();S[h.ax]=D.s0[h.ax]*f;if(ctrl)S[h.ax]=Math.round(S[h.ax]*10)/10||.1;setScl3(o,S);return}
   if(h.k==='scu'){const f=Math.max(.01,1+(dx-dy)/120);setScl3(o,D.s0.map(v=>ctrl?Math.round(v*f*10)/10||.1:v*f));return}
@@ -4976,9 +5010,23 @@ function tr3Comp(o){
     '위치 · 회전 · 크기를 정한다. 부모를 옮기면 자식도 같이 움직인다.');
 }
 function meshComp(o){
-  const me=o.props.mesh;
+  const me=o.props.mesh,isM=me.shape==='model';
+  const shapeSel=`<select data-mesh="shape">${Object.keys(SHAPE_N).map(k=>`<option value="${k}"${me.shape===k?' selected':''}>${esc(_t(SHAPE_N[k]))} (${k[0].toUpperCase()+k.slice(1)})</option>`).join('')}<option value="model"${isM?' selected':''}>${esc(_t('3D 모델'))} (Model)</option></select>`;
+  if(isM){const a=mdlOf(me.model),ms=models.slice().sort(byName);
+    const mSel=`<select data-mesh="model">${ms.length?ms.map(x=>`<option value="${esc(x.id)}"${x.id===me.model?' selected':''} data-i18n-skip>${esc(x.name)}</option>`).join(''):`<option value="">${esc(_t('(모델 없음 — 프로젝트 패널에서 가져오기)'))}</option>`}${!a&&me.model?`<option value="${esc(me.model)}" selected>${esc(_t('(찾을 수 없음)'))}</option>`:''}<option value="+imp">${esc(_t('3D 모델 가져오기…'))}</option></select>`;
+    const an=a?a.anims||[]:[],aSel=`<select data-mesh="anim"><option value=""${!me.anim?' selected':''}>${esc(_t('(멈춤)'))}</option>${an.map(n=>`<option value="${esc(n)}"${n===me.anim?' selected':''} data-i18n-skip>${esc(n)}</option>`).join('')}</select>`;
+    return comp('cmr','cube','메시 렌더러'+compEn('MeshRenderer'),
+      fr('모양',shapeSel,false,'mesh','가져온 3D 모델(GLB · glTF)을 그린다. 다른 모양을 고르면 기본 도형으로 돌아간다.')+
+      fr('모델',mSel,false,'sharedMesh','프로젝트 패널의 3D 모델이다. 에셋 스토어의 「3D」나 내 컴퓨터의 .glb 파일을 가져올 수 있다.')+
+      (a?`<div class="mdinsp">${mdlThumbHTML(a,48)}<small>${esc(mdlInfoTxt(a))}</small></div>`:'')+
+      fr('애니메이션',aSel,false,'Animator.Play','플레이하면 고른 애니메이션이 되풀이된다. 편집 중에는 첫 장면으로 보인다.')+
+      (me.anim?fr('재생 속도',num('×','data-mesh="speed" data-step="0.1"',me.speed==null?1:+me.speed,0,10),false,'Animator.speed','1이 원래 빠르기다.'):'')+
+      fr('색 곱하기',`<input type="color" data-mesh="color" value="${esc(me.color||'#ffffff')}" style="width:44px;height:22px;padding:0;border:1px solid var(--line2);background:none">`,false,'material.color','흰색이면 모델 원래 색 그대로다. 다른 색을 고르면 그 색을 곱해 물들인다.')+
+      fr('그림자 드리우기',`<input type="checkbox" data-mesh="shadow"${me.shadow!==false?' checked':''}>`,false,'castShadows','')+
+      fr('스스로 빛남',`<input type="checkbox" data-mesh="emit"${me.emit?' checked':''}>`,false,'emission','켜면 빛과 그림자에 상관없이 색 그대로 밝게 보인다.'),
+      '3D 모델을 그린다. 크기는 변환의 크기로, 방향은 회전으로 바꾼다.')}
   return comp('cmr','cube','메시 렌더러'+compEn('MeshRenderer'),
-    fr('모양',`<select data-mesh="shape">${Object.keys(SHAPE_N).map(k=>`<option value="${k}"${me.shape===k?' selected':''}>${esc(_t(SHAPE_N[k]))} (${k[0].toUpperCase()+k.slice(1)})</option>`).join('')}</select>`,false,'mesh','그릴 기본 도형이다. 평면은 10×10, 나머지는 1칸 크기다.')+
+    fr('모양',shapeSel,false,'mesh','그릴 기본 도형이다. 평면은 10×10, 나머지는 1칸 크기다.')+
     fr('색',`<input type="color" data-mesh="color" value="${esc(me.color)}" style="width:44px;height:22px;padding:0;border:1px solid var(--line2);background:none">`,false,'material.color','')+
     fr('텍스처',sprSel('data-mesh="tex"',me.tex||'','없음'),false,'mainTexture','도형에 입힐 스프라이트다. 투명한 부분은 뚫려 보인다.')+
     fr('매끄러움',num('G','data-mesh="gloss" data-step="0.05"',me.gloss,0,1),false,'smoothness','0이면 무광, 1이면 반짝인다.')+
@@ -5024,9 +5072,10 @@ Object.assign(ICON,(()=>{const s=d=>`<svg class="ic" viewBox="0 0 16 16" aria-hi
   m3cylinder:s('<ellipse cx="8" cy="3.8" rx="4.6" ry="1.8"/><path d="M3.4 3.8v8.4c0 1 2 1.8 4.6 1.8s4.6-.8 4.6-1.8V3.8"/>'),
   m3plane:s('<path d="M1.5 10.5l5-4h8l-5 4z"/>'),
   m3quad:s('<rect x="3" y="3" width="10" height="10" rx="1"/>'),
+  m3model:s('<path d="M8 1.6l5.6 3.2v6.4L8 14.4l-5.6-3.2V4.8z"/><path d="M5.2 6.6l2.8 1.6 2.8-1.6M8 8.2v3.2"/><circle cx="8" cy="4.6" r=".9"/>'),
   m3dir:s('<circle cx="8" cy="5" r="2.6"/><path d="M8 9.5v5M5 10l-1.5 3.5M11 10l1.5 3.5"/>'),
   m3spot:s('<path d="M6 2h4l3 7H3z"/><path d="M5 12l-1 2.5M8 12.5V15M11 12l1 2.5"/>')}})());
-const MK_3D=()=>Object.keys(SHAPE_N).map(k=>({id:'m3:'+k,label:SHAPE_N[k],ic:'m3'+k,col:'#8f9aad',title:_t('{s} 메시 렌더러가 붙은 3D 오브젝트',{s:_t(SHAPE_N[k])}),fn:()=>create3D(k)}));
+const MK_3D=()=>[...Object.keys(SHAPE_N).map(k=>({id:'m3:'+k,label:SHAPE_N[k],ic:'m3'+k,col:'#8f9aad',title:_t('{s} 메시 렌더러가 붙은 3D 오브젝트',{s:_t(SHAPE_N[k])}),fn:()=>create3D(k)})),...(window.MOTION3D?[{id:'m3:humanoid',label:'3D 캐릭터 (사람형)',ic:'user',col:'#4aa3ff',title:_t('몸통 · 머리 · 팔 · 다리 부위와 3D 모션(걷기 · 점프 · 춤 …)이 붙은 캐릭터'),fn:()=>createHumanoid()}]:[])];
 const MK_L3=()=>[{id:'l3:directional',label:'방향 빛',ic:'m3dir',col:'#e6a52e',fn:()=>create3D('light:directional')},{id:'l3:point',label:'점 빛',ic:'sun',col:'#e6a52e',fn:()=>create3D('light:point')},{id:'l3:spot',label:'스포트 빛',ic:'m3spot',col:'#e6a52e',fn:()=>create3D('light:spot')}];
 
 $('#zIn').onclick=()=>zoomAt(1.25);$('#zOut').onclick=()=>zoomAt(.8);$('#zFit').onclick=fitView;
@@ -6142,15 +6191,15 @@ function pjCrumb(){
 function pjItems(){
   const flt=AP.querySelector('#aFilter').value,q=(AP.querySelector('#aSearch').value||'').trim().toLowerCase();
   if(aMode==='scripts'){
-    if(q)return{search:true,folders:[],assets:[],audio:[],font:[],pf:[],scripts:SC().filter(s=>s.name.toLowerCase().includes(q)).slice().sort(byName)};
-    return{search:false,folders:subFolders(sFol||SROOT),assets:[],audio:[],font:[],pf:[],scripts:SC().filter(s=>sFolderOf(s)===sFol).slice().sort(byName)};
+    if(q)return{search:true,folders:[],assets:[],audio:[],font:[],model:[],pf:[],scripts:SC().filter(s=>s.name.toLowerCase().includes(q)).slice().sort(byName)};
+    return{search:false,folders:subFolders(sFol||SROOT),assets:[],audio:[],font:[],model:[],pf:[],scripts:SC().filter(s=>sFolderOf(s)===sFol).slice().sort(byName)};
   }
-  if(aMode==='prefab')return{search:true,folders:[],scripts:[],font:[],assets:[],audio:[],pf:PFS().filter(a=>!q||a.name.toLowerCase().includes(q)).slice().sort(byName)};
-  if(aMode||flt||q)return{search:true,folders:[],scripts:[],pf:aMode||flt?[]:PFS().filter(a=>a.name.toLowerCase().includes(q)).slice().sort(byName),font:(aMode&&aMode!=='font')||flt?[]:fonts.filter(a=>!q||a.name.toLowerCase().includes(q)).slice().sort(byName),assets:aMode==='audio'||aMode==='font'?[]:assets.filter(a=>(!aMode||a.kind===aMode)&&(!flt||a.theme===flt)&&(!q||a.name.toLowerCase().includes(q))).sort(byName),
+  if(aMode==='prefab')return{search:true,folders:[],scripts:[],font:[],model:[],assets:[],audio:[],pf:PFS().filter(a=>!q||a.name.toLowerCase().includes(q)).slice().sort(byName)};
+  if(aMode||flt||q)return{search:true,folders:[],scripts:[],model:aMode||flt?[]:models.filter(a=>a.name.toLowerCase().includes(q)).slice().sort(byName),pf:aMode||flt?[]:PFS().filter(a=>a.name.toLowerCase().includes(q)).slice().sort(byName),font:(aMode&&aMode!=='font')||flt?[]:fonts.filter(a=>!q||a.name.toLowerCase().includes(q)).slice().sort(byName),assets:aMode==='audio'||aMode==='font'?[]:assets.filter(a=>(!aMode||a.kind===aMode)&&(!flt||a.theme===flt)&&(!q||a.name.toLowerCase().includes(q))).sort(byName),
     audio:(aMode&&aMode!=='audio')||flt?[]:audios.filter(a=>!q||a.name.toLowerCase().includes(q)).slice().sort(byName)};
-  return{search:false,folders:subFolders(aFol),pf:PFS().filter(a=>folderOf(a)===aFol).slice().sort(byName),assets:assets.filter(a=>folderOf(a)===aFol).sort(byName),audio:audios.filter(a=>folderOf(a)===aFol).sort(byName),font:fonts.filter(a=>folderOf(a)===aFol).sort(byName),scripts:[]};
+  return{search:false,folders:subFolders(aFol),pf:PFS().filter(a=>folderOf(a)===aFol).slice().sort(byName),assets:assets.filter(a=>folderOf(a)===aFol).sort(byName),audio:audios.filter(a=>folderOf(a)===aFol).sort(byName),font:fonts.filter(a=>folderOf(a)===aFol).sort(byName),model:models.filter(a=>folderOf(a)===aFol).sort(byName),scripts:[]};
 }
-const folderCount=f=>{const sc=isScriptFid(f.id);return descFolders(f.id).reduce((s,id)=>s+(sc?SC().filter(x=>sFolderOf(x)===id).length:assets.filter(a=>folderOf(a)===id).length+audios.filter(a=>folderOf(a)===id).length+fonts.filter(a=>folderOf(a)===id).length+PFS().filter(a=>folderOf(a)===id).length),0)};
+const folderCount=f=>{const sc=isScriptFid(f.id);return descFolders(f.id).reduce((s,id)=>s+(sc?SC().filter(x=>sFolderOf(x)===id).length:assets.filter(a=>folderOf(a)===id).length+audios.filter(a=>folderOf(a)===id).length+fonts.filter(a=>folderOf(a)===id).length+models.filter(a=>folderOf(a)===id).length+PFS().filter(a=>folderOf(a)===id).length),0)};
 function scriptInfo(s){const r=parseCS(s.code),use=scriptUse(s.id);return{errs:r.errs.length,use}}
 function renderAssets(){
   const sel=AP.querySelector('#aFilter'),prev=sel.value||'';
@@ -6168,6 +6217,7 @@ function renderAssets(){
       if(op)(a.slices||[]).forEach(r=>{const ref=a.id+':'+r.id;c+=`<div class="gi gslice${slSel===ref?' on':''}" data-ref="${ref}" draggable="true" title="${esc(r.name)} · ${r.w}×${r.h}&#10;${esc(_t('씬으로 끌어다 놓으면 게임 오브젝트가 된다'))}&#10;${esc(_t('더블클릭: 스프라이트 에디터'))}"><div class="gth"><canvas data-th="${a.id}" data-sl="${r.id}"></canvas></div><span class="gn">${enm(r.name)}</span></div>`});
     });
     (it.audio||[]).forEach(a=>{c+=`<div class="gi gaud${a.id===auSel?' on':''}" data-aid="${a.id}" draggable="true" title="${esc(a.name)} · ${audFmtDur(a.dur)} · ${audFmtSize(a.size)}&#10;${esc(_t('더블클릭: 미리 듣기 · 인스펙터로 끌어다 놓으면 오디오 소스의 클립'))}"><div class="gth"><span class="auic">${ico('sound')}</span><button class="aupl${audPrevId===a.id?' on':''}" type="button" data-au="play" aria-label="미리 듣기">${audPrevId===a.id?'■':'▶'}</button><small class="audur">${audFmtDur(a.dur)}</small>${a.tsl?'<small class="ausl">SoundLab</small>':''}</div><span class="gn">${enm(a.name)}</span></div>`});
+    (it.model||[]).forEach(a=>{c+=`<div class="gi gmdl${a.id===mdSel?' on':''}" data-mdl="${a.id}" draggable="true" title="${esc(a.name)} · ${esc(_t('3D 모델'))} · ${esc(mdlInfoTxt(a))}&#10;${esc(_t('더블클릭하면 씬에 놓입니다'))}"><div class="gth">${mdlThumbHTML(a)}<em class="gk">3D</em></div><span class="gn">${enm(a.name)}</span></div>`});
     (it.font||[]).forEach(a=>{fntLoad(a);c+=`<div class="gi gfnt${a.id===fnSel?' on':''}" data-fnt="${a.id}" draggable="true" title="${esc(a.name)} · ${esc(_t('글꼴'))} · ${audFmtSize(a.size)}&#10;${esc(_t('텍스트 UI의 글꼴 칸에서 고를 수 있다'))}"><div class="gth"><span class="fnpv" style="font-family:'${fntFam(a)}',${FNT_FALL}">가Aa</span></div><span class="gn">${enm(a.name)}</span></div>`});
     (it.pf||[]).forEach(f=>{c+=`<div class="gi gpf${f.id===pfSel?' on':''}" data-pf="${f.id}" draggable="true" title="${esc(f.name)} · ${esc(_t('프리팹 · 더블클릭: 씬에 배치 · 씬으로 끌어다 놓기'))}"><div class="gth">${pfThumbHTML(f)}<em class="gk pfk">${esc(_t('프리팹'))}</em></div><span class="gn">${enm(f.name)}</span></div>`});
     it.scripts.forEach(s=>{const r=scriptInfo(s);c+=`<div class="gi gscr${s.id===sSel?' on':''}${r.errs?' err':''}" data-sid="${s.id}" draggable="true" title="${esc(s.name)}.cs · ${esc(_t(r.errs?'오류 {n}':r.use?'{n}개 오브젝트':'미사용',{n:r.errs||r.use}))}&#10;${esc(_t('더블클릭: 편집'))}"><div class="gth"><span class="page">#</span></div><span class="gn">${enm(s.name)}</span></div>`});
@@ -6176,15 +6226,17 @@ function renderAssets(){
     it.folders.forEach(f=>{c+=`<div class="afolder" data-fid="${f.id}"${aMode==='scripts'?' data-sc="1"':''}><div class="ahead" draggable="true"><span class="fic">${ico('folder')}</span><div class="an"><b>${enm(f.name)}</b></div><small class="cnt">${folderCount(f)}</small><span class="csep">›</span></div></div>`});
     it.assets.forEach(a=>{c+=assetRow(a,0);if(slCount(a)&&pjOpenSl.has(a.id))(a.slices||[]).forEach(r=>{const ref=a.id+':'+r.id;c+=`<div class="slrow gslice${slSel===ref?' on':''}" data-ref="${ref}" draggable="true" title="씬으로 끌어다 놓으면 게임 오브젝트가 된다"><canvas data-th="${a.id}" data-sl="${r.id}" data-sz="20"></canvas><b>${enm(r.name)}</b><small>${r.w}×${r.h}</small></div>`})});
     (it.audio||[]).forEach(a=>{const u=audUse(a.id);c+=`<div class="srow aurow${a.id===auSel?' on':''}" data-aid="${a.id}" draggable="true"><button class="ib aup" type="button" data-au="play" aria-label="미리 듣기">${audPrevId===a.id?'■':'▶'}</button><b>${enm(a.name)}</b><small>${audFmtDur(a.dur)} · ${audFmtSize(a.size)}${u?' · '+esc(_t('{n}개 오브젝트',{n:u})):''}</small><span class="spacer"></span>${a.tsl?`<button class="ib" type="button" data-au="sl" title="SoundLab에서 수정" aria-label="SoundLab에서 수정">${ico('sound')}</button>`:''}<button class="ib" type="button" data-au="ren" title="이름 바꾸기" aria-label="이름 바꾸기">${ico('pencil')}</button><button class="ib" type="button" data-au="del" title="삭제" aria-label="삭제">${ico('trash')}</button></div>`});
+    (it.model||[]).forEach(a=>{const u=mdlUse(a.id);c+=`<div class="srow mdrow${a.id===mdSel?' on':''}" data-mdl="${a.id}" draggable="true" title="${esc(_t('더블클릭하면 씬에 놓입니다'))}">${mdlThumbHTML(a,20)}<b>${enm(a.name)}</b><small>${esc(_t('3D 모델'))} · ${esc(_t('삼각형 {n}개',{n:a.tris||0}))}${u?' · '+esc(_t('{n}개 오브젝트',{n:u})):''}</small><span class="spacer"></span><button class="ib" type="button" data-md="place" title="${esc(_t('씬에 놓기'))}" aria-label="${esc(_t('씬에 놓기'))}">${ico('plus')}</button><button class="ib" type="button" data-md="ren" title="이름 바꾸기" aria-label="이름 바꾸기">${ico('pencil')}</button><button class="ib" type="button" data-md="del" title="삭제" aria-label="삭제">${ico('trash')}</button></div>`});
     (it.font||[]).forEach(a=>{fntLoad(a);const u=fntUse(a.id);c+=`<div class="srow fnrow${a.id===fnSel?' on':''}" data-fnt="${a.id}" draggable="true"><span class="fnpv sm" style="font-family:'${fntFam(a)}',${FNT_FALL}">Aa</span><b>${enm(a.name)}</b><small>${esc(_t('글꼴'))} · ${audFmtSize(a.size)}${u?' · '+esc(_t('텍스트 {n}개',{n:u})):''}</small><span class="spacer"></span><button class="ib" type="button" data-fn="ren" title="이름 바꾸기" aria-label="이름 바꾸기">${ico('pencil')}</button><button class="ib" type="button" data-fn="del" title="삭제" aria-label="삭제">${ico('trash')}</button></div>`});
     (it.pf||[]).forEach(f=>{const n=pfCountAll(f.id);c+=`<div class="srow pfrow${f.id===pfSel?' on':''}" data-pf="${f.id}" draggable="true" title="${esc(_t('프리팹 · 더블클릭: 씬에 배치 · 씬으로 끌어다 놓기'))}">${pfThumbHTML(f,20)}<b>${enm(f.name)}</b><small>${esc(_t('프리팹'))}${n?' · '+esc(_t('인스턴스'))+' '+n:''}</small></div>`});
     it.scripts.forEach(s=>{const r=scriptInfo(s);c+=`<div class="srow${r.errs?' err':''}" data-sid="${s.id}" draggable="true">${ico('script')}<b>${enm(s.name)}.cs</b><small>${r.errs?'오류 '+r.errs:r.use?r.use+'개 오브젝트':'미사용'}</small><span class="spacer"></span><button class="ib" data-sact="edit" title="편집" aria-label="편집">${ico('gear')}</button><button class="ib" data-sact="del" title="삭제" aria-label="삭제">${ico('x')}</button></div>`});
   }
-  if(!it.folders.length&&!it.assets.length&&!it.scripts.length&&!(it.audio||[]).length&&!(it.font||[]).length&&!(it.pf||[]).length)c+=`<p class="empty-note">${aMode==='scripts'?(sFol?'비어 있는 폴더이다. 스크립트를 끌어다 놓거나 우클릭 → 새 C# 스크립트로 만든다.':'스크립트가 없다. 우클릭 → 새 C# 스크립트·새 폴더를 만들 수 있다.'):it.search?'조건에 맞는 에셋이 없다.':'비어 있는 폴더이다. PNG를 가져오거나 직접 그리기로 만들어 볼 수 있다.'}</p>`;
+  if(!it.folders.length&&!it.assets.length&&!it.scripts.length&&!(it.audio||[]).length&&!(it.font||[]).length&&!(it.model||[]).length&&!(it.pf||[]).length)c+=`<p class="empty-note">${aMode==='scripts'?(sFol?'비어 있는 폴더이다. 스크립트를 끌어다 놓거나 우클릭 → 새 C# 스크립트로 만든다.':'스크립트가 없다. 우클릭 → 새 C# 스크립트·새 폴더를 만들 수 있다.'):it.search?'조건에 맞는 에셋이 없다.':'비어 있는 폴더이다. PNG를 가져오거나 직접 그리기로 만들어 볼 수 있다.'}</p>`;
   const sa=grid&&aMode!=='scripts'&&aSelId&&byId.get(aSelId);
   const spf=aMode!=='scripts'&&pfSel&&pfOf(pfSel);if(pfSel&&!spf)pfSel=null;
   const sau=grid&&aMode!=='scripts'&&!sa&&!spf&&!sSel&&auSel&&audOf(auSel);
-  const det=spf?`<div class="pjdet">${pfDetHTML(spf)}</div>`:sa?`<div class="pjdet">${assetRow(sa,0,true)}</div>`:sau?`<div class="pjdet">${audDetHTML(sau)}</div>`:'';
+  const smd=grid&&aMode!=='scripts'&&!sa&&!spf&&!sSel&&!sau&&mdSel&&mdlOf(mdSel);
+  const det=smd?`<div class="pjdet">${mdlDetHTML(smd)}</div>`:spf?`<div class="pjdet">${pfDetHTML(spf)}</div>`:sa?`<div class="pjdet">${assetRow(sa,0,true)}</div>`:sau?`<div class="pjdet">${audDetHTML(sau)}</div>`:'';
   box.innerHTML=`<div class="pj${pjWide?' wide':''}" style="--tw:${pjTreeW}px">`+(pjWide?`<nav class="pjtree" aria-label="프로젝트 폴더">${pjTree()}</nav><div class="pjsplit" role="separator" aria-label="폴더 트리 너비"></div>`:'')+
     `<div class="pjmain">${pjCrumb()}<div class="pjbody">${c}</div>${det}</div></div>`;
   const dpr=window.devicePixelRatio||1;
@@ -6229,6 +6281,12 @@ $('#aList').addEventListener('click',e=>{
   if(gs0){const ref=gs0.dataset.ref,sr=spriteRef(ref);if(!sr)return;
     if(pjDouble('l:'+ref)){openSpriteEditor(sr.a,ref.split(':')[1]);return}
     slSel=ref;aSelId=sr.a.id;sSel=null;if(palScript){palScript=null;renderPal()}renderAssets();return}
+  const mdE=e.target.closest('.gmdl,.mdrow,.mddet');
+  if(mdE){const a=mdlOf(mdE.dataset.mdl);if(!a)return;const act=(e.target.closest('[data-md]')||{dataset:{}}).dataset.md;
+    if(act==='place'){placeModel(a);return}if(act==='del'){mdlDelete(a);return}if(act==='ren'){mdlRename(a);return}
+    if(mdE.classList.contains('mddet'))return;
+    if(pjDouble('m:'+a.id)){placeModel(a);return}
+    mdSel=a.id;aSelId=null;sSel=null;slSel=null;auSel=null;try{fnSel=null;pfSel=null}catch(er){}renderAssets();return}
   const fnE=e.target.closest('.gfnt,.fnrow');
   if(fnE){const a=fntOf(fnE.dataset.fnt);if(!a)return;const act=(e.target.closest('[data-fn]')||{dataset:{}}).dataset.fn;
     if(act==='del'){fntDelete(a);return}if(act==='ren'){fntRename(a);return}
@@ -6241,7 +6299,7 @@ $('#aList').addEventListener('click',e=>{
     if(act==='sl'){editInMusic(a);return}
     if(au.classList.contains('audet'))return;
     if(pjDouble('u:'+a.id)){audPreview(a.id);return}
-    auSel=a.id;aSelId=null;sSel=null;slSel=null;renderAssets();return}
+    auSel=a.id;aSelId=null;sSel=null;slSel=null;mdSel=null;renderAssets();return}
   const sr=e.target.closest('.gscr,.srow[data-sid]');
   if(sr){const s=scriptOf(sr.dataset.sid);if(!s)return;const ac=e.target.closest('[data-sact]');
     if(ac&&ac.dataset.sact==='del'){deleteScript(s);return}
@@ -6304,6 +6362,11 @@ $('#aList').addEventListener('contextmenu',e=>{
     if(fo.dataset.fid===SROOT){showMenuAt(e.clientX,e.clientY,[{label:'열기',fn:()=>{aMode='scripts';sFol=null;renderAssets()}},{label:'새 폴더',fn:()=>newFolder(SROOT)},{label:'새 C# 스크립트',fn:()=>{aMode='scripts';sFol=null;renderAssets();newScript(null)}}]);return}
     const f=P.afolders.find(x=>x.id===fo.dataset.fid);if(f)folderMenu(f,e.clientX,e.clientY);return;
   }
+  const mdC=e.target.closest('.gmdl,.mdrow');
+  if(mdC){const a=mdlOf(mdC.dataset.mdl);if(!a)return;mdSel=a.id;renderAssets();const o=getSel();
+    showMenuAt(e.clientX,e.clientY,[{label:'씬에 놓기',key:'더블클릭',fn:()=>placeModel(a)},
+      {label:'선택한 오브젝트의 모델로 쓰기',disabled:!o||!!play||!o.props.mesh,fn:()=>{const me=o.props.mesh;me.shape='model';me.model=a.id;me.anim=(a.anims||[]).find(n=>/idle|대기|stand/i.test(n))||'';me.color='#ffffff';commit();markDirty();renderInsp();renderHier();need();toast(o.name+' ← '+a.name)}},
+      {sep:1},{label:'이름 바꾸기',fn:()=>mdlRename(a)},{label:'새 폴더',fn:()=>newFolder(aMode?null:aFol)},{label:'상위 폴더로 이동',disabled:!folderOf(a),fn:()=>{const f=P.afolders.find(x=>x.id===folderOf(a));moveAsset(a,f?f.parent||null:null)}},{sep:1},{label:'삭제',fn:()=>mdlDelete(a)}]);return}
   const fnC=e.target.closest('.gfnt,.fnrow');
   if(fnC){const a=fntOf(fnC.dataset.fnt);if(!a)return;fnSel=a.id;renderAssets();
     showMenuAt(e.clientX,e.clientY,[{label:'선택한 텍스트에 이 글꼴 쓰기',disabled:!fntApplyTarget(),fn:()=>fntApplyTarget()('f:'+a.id)},{sep:1},{label:'이름 바꾸기',fn:()=>fntRename(a)},{label:'새 폴더',fn:()=>newFolder(aMode?null:aFol)},{label:'상위 폴더로 이동',disabled:!folderOf(a),fn:()=>{const f=P.afolders.find(x=>x.id===folderOf(a));moveAsset(a,f?f.parent||null:null)}},{sep:1},{label:'삭제',fn:()=>fntDelete(a)}]);return}
@@ -6383,18 +6446,29 @@ $('#aList').addEventListener('change',e=>{
 });
 
 /* ===================== 계층 구조 ===================== */
-const HZ_KEY='thaniya.hier.zoom.v1';
-let hZoom=100;try{const v=+localStorage.getItem(HZ_KEY);if(v>=70&&v<=170)hZoom=v}catch(e){}
+/* 항목 크기: 기본 115% (12-07 키움 · 예전 v1 저장값은 쓰지 않음) */
+const HZ_KEY='thaniya.hier.zoom.v2';
+let hZoom=115;try{const v=+localStorage.getItem(HZ_KEY);if(v>=70&&v<=170)hZoom=v}catch(e){}
 function setHZoom(v){hZoom=clamp(Math.round(v/5)*5,70,170);$('#hier').style.setProperty('--hz',hZoom/100);$('#hZoom').value=hZoom;$('#hZoom').title='항목 크기 '+hZoom+'%';try{localStorage.setItem(HZ_KEY,hZoom)}catch(e){}}
 setHZoom(hZoom);
 $('#hZoom').addEventListener('input',e=>setHZoom(+e.target.value));
-$('#hZoom').addEventListener('dblclick',()=>setHZoom(100));
+$('#hZoom').addEventListener('dblclick',()=>setHZoom(115));
 $('#hier').addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();setHZoom(hZoom+(e.deltaY<0?10:-10))},{passive:false});
 const fold={}, foldKeys=new Set();let hierPick='scene';
 let hsel=new Set(),syncSel=null,anchorKey=null,visRows=[];
 let uiSel=new Set(),uiSelSync=null,uiAnchor=null,uiRows=[];
 let hForce=null;  /* 포커스 모드 중 억지로 펼칠 폴더 키 */
 const isOpen=(k,d)=>hForce&&hForce.has(k)?true:k in fold?fold[k]:d;
+/* 예제 프로젝트(P.hierFold): 「게임 오브젝트」 · 「UI」 폴더까지만 펼치고 그 안의 묶음 · 자식은 접어서 시작 */
+const hDef=()=>!(P&&P.hierFold);
+/* 고른 오브젝트 · UI 요소가 접힌 묶음 · 부모 안에 있으면 그 줄까지 펼침 (고른 것이 바뀔 때 한 번) */
+let hRevealSig='';
+function hReveal(){
+  let sig='';try{sig=curId+'|'+[...hsel].join(',')+'|'+[...uiSel].join(',')}catch(e){return}
+  if(sig===hRevealSig)return;hRevealSig=sig;const m=P.maps.find(x=>x.id===curId);if(!m)return;
+  hsel.forEach(id=>{let o=m.objs.find(q=>q.id===id);for(let i=0;o&&i<40;i++){const p=o.parent&&m.objs.find(q=>q.id===o.parent);if(p){fold['o:'+p.id]=true;o=p}else{if(o.group)fold['g:'+o.group]=true;fold['go:'+m.id]=true;break}}});
+  try{uiSel.forEach(id=>{const u=(m.ui||[]).find(q=>q.id===id);if(u){fold['ui:'+m.id]=true;if(u.group)fold['ug:'+u.group]=true}})}catch(e){}
+}
 function syncHsel(){if(syncSel!==sel){hsel=new Set(sel?[sel]:[]);syncSel=sel}}
 function setHsel(set,primary){hsel=set;sel=primary||null;syncSel=sel;if(set&&set.size&&(hierPick==='mgr'||hierPick==='mgrfolder'))hierPick='layer'}
 function tr(o){
@@ -6405,7 +6479,7 @@ function tr(o){
 }
 function objRow(m,o,d,flat,n){
   visRows.push({rk:o.id,s:m.id});n=n||0;
-  const kids=flat?[]:m.objs.filter(k=>k.parent===o.id&&k!==o),key='o:'+o.id,open=isOpen(key,true);
+  const kids=flat?[]:m.objs.filter(k=>k.parent===o.id&&k!==o),key='o:'+o.id,open=isOpen(key,hDef());
   const pfl=isPfLinked(o);
   let h=tr({d,key:kids.length?key:undefined,foldable:kids.length>0,open,icon:ico(o.type==='spawn'?'user':(o.props&&o.props.camera?'cam':o.props&&o.props.volume?'volume':o.props&&o.props.mesh?'m3'+o.props.mesh.shape:o.props&&o.props.light?'sun':'cube')),color:pfl?PF_COL:TYPES[o.type].color,label:pfHierLabel(m,o,enm(o.name))+(o.type==='spawn'&&m.objs.filter(q=>q.type==='spawn').length>1&&startSpawn(m)===o?' <span class="wbadge">시작</span>':'')+(o.props&&o.props.camera&&o.props.camera.start?' <span class="wbadge">시작 카메라</span>':''),on:m.id===curId&&hsel.has(o.id),off:!objOn(m,o),data:`data-t="obj" data-s="${m.id}" data-rk="${o.id}"`,drag:true,
     acts:`<button class="ib" data-act="odel" title="삭제" aria-label="삭제">${ico('x')}</button>`});
@@ -6495,7 +6569,7 @@ function applyHFocus(F,box,q){
   return true;
 }
 function renderHier(){
-  syncHsel();syncUiSel();uiRows=[];
+  syncHsel();syncUiSel();uiRows=[];try{hReveal()}catch(e){}
   const q=($('#hFilter').value||'').trim().toLowerCase(),box=$('#hier');
   foldKeys.clear();visRows=[];let h='';
   const F=hFocusInfo();box.classList.toggle('hfocus',!!F);hForce=F?hfKeys(hFocus):null;
@@ -6511,7 +6585,7 @@ function renderHier(){
       h+=tr({d:1,key:sk,foldable:true,open,on:m.id===curId&&hsel.size===0&&hierPick==='scene',icon:ico('scene'),label:enm(m.name)+(is3D(m)?' <span class="dimb" title="3D 게임 씬">3D</span>':''),start:P.start===m.id,data:`data-t="scene" data-s="${m.id}" data-rk="scene:${m.id}"`,
         acts:`<button class="ib" data-act="sdup" title="씬 복제" aria-label="씬 복제">${ico('copy')}</button><button class="ib" data-act="sdel" title="씬 삭제" aria-label="씬 삭제">${ico('x')}</button>`});
       if(!open)return;
-      const tk='tm:'+m.id,tOpen=q?false:isOpen(tk,true);
+      const tk='tm:'+m.id,tOpen=q?false:isOpen(tk,hDef());
       if(!q&&tmOn(m)){
         h+=tr({d:2,key:tk,foldable:true,open:tOpen,on:m.id===curId&&hsel.size===0&&hierPick==='tmfolder',icon:ico('folder'),label:'타일맵',sub:m.l.length,data:`data-t="folder" data-s="${m.id}" data-k="tm"`});
         if(tOpen)[...m.l.map((_,i)=>'l'+i),'col'].forEach(lk=>{
@@ -6523,7 +6597,7 @@ function renderHier(){
       h+=tr({d:2,key:gk,foldable:true,open:gOpen,on:m.id===curId&&hsel.size===0&&hierPick==='gofolder',icon:ico('folder'),label:'게임 오브젝트',sub:matches.length+(q?'/'+m.objs.length:''),data:`data-t="gofolder" data-s="${m.id}"`});
       if(gOpen){
         groups.filter(g=>!q||g.name.toLowerCase().includes(q)||matches.some(o=>o.group===g.id)).forEach(g=>{
-          const k2='g:'+g.id,members=matches.filter(o=>o.group===g.id),op=q?true:isOpen(k2,true);
+          const k2='g:'+g.id,members=matches.filter(o=>o.group===g.id),op=q?true:isOpen(k2,hDef());
           visRows.push({rk:g.id,s:m.id});
           h+=tr({d:3,key:k2,foldable:true,open:op,icon:ico('folder'),color:'var(--warn)',label:enm(g.name),sub:members.length,on:m.id===curId&&hsel.has(g.id),data:`data-t="group" data-s="${m.id}" data-rk="${g.id}"`,drag:true});
           if(op)members.filter(o=>!hasPar(o)).forEach(o=>{h+=objRow(m,o,4,!!q)});
@@ -6536,7 +6610,7 @@ function renderHier(){
         const ugs=m.uiGroups||[],cs=m.id===curId&&layerSel==='ui'&&hsel.size===0;
         const urow=(u,d)=>{uiRows.push({rk:u.id,s:m.id});return tr({d,off:u.visible===false,icon:ico(UI_ICON[u.type]),color:UI_COLOR[u.type],label:enm(u.name)+(u.visible===false?' <span class="wbadge">숨김</span>':''),sub:UI_NAMES[u.type],on:cs&&uiSel.has(u.id),data:`data-t="uiel" data-s="${m.id}" data-rk="${u.id}"`,drag:true,acts:`<button class="ib" data-act="udel" title="삭제" aria-label="삭제">${ico('x')}</button>`})};
         ugs.filter(g=>!q||g.name.toLowerCase().includes(q)||ul.some(u=>u.group===g.id)).forEach(g=>{
-          const k2='ug:'+g.id,mem=ul.filter(u=>u.group===g.id),op=q?true:isOpen(k2,true);uiRows.push({rk:g.id,s:m.id});
+          const k2='ug:'+g.id,mem=ul.filter(u=>u.group===g.id),op=q?true:isOpen(k2,hDef());uiRows.push({rk:g.id,s:m.id});
           h+=tr({d:3,key:k2,foldable:true,open:op,icon:ico('folder'),color:'var(--warn)',label:enm(g.name),sub:mem.length,on:cs&&uiSel.has(g.id),data:`data-t="uig" data-s="${m.id}" data-rk="${g.id}"`,drag:true});
           if(op)mem.forEach(u=>{h+=urow(u,4)});
         });
@@ -6984,6 +7058,7 @@ function addComponent(k,arg){
   if(k==='memo'){if(o.props.memo!=null){toast('이미 메모 컴포넌트가 있습니다');return}o.props.memo=''}
   else if(k==='mesh'){if(o.props.mesh){toast('이미 메시 렌더러 컴포넌트가 있습니다');return}o.props.mesh=MESH_DEF('cube')}
   else if(k==='rb3'){if(o.props.rb3){toast('이미 리지드바디 3D 컴포넌트가 있습니다');return}o.props.rb3=RB3_DEF();if(!o.props.col3)o.props.col3=COL3_DEF()}
+  else if(k==='motion3'){if(o.props.motion3){toast(_t('이미 3D 모션 컴포넌트가 있습니다'));return}o.props.motion3={clip:'idle',speed:1,amount:1,auto:true,fade:.2};if(window.MOTION3D)MOTION3D.preview(o,true)}
   else if(k==='col3'){if(o.props.col3){toast('이미 박스 콜라이더 3D 컴포넌트가 있습니다');return}o.props.col3=COL3_DEF()}
   else if(k==='light'&&is3D(m)){if(o.props.light){toast('이미 빛 컴포넌트가 있습니다');return}o.props.light=LIGHT3_DEF('point')}
   else if(k==='light'){if(o.props.light){toast('이미 빛 컴포넌트가 있습니다');return}o.props.light={color:'#ffd88a',intensity:1,radius:6,angle:360,dir:0,shadow:true,follow:o.type==='spawn'}}
@@ -7000,7 +7075,7 @@ function addComponent(k,arg){
   else if(k==='ps'){if(o.props.ps){toast('이미 파티클 시스템 컴포넌트가 있습니다');return}o.props.ps=PSYS.applyPreset(PSYS.DEF(),arg&&PSYS.PRESETS[arg]?arg:'fire');insFold.delete('cp')}
   else{
     if(o.type===k){toast(TYPES[k].label+' 컴포넌트가 이미 있습니다');return}
-    const keep={};['sprite','renderOff','sx','sy','sz','rot','rx','ry','mesh','memo','light','camera','box','shadow2d','animator','director','audio','volume','rb','rb3','col3','ps','flipX','flipY'].forEach(x=>{if(o.props[x]!==undefined)keep[x]=o.props[x]});
+    const keep={};['sprite','renderOff','sx','sy','sz','rot','rx','ry','mesh','memo','light','camera','box','shadow2d','animator','director','audio','volume','rb','rb3','col3','ps','flipX','flipY','motion3','part','mpiv'].forEach(x=>{if(o.props[x]!==undefined)keep[x]=o.props[x]});
     const was=o.type;o.type=k;o.props=Object.assign(TYPES[k].def(),keep);if(was==='spawn')dropHeroScript(o);dropRoleScripts(o,was);if(k==='spawn'){fixStart(m);giveHeroCamera(m,o);giveHeroScript(o);if(!P.playerSprite&&!o.props.sprite){giveHeroAnimator(o);anDirty()}}giveRoleScripts(o);renderScripts();
     if(was!=='empty')toast(TYPES[was].label+' 컴포넌트를 '+TYPES[k].label+'(으)로 교체했습니다');
   }
@@ -7023,8 +7098,9 @@ function removeComponent(k){
   else if(k==='rb')delete o.props.rb;
   else if(k==='rb3')delete o.props.rb3;
   else if(k==='col3')delete o.props.col3;
+  else if(k==='motion3'){if(window.MOTION3D){MOTION3D.preview(o,false);if(MOTION3D.winObjId()===o.id)MOTION3D.closeWindow()}delete o.props.motion3}
   else if(k==='ps'){delete o.props.ps;edPs.delete(o.id)}
-  else{const keep={};['sprite','renderOff','sx','sy','sz','rot','rx','ry','mesh','memo','light','camera','box','shadow2d','animator','director','audio','volume','rb','rb3','col3','ps','flipX','flipY'].forEach(x=>{if(o.props[x]!==undefined)keep[x]=o.props[x]});if(o.type==='spawn')dropHeroScript(o);dropRoleScripts(o,o.type);o.type='empty';o.props=keep;fixStart(cur());renderScripts()}
+  else{const keep={};['sprite','renderOff','sx','sy','sz','rot','rx','ry','mesh','memo','light','camera','box','shadow2d','animator','director','audio','volume','rb','rb3','col3','ps','flipX','flipY','motion3','part','mpiv'].forEach(x=>{if(o.props[x]!==undefined)keep[x]=o.props[x]});if(o.type==='spawn')dropHeroScript(o);dropRoleScripts(o,o.type);o.type='empty';o.props=keep;fixStart(cur());renderScripts()}
   commit();renderInsp();renderHier();need();
 }
 /* 인스펙터 컴포넌트 머리 우클릭: 켜기/끄기 · 접기/펼치기 · 제거 (각 버튼을 대신 눌러 줌) */
@@ -7044,12 +7120,12 @@ const insFold=new Set();
 const sprites=()=>assets.filter(a=>a.kind==='sprite');
 const num=(axis,attr,val,min,max)=>`<span class="num"><i>${axis}</i><input type="number" step="any" ${attr} min="${min}" max="${max}" value="${val}"></span>`;
 const compEn=n=>` <small style="color:var(--mute);font-weight:400">(${n})</small>`;
-const COMP_KIND={cmr:'gen',c:'role',cm:'gen',cl:'gen',cc:'gen',cv:'gen',cb:'gen',cs:'gen',ca:'gen',cd:'gen',cau:'gen',cr:'gen',cp:'gen',cr3:'gen',cb3:'gen',ur:'role'};
+const COMP_KIND={cmo:'gen',cmp:'gen',cmr:'gen',c:'role',cm:'gen',cl:'gen',cc:'gen',cv:'gen',cb:'gen',cs:'gen',ca:'gen',cd:'gen',cau:'gen',cr:'gen',cp:'gen',cr3:'gen',cb3:'gen',ur:'role'};
 /* ===== 컴포넌트 켜기/끄기 (enabled) =====
    끈 컴포넌트는 값은 그대로 두고 동작만 멈춥니다 (유니티 인스펙터 머리의 체크박스).
    저장: props.<컴포넌트>.on = false · 스프라이트 렌더러는 props.renderOff = true · 스크립트는 inst.on = false · UI 컴포넌트는 c.on = false
    플레이 중에 바꾸면 플레이 사본에만 적용되어 정지하면 되돌아갑니다 */
-const CEN_KEY={cmr:'mesh',renderer:'renderer',cl:'light',cc:'camera',cv:'volume',cb:'box',cs:'shadow2d',ca:'animator',cd:'director',cau:'audio',cr3:'rb3',cb3:'col3'};
+const CEN_KEY={cmo:'motion3',cmr:'mesh',renderer:'renderer',cl:'light',cc:'camera',cv:'volume',cb:'box',cs:'shadow2d',ca:'animator',cd:'director',cau:'audio',cr3:'rb3',cb3:'col3'};
 const compHas=(o,k)=>!!(o&&o.props)&&(k==='renderer'?!o.mgr:!!o.props[k]&&typeof o.props[k]==='object');
 const compOn=(o,k)=>compHas(o,k)&&(k==='renderer'?o.props.renderOff!==true:o.props[k].on!==false);
 function setCompOn(o,k,v){if(!compHas(o,k))return;if(k==='renderer'){if(v)delete o.props.renderOff;else o.props.renderOff=true;return}if(v)delete o.props[k].on;else o.props[k].on=false}
@@ -7057,7 +7133,7 @@ if(window.TI18N)TI18N.add({"스스로 빛남":["Emission","自己発光","自发
 if(window.TI18N)TI18N.add({"리지드바디 3D": ["Rigidbody 3D", "リジッドボディ 3D", "刚体 3D"], "박스 콜라이더 3D": ["Box Collider 3D", "ボックスコライダー 3D", "盒碰撞体 3D"], "리지드바디 3D (Rigidbody) · 물리": ["Rigidbody 3D · physics", "リジッドボディ 3D (Rigidbody) · 物理", "刚体 3D (Rigidbody) · 物理"], "박스 콜라이더 3D (BoxCollider)": ["Box Collider 3D", "ボックスコライダー 3D (BoxCollider)", "盒碰撞体 3D (BoxCollider)"], "메시 렌더러 · 리지드바디 3D · 박스 콜라이더 3D": ["Mesh Renderer · Rigidbody 3D · Box Collider 3D", "メッシュレンダラー · リジッドボディ 3D · ボックスコライダー 3D", "网格渲染器 · 刚体 3D · 盒碰撞体 3D"], "리지드바디 2D · 2D 콜라이더 · 그림자": ["Rigidbody 2D · 2D collider · shadow", "リジッドボディ 2D · 2D コライダー · 影", "刚体 2D · 2D 碰撞体 · 阴影"], "중력 사용": ["Use Gravity", "重力を使用", "使用重力"], "키네마틱": ["Is Kinematic", "キネマティック", "运动学"], "메시에 맞춤": ["Fit to mesh", "メッシュに合わせる", "适配网格"], "중심": ["Center", "中心", "中心"], "박스 콜라이더 3D가 없어서 다른 것에 부딪쳐도 멈추지 않는다.": ["There is no Box Collider 3D, so it won't stop when it hits things.", "ボックスコライダー 3D がないため、ぶつかっても止まりません。", "没有盒碰撞体 3D，碰到东西也不会停下。"], "박스 콜라이더 3D 붙이기": ["Add Box Collider 3D", "ボックスコライダー 3D を追加", "添加盒碰撞体 3D"], "이미 리지드바디 3D 컴포넌트가 있습니다": ["This already has a Rigidbody 3D component", "すでにリジッドボディ 3D コンポーネントがあります", "已经有刚体 3D 组件"], "이미 박스 콜라이더 3D 컴포넌트가 있습니다": ["This already has a Box Collider 3D component", "すでにボックスコライダー 3D コンポーネントがあります", "已经有盒碰撞体 3D 组件"]});
 if(window.TI18N)TI18N.add({'켜기 / 끄기 (enabled) · 끄면 설정은 그대로 두고 동작만 멈춘다':['On / off (enabled) · turning it off keeps its settings and only stops what it does','オン / オフ（enabled）· オフにすると設定はそのままで動作だけ止まります','开 / 关（enabled）· 关闭后保留设置，只停止其作用'],'컴포넌트 켜기 / 끄기':['Turn component on / off','コンポーネントのオン / オフ','开启 / 关闭组件'],'{name}의 오디오 소스가 꺼져 있어 재생할 수 없습니다 (인스펙터 체크박스 · audioSource.enabled)':['Can’t play {name}’s Audio Source because it is disabled (Inspector checkbox · audioSource.enabled)','{name} のオーディオソースがオフのため再生できません（インスペクターのチェックボックス · audioSource.enabled）','{name} 的音频源已关闭，无法播放（检查器复选框 · audioSource.enabled）']});
 const cenBox=(at,on)=>`<input type="checkbox" class="cen" ${at}${on?' checked':''} title="켜기 / 끄기 (enabled) · 끄면 설정은 그대로 두고 동작만 멈춘다" aria-label="컴포넌트 켜기 / 끄기">`;
-const COMP_RM={cmr:'mesh',c:'type',cm:'memo',cl:'light',cc:'camera',cv:'volume',cb:'box',cs:'shadow2d',ca:'animator',cd:'director',cau:'audio',cr:'rb',cp:'ps',cr3:'rb3',cb3:'col3'};
+const COMP_RM={cmo:'motion3',cmr:'mesh',c:'type',cm:'memo',cl:'light',cc:'camera',cv:'volume',cb:'box',cs:'shadow2d',ca:'animator',cd:'director',cau:'audio',cr:'rb',cp:'ps',cr3:'rb3',cb3:'col3'};
 function comp(key,icon,title,body,tip){const ck=COMP_KIND[key],uk=key==='ur',uu=uk?getUi():null,so=ck==='role'&&!uk?getSel():null,rc=uu?UI_COLOR[uu.type]:so&&TYPES[so.type]?TYPES[so.type].color:'',rt=ck?`<i class="rtag ${ck}"${rc?` style="--bc:${rc}"`:''} title="${ck==='role'?(uk?'역할 컴포넌트 · UI 요소당 하나만 가질 수 있다 (컴포넌트 추가에서 다른 역할로 바꿀 수 있다)':'역할 컴포넌트 · 오브젝트당 하나만 가질 수 있다'):'일반 컴포넌트 · 여러 개를 함께 가질 수 있다'}">${ck==='role'?'역할':'일반'}</i>`:'';const rm=COMP_RM[key]||'';const ek=CEN_KEY[key],eo=ek?inspObj():null,eh=compHas(eo,ek),eon=eh&&compOn(eo,ek);return`<div class="comp${insFold.has(key)?' closed':''}${eh&&!eon?' coff':''}" data-comp="${key}"><button class="chead">${ico(icon)}${eh?'<i class="censp"></i>':''}<span>${title}</span>${rt}</button>${eh?cenBox(`data-cen="${ek}"`,eon):''}${qb(tip,'cq')}${rm?`<button class="crm" data-rm="${rm}" title="컴포넌트 제거" aria-label="컴포넌트 제거">✕</button>`:''}<div class="cbody">${body}</div></div>`}
 const darkComp=m=>comp('dark','sun','어둠 (조명)'+compEn('Darkness'),
       fr('어둠 사용',`<input type="checkbox" data-s="dark"${m.dark.on?' checked':''}>`,false,'enabled','켜면 화면이 어두워지고, 빛(Light) 컴포넌트를 가진 게임 오브젝트 주변만 밝아진다.')+
@@ -7185,6 +7261,8 @@ function renderInsp0(){
     '오브젝트 둘레에 보이지 않는 상자를 만들어, 플레이 중 주인공과 몬스터가 지나가지 못하게 막는다. 트리거로 바꾸면 막지 않고 닿았는지만 알려 준다. 타일 칸을 막을 때는 콜라이더 레이어를 쓴다.');}
   if(p.col3)h+=col3Comp(o);
   if(p.rb3)h+=rb3Comp(m,o);
+  if(p.motion3)h+=motion3Comp(o);
+  {const pc=motionPartComp(m,o);if(pc)h+=pc}
   if(p.rb)h+=rbComp(m,o);
   if(p.ps)h+=psComp(o);
   if(p.shadow2d){const sc=p.shadow2d;h+=comp('cs','shadow','그림자 캐스터 2D'+compEn('ShadowCaster2D'),
@@ -7517,7 +7595,13 @@ $('#insp').addEventListener('input',e=>{
     else{const q=clamp(v,-1000,1000)||1;if(q===1)delete o0.props[k0];else o0.props[k0]=q}
     renderHier();need();return}
   if(t.dataset.mesh){const o0=getSel(),me=o0&&o0.props.mesh;if(!me)return;const k0=t.dataset.mesh;
-    if(k0==='shadow')me.shadow=t.checked;else if(k0==='emit'){if(t.checked)me.emit=true;else delete me.emit;commit()}else if(k0==='gloss'){const v=parseFloat(t.value);if(isNaN(v))return;me.gloss=clamp(v,0,1)}else if(k0==='tex'){if(t.value)me.tex=t.value;else delete me.tex}else me[k0]=t.value;
+    if(k0==='shadow')me.shadow=t.checked;else if(k0==='emit'){if(t.checked)me.emit=true;else delete me.emit;commit()}else if(k0==='gloss'){const v=parseFloat(t.value);if(isNaN(v))return;me.gloss=clamp(v,0,1);if(me.shape==='model')me.glossSet=true}else if(k0==='tex'){if(t.value)me.tex=t.value;else delete me.tex}
+    else if(k0==='model'){if(t.value==='+imp'){t.value=me.model||'';mdlPick();return}const a=mdlOf(t.value);if(!a)return;me.model=a.id;me.anim=(a.anims||[]).find(n=>/idle|대기|stand/i.test(n))||'';if(!o0.name||/^(큐브|구|캡슐|원기둥|평면|쿼드|Cube|Sphere)/.test(o0.name))o0.name=a.name;commit();renderInsp();renderHier()}
+    else if(k0==='anim'){me.anim=t.value;commit()}
+    else if(k0==='speed'){const v=parseFloat(t.value);if(isNaN(v))return;me.speed=clamp(v,0,10);if(me.speed===1)delete me.speed}
+    else if(k0==='shape'&&t.value==='model'){me.shape='model';if(!mdlOf(me.model)){const a=models.slice().sort(byName)[0];if(a){me.model=a.id;me.anim=(a.anims||[]).find(n=>/idle|대기|stand/i.test(n))||''}}me.color='#ffffff';commit();renderInsp();renderHier()}
+    else if(k0==='shape'&&me.shape==='model'){me.shape=t.value;delete me.model;delete me.anim;delete me.speed;delete me.glossSet;if(me.color==='#ffffff')me.color='#d8d8de';commit();renderInsp();renderHier()}
+    else me[k0]=t.value;
     need();return}
   if(t.dataset.sky){const s0=Object.assign(skyOf(m),m.sky||{});s0[t.dataset.sky]=t.value;m.sky=s0;need();if(t.dataset.sky==='mode')setTimeout(()=>{commit();renderInsp()},0);return}
   if(t.dataset.s==='name'){m.name=t.value;renderHier();return}
@@ -7590,10 +7674,10 @@ $('#insp').addEventListener('click',e=>{
   if(id==='iDup'){duplicateSel();return}
   if(id==='iAddComp'){const o=inspObj();if(!o)return;
     if(o.mgr){showMenu(e.target,[{head:'매니저 컴포넌트',sub:'씬에 보이지 않는 컴포넌트만 붙일 수 있다',kind:'gen'},{label:'오디오 소스 (AudioSource)',ic:'sound',kind:'gen',checked:!!o.props.audio,fn:()=>addComponent('audio')},{label:'메모',ic:'gear',kind:'gen',checked:o.props.memo!=null,fn:()=>addComponent('memo')}],false);return}
-    const G=[['mesh','메시 렌더러 (MeshRenderer) · 3D','m3cube',!!o.props.mesh],['box','박스 콜라이더 2D (BoxCollider2D)','rect',!!o.props.box],['shadow2d','그림자 캐스터 2D (ShadowCaster2D)','shadow',!!o.props.shadow2d],['animator','애니메이터 (Animator)','animator',!!o.props.animator],['director','플레이어블 디렉터 (PlayableDirector)','timeline',!!o.props.director],['audio','오디오 소스 (AudioSource)','sound',!!o.props.audio],['light','빛 (Light)','sun',!!o.props.light],['camera','카메라 (Camera)','cam',!!o.props.camera],['volume','볼륨 (Volume) · 후처리','volume',!!o.props.volume],['rb','리지드바디 2D (Rigidbody2D) · 물리','rb',!!o.props.rb],['rb3','리지드바디 3D (Rigidbody) · 물리','rb',!!o.props.rb3],['col3','박스 콜라이더 3D (BoxCollider)','m3cube',!!o.props.col3],['ps','파티클 시스템 (ParticleSystem)','spark',!!o.props.ps],['memo','메모','gear',o.props.memo!=null]],
+    const G=[['mesh','메시 렌더러 (MeshRenderer) · 3D','m3cube',!!o.props.mesh],['box','박스 콜라이더 2D (BoxCollider2D)','rect',!!o.props.box],['shadow2d','그림자 캐스터 2D (ShadowCaster2D)','shadow',!!o.props.shadow2d],['animator','애니메이터 (Animator)','animator',!!o.props.animator],['director','플레이어블 디렉터 (PlayableDirector)','timeline',!!o.props.director],['audio','오디오 소스 (AudioSource)','sound',!!o.props.audio],['light','빛 (Light)','sun',!!o.props.light],['camera','카메라 (Camera)','cam',!!o.props.camera],['volume','볼륨 (Volume) · 후처리','volume',!!o.props.volume],['rb','리지드바디 2D (Rigidbody2D) · 물리','rb',!!o.props.rb],['rb3','리지드바디 3D (Rigidbody) · 물리','rb',!!o.props.rb3],['col3','박스 콜라이더 3D (BoxCollider)','m3cube',!!o.props.col3],['motion3','3D 모션 (Motion3D) · 걷기 · 점프 · 춤 …','animator',!!o.props.motion3],['ps','파티클 시스템 (ParticleSystem)','spark',!!o.props.ps],['memo','메모','gear',o.props.memo!=null]],
       R=[['npc','대화 (Npc)','info'],['event','이벤트 트리거 (EventTrigger)','flag'],['item','아이템 픽업 (Item)','cube'],['portal','씬 전환 포탈 (Portal)','split'],['spawn','주인공','user'],['monster','몬스터 (Monster)','game']];
     /* 3D 씬: 2D 전용 컴포넌트(박스 콜라이더 2D · 그림자 캐스터 2D)와 역할(2D 게임용)은 접힌 묶음으로 — 펼치면 그대로 붙일 수 있음 */
-    const d3=is3D(cur()),D2=new Set(['box','shadow2d','rb']),D3=new Set(['mesh','rb3','col3']);
+    const d3=is3D(cur()),D2=new Set(['box','shadow2d','rb']),D3=new Set(['mesh','rb3','col3','motion3']);
     const gi=c=>({label:c[1],ic:c[2],kind:'gen',checked:c[3],fn:()=>addComponent(c[0])}),
       ri=c=>({label:c[1],ic:c[2],kind:'role',col:TYPES[c[0]].color,checked:o.type===c[0],fn:()=>addComponent(c[0])}),
       roleHead={head:'역할 컴포넌트',sub:'오브젝트당 하나만 · 새로 고르면 지금 역할과 교체된다',kind:'role'};
@@ -8350,7 +8434,7 @@ function csExec(stmt,o,inst,ctx){
   if((mm=/^(?:UIGroup|GameObject|var)\s+([A-Za-z_]\w*)\s*=\s*((?:GameObject|UIGroup)\.Find\s*\(\s*"[^"]*"\s*\))$/.exec(stmt))){
     const t=csResolve(csSplitRef(mm[2]),o,inst,ctx,true);(ctx.locals||(ctx.locals={}))[mm[1]]=t?t.o:null;return true;
   }
-  if(/^Application\.Quit\s*\(\s*\)$/.test(stmt)){log('Application.Quit()');setTimeout(()=>{if(play)stopPlay()},0);return true}
+  if(/^Application\.Quit\s*\(\s*\)$/.test(stmt)){log('Application.Quit()');setTimeout(()=>{if(play){if(GAME_MODE){gameQuit=true;stopPlay();gameEnd()}else stopPlay()}},0);return true}
   if((mm=/^SceneManager\.LoadScene\s*\(\s*"((?:[^"\\]|\\.)*)"\s*\)$/.exec(stmt))){
     const q=P.maps.find(x=>x.name===mm[1]);
     if(!q)warn(`씬 '${mm[1]}'을(를) 찾을 수 없습니다`);else{log(`SceneManager.LoadScene("${q.name}")`);setTimeout(()=>{if(play)enter(q.id,null,null)},0)}
@@ -8568,7 +8652,7 @@ function setObjTile(m,o,x,y){
 }
 /* 3D 씬의 transform (유니티와 같은 Vector3 · Y 위) */
 function tr3Proxy(m,o){
-  const M3=R3D.math,R=()=>M3.rot3(...r3(o)),V=a=>CsV(a[0],a[1],a[2],true),setR=a=>{const f=x=>+((((x%360)+540)%360)-180).toFixed(3);o.props.rx=f(a[0]);o.props.ry=f(a[1]);o.props.rot=f(a[2]);['rx','ry','rot'].forEach(k=>{if(!o.props[k])delete o.props[k]})};
+  const M3=R3D.math,R=()=>M3.rot3(...r3(o)),V=a=>CsV(a[0],a[1],a[2],true),setR=a=>{const R0=M3.rot3(...r3(o)),f=x=>+((((x%360)+540)%360)-180).toFixed(3);o.props.rx=f(a[0]);o.props.ry=f(a[1]);o.props.rot=f(a[2]);['rx','ry','rot'].forEach(k=>{if(!o.props[k])delete o.props[k]});rotKids3(m,o,R0,M3.rot3(...r3(o)))};
   const setP=q=>{const c=p3(o);mv3(m,o,q.x-c[0],q.y-c[1],q.z-c[2])};
   return{__h:'Transform',__o:o,name:o.name,
     get(n){
@@ -8922,6 +9006,7 @@ function csGetComp(m,o,T){
       case'Collider2D':{if(o.props&&o.props.box)return colProxy(m,o);const k=implicitKind(m,o);return k?colProxy(m,o,k):null}
       case'ParticleSystem':return o.props&&o.props.ps?psProxy(m,o):null;
       case'SpriteRenderer':return srProxy(m,o);
+      case'Motion3D':return o.props&&o.props.motion3&&window.MOTION3D?MOTION3D.proxy(m,o):null;
       case'MonoBehaviour':{const i=(o.scripts||[])[0];return i?scriptCompProxy(m,o,i):null}
     }
   }
@@ -9305,6 +9390,7 @@ function col3Norm(c){const o=Object.assign(COL3_DEF(),c||{});['w','h','d'].forEa
 function col3Local(o){
   const c=o.props.col3,msh=o.props.mesh,sh=msh&&R3D.shapes&&R3D.shapes[msh.shape];
   if(c&&!c.auto){const C=[+c.cx||0,+c.cy||0,+c.cz||0],H=[(+c.w||1)/2,(+c.h||1)/2,(+c.d||1)/2];return[[C[0]-H[0],C[1]-H[1],C[2]-H[2]],[C[0]+H[0],C[1]+H[1],C[2]+H[2]]]}
+  if(msh&&msh.shape==='model'){const b=mdlBounds(msh.model);return[b[0].slice(),b[1].slice()]}
   if(sh&&sh.b){const b=sh.b;return[[b[0][0],Math.min(b[0][1],msh.shape==='plane'?-.05:b[0][1]),b[0][2]],[b[1][0],b[1][1],b[1][2]]]}
   return[[-.5,-.5,-.5],[.5,.5,.5]];
 }
@@ -9429,6 +9515,57 @@ function rb3Proxy(m,o){
       case'MovePosition':S().mv=q3(a[0]);return null;case'MoveRotation':return null;case'AddTorque':case'Sleep':case'WakeUp':return null;
       case'IsSleeping':return false}
       throw csUnsup('Rigidbody.'+n+'()')}};
+}
+/* ===================== 3D 모션 (Motion3D) 인스펙터 · 연결 (motion3d.js) ===================== */
+if(window.TI18N)TI18N.add({"게임이 끝났습니다": ["The game has ended", "ゲームが終わりました", "游戏结束了"], "다시 시작": ["Restart", "もう一度", "重新开始"], "이미 3D 모션 컴포넌트가 있습니다": ["This object already has a 3D Motion component", "すでに 3D モーションコンポーネントがあります", "已有 3D 动作组件"], "모션 창 열기…": ["Open Motion window…", "モーションウィンドウを開く…", "打开动作窗口…"], "■ 미리보기 끄기": ["■ Stop preview", "■ プレビュー停止", "■ 停止预览"], "▶ 씬에서 미리보기": ["▶ Preview in scene", "▶ シーンでプレビュー", "▶ 在场景中预览"], "움직이는 부위: {p}": ["Moving parts: {p}", "動く部位: {p}", "可动部位：{p}"], "자식 오브젝트(부위)가 없어서 오브젝트 전체만 움직인다. 「3D 캐릭터 (사람형)」을 만들거나 자식의 「모션 부위」를 정해 보자.": ["No child parts, so only the whole object moves. Create a “3D Character (humanoid)” or set children’s “Motion Part”.", "子オブジェクト（部位）がないので全体だけが動きます。「3D キャラクター（人型）」を作るか、子の「モーション部位」を設定しましょう。", "没有子对象（部位），只能整体移动。可以创建“3D 角色（人形）”或设置子对象的“动作部位”。"], "이름으로 짐작": ["Guess from name", "名前から推測", "根据名称判断"], "움직이지 않음": ["Don’t move", "動かさない", "不动"], "자동 (팔 · 다리 = 위 끝, 머리 · 몸통 = 아래 끝)": ["Auto (arms · legs = top, head · body = bottom)", "自動（腕・脚 = 上端、頭・胴 = 下端）", "自动（手臂 · 腿 = 顶端，头 · 躯干 = 底端）"], "위 끝": ["Top", "上端", "顶端"], "가운데": ["Center", "中央", "中心"], "아래 끝": ["Bottom", "下端", "底端"], "3D 캐릭터 (사람형)": ["3D Character (humanoid)", "3D キャラクター（人型）", "3D 角色（人形）"], "몸통 · 머리 · 팔 · 다리 부위와 3D 모션(걷기 · 점프 · 춤 …)이 붙은 캐릭터": ["A character with body, head, arm and leg parts plus 3D Motion (walk · jump · dance …)", "胴・頭・腕・脚の部位と 3D モーション（歩く・ジャンプ・ダンス…）付きのキャラクター", "带有躯干 · 头 · 手臂 · 腿部位和 3D 动作（行走 · 跳跃 · 跳舞…）的角色"], "3D 모션 (Motion3D) · 걷기 · 점프 · 춤 …": ["3D Motion (Motion3D) · walk · jump · dance …", "3D モーション (Motion3D)・歩く・ジャンプ・ダンス…", "3D 动作 (Motion3D) · 行走 · 跳跃 · 跳舞 …"], "3D 모션": ["3D Motion", "3D モーション", "3D 动作"], "모션 부위": ["Motion Part", "モーション部位", "动作部位"], "부위": ["Part", "部位", "部位"], "관절 위치": ["Joint position", "関節の位置", "关节位置"], "바꿀 때 섞기(초)": ["Blend time (s)", "切り替えブレンド（秒）", "切换混合（秒）"], "시작할 때 재생": ["Play on start", "開始時に再生", "开始时播放"], "지금 (실시간)": ["Now (live)", "現在（リアルタイム）", "当前（实时）"], "내보내기 모듈(js/engine/exporter.js)을 불러오지 못했습니다": ["Could not load the export module (js/engine/exporter.js)", "書き出しモジュール (js/engine/exporter.js) を読み込めませんでした", "无法加载导出模块 (js/engine/exporter.js)"]});
+function motion3Comp(o){
+  const mo=o.props.motion3,MO=window.MOTION3D;if(!MO)return'';
+  const L=MO.list(),cur=mo.clip||'idle',pv=MO.isPreview(o),live=play&&play.mo&&play.mo.get(o.id);
+  const opt=L.map(c=>`<option value="${esc(c.key)}"${c.key===cur?' selected':''}>${esc(c.preset?_t(c.name)+' ('+c.en+')':c.name+' ★')}</option>`).join('');
+  const parts=(()=>{const m=cur3();if(!m)return[];const out=[];(function walk(x){m.objs.forEach(c=>{if(c.parent===x.id){const r=MO.partOf(c);if(r)out.push(_t(MO.ROLES.find(q=>q[0]===r)[1]));walk(c)}})})(o);return out})();
+  let h=fr('모션',`<select data-mo="clip">${opt}</select>`,false,'clip','재생할 모션이다. 프리셋(대기 · 걷기 · 달리기 · 점프 …)이나 모션 창에서 만든 내 모션(★)을 고른다.')+
+    fr('빠르기',num('S','data-mo="speed" data-step="0.05"',mo.speed==null?1:+mo.speed,0,10),false,'speed','1이 보통 빠르기이다. 2면 두 배로 빠르게 움직인다.')+
+    fr('세기',num('A','data-mo="amount" data-step="0.05"',mo.amount==null?1:+mo.amount,0,5),false,'amount','팔다리를 얼마나 크게 움직일지이다. 0.5면 살짝, 1.5면 크게 움직인다.')+
+    fr('바꿀 때 섞기(초)',num('F','data-mo="fade" data-step="0.05"',mo.fade==null?.2:+mo.fade,0,3),false,'fadeTime','Play로 다른 모션으로 바꿀 때 두 모션을 섞어 부드럽게 넘어가는 시간이다.')+
+    fr('시작할 때 재생',`<input type="checkbox" data-mo="auto"${mo.auto!==false?' checked':''}>`,false,'playOnStart','켜면 플레이를 시작하자마자 이 모션을 재생한다.')+
+    `<div class="irow" style="gap:6px;flex-wrap:wrap"><button class="btn sm pri" type="button" data-moact="win">${esc(_t('모션 창 열기…'))}</button><button class="btn sm${pv?' on':''}" type="button" data-moact="pv">${esc(_t(pv?'■ 미리보기 끄기':'▶ 씬에서 미리보기'))}</button></div>`+
+    `<p class="hint">${esc(parts.length?_t('움직이는 부위: {p}',{p:parts.join(' · ')}):_t('자식 오브젝트(부위)가 없어서 오브젝트 전체만 움직인다. 「3D 캐릭터 (사람형)」을 만들거나 자식의 「모션 부위」를 정해 보자.'))}</p>`;
+  if(live)h+=fr('지금 (실시간)',`<span style="font-family:var(--f-mono)">${esc(MO.nameOf(live.key))} · ${live.t.toFixed(2)}s${live.on?'':' · ■'}</span>`,false,'time','플레이 중 지금 재생하는 모션과 시간이다.');
+  return comp('cmo','animator','3D 모션'+compEn('Motion3D'),h,'3D 오브젝트와 그 자식 부위(몸통 · 머리 · 팔 · 다리)를 모션으로 움직인다. 프리셋을 고르기만 하면 걷고 뛰고 춤추며, 모션 창에서 키를 찍어 내 모션을 만들 수 있다. 스크립트에서 GetComponent<Motion3D>().Play("Walk")로 바꾼다.');
+}
+const cur3=()=>{try{return cur()}catch(e){return null}};
+/* 3D 모션이 붙은 모델의 자식: 「모션 부위」 */
+function motionPartComp(m,o){
+  if(!window.MOTION3D||!o||!o.parent||isUiEl(o))return'';
+  let a=m.objs.find(q=>q.id===o.parent),ok=false;for(let i=0;a&&i<30;i++){if(a.props&&a.props.motion3){ok=true;break}a=m.objs.find(q=>q.id===a.parent)}
+  if(!ok)return'';
+  const cur=o.props.part||'',gs=MOTION3D.guessPart(o.name);
+  const opt=`<option value=""${!cur?' selected':''}>${esc(_t('이름으로 짐작'))}${gs?' → '+esc(_t(MOTION3D.ROLES.find(q=>q[0]===gs)[1])):''}</option><option value="none"${cur==='none'?' selected':''}>${esc(_t('움직이지 않음'))}</option>`+
+    MOTION3D.ROLES.filter(r=>r[0]!=='root').map(r=>`<option value="${r[0]}"${cur===r[0]?' selected':''}>${esc(_t(r[1]))} (${r[2]})</option>`).join('');
+  const pv=o.props.mpiv||'';
+  return comp('cmp','animator','모션 부위'+compEn('Motion Part'),
+    fr('부위',`<select data-mop="part">${opt}</select>`,false,'part','부모 모델의 3D 모션이 이 오브젝트를 어느 부위로 움직일지 정한다.')+
+    fr('관절 위치',`<select data-mop="mpiv"><option value=""${!pv?' selected':''}>${esc(_t('자동 (팔 · 다리 = 위 끝, 머리 · 몸통 = 아래 끝)'))}</option><option value="top"${pv==='top'?' selected':''}>${esc(_t('위 끝'))}</option><option value="center"${pv==='center'?' selected':''}>${esc(_t('가운데'))}</option><option value="bottom"${pv==='bottom'?' selected':''}>${esc(_t('아래 끝'))}</option></select>`,false,'pivot','이 부위가 돌아가는 축의 위치이다. 어깨처럼 위 끝을 축으로 돌면 팔을 흔드는 모양이 된다.'),
+    '부모(조상)에 붙은 3D 모션 컴포넌트가 이 부위를 움직인다.');
+}
+$('#insp').addEventListener('change',e=>{const t=e.target,o=getSel();if(!o||!t.dataset)return;
+  if(t.dataset.mo&&o.props.motion3){const mo=o.props.motion3,k=t.dataset.mo;
+    if(k==='clip'){mo.clip=t.value;if(window.MOTION3D&&MOTION3D.isPreview(o))MOTION3D.preview(o,true);if(play&&play.mo){const s=play.mo.get(o.id);if(s){const px=MOTION3D.proxy(cur(),o);px.call('Play',[t.value])}}}
+    else if(k==='auto')mo.auto=t.checked;
+    else{const v=parseFloat(t.value);if(isNaN(v))return;mo[k]=clamp(v,0,k==='amount'?5:k==='fade'?3:10)}
+    commit();renderInsp();need();return}
+  if(t.dataset.mop){if(t.value)o.props[t.dataset.mop]=t.value;else delete o.props[t.dataset.mop];commit();need();return}
+});
+$('#insp').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-moact]');if(!b)return;const o=getSel();if(!o||!o.props.motion3||!window.MOTION3D)return;
+  if(b.dataset.moact==='win'){MOTION3D.openWindow(o);try{learnEmit('motion:window')}catch(_){}}
+  else if(b.dataset.moact==='pv'){MOTION3D.preview(o,!MOTION3D.isPreview(o));renderInsp()}});
+/* 3D 캐릭터 (사람형): 몸통 · 머리 · 팔 · 다리를 자식으로 가진 모델 + 3D 모션 */
+function createHumanoid(){
+  const m=cur();if(m.objs.length+7>MAXOBJ){toast(_t('게임 오브젝트는 씬당 {n}개까지 만들 수 있습니다',{n:MAXOBJ}));return}
+  const t=is3D(m)?v3Of(m).t:[0,0,0];const X=Math.round(t[0]*2)/2,Z=Math.round(t[2]*2)/2;
+  const add=(name,x,y,z,props,parent)=>{const o=addObj(m,'empty',+x.toFixed(3),+y.toFixed(3),{name});if(z)o.z=+z.toFixed(3);Object.assign(o.props,props);if(parent)o.parent=parent;return o};
+  const root=MOTION3D.humanoid(add,X,0,Z);sel=root.id;setHsel(new Set([root.id]),root.id);if(layerSel!=='obj')setLayer('obj');
+  commit();renderInsp();renderHier();need();MOTION3D.preview(root,true);toast(_t('{name}을(를) 만들었습니다',{name:root.name}));try{learnEmit('motion:humanoid')}catch(_){}
 }
 /* 인스펙터 */
 function rb3Comp(m,o){
@@ -10996,7 +11133,7 @@ function openSceneSettings(){
   renderInsp();renderHier();need();
 }
 function exportData(withImg){
-  return{format:'dungeon-map-maker',version:2,tileSize:TS,tilesPerSheetMax:PER,name:P.name,start:P.start,playerSprite:P.playerSprite,nextN:P.nextN,scripts:P.scripts,heroScript:P.heroScript,heroScripts:P.heroScripts,heroTileInit:P.heroTileInit,heroInit:true,roleIds:P.roleIds,roleInit:true,sfmap:P.sfmap,anim:anData(),animInit:true,animV2:true,mgrs:P.mgrs,mgrInit:true,mgrV2:!!P.mgrV2,vgraphs:P.vgraphs||[],stiles:P.stiles||[],stN:P.stN||0,audio:audios.map(a=>Object.assign({id:a.id,name:a.name,size:a.size,dur:a.dur,mime:a.mime},withImg?{data:a.src}:{},a.tsl?{tsl:a.tsl}:{})),fonts:fonts.map(a=>Object.assign({id:a.id,name:a.name,size:a.size},withImg?{data:a.src}:{})),
+  return{format:'dungeon-map-maker',version:2,tileSize:TS,tilesPerSheetMax:PER,name:P.name,start:P.start,playerSprite:P.playerSprite,nextN:P.nextN,scripts:P.scripts,heroScript:P.heroScript,heroScripts:P.heroScripts,heroTileInit:P.heroTileInit,heroInit:true,roleIds:P.roleIds,roleInit:true,sfmap:P.sfmap,anim:anData(),animInit:true,animV2:true,mgrs:P.mgrs,mgrInit:true,mgrV2:!!P.mgrV2,vgraphs:P.vgraphs||[],stiles:P.stiles||[],stN:P.stN||0,motions:P.motions||[],...(P.hierFold?{hierFold:true}:{}),audio:audios.map(a=>Object.assign({id:a.id,name:a.name,size:a.size,dur:a.dur,mime:a.mime},withImg?{data:a.src}:{},a.tsl?{tsl:a.tsl}:{})),fonts:fonts.map(a=>Object.assign({id:a.id,name:a.name,size:a.size},withImg?{data:a.src}:{})),models:models.filter(a=>withImg||mdlUse(a.id)).map(a=>Object.assign({id:a.id,name:a.name,size:a.size,tris:a.tris,anims:a.anims,dims:a.dims,fmt:a.fmt||'glb'},withImg?{data:a.src,thumb:a.thumb||''}:{})),
     assets:assets.map(a=>{const r={id:a.id,n:a.n,name:a.name,kind:a.kind,tileW:a.tw,tileH:a.th,cols:a.cols,rows:a.rows,theme:a.theme,solid:a.solid,spriteMode:a.mode||'single',sprites:(a.slices||[]).map(q=>({id:q.id,name:q.name,x:q.x,y:q.y,w:q.w,h:q.h,pivotX:q.px,pivotY:q.py}))};if(withImg)r.image=a.src;return r}),maps:P.maps};
 }
 function doExport(){
@@ -11011,13 +11148,21 @@ maps[].ui[] = UI 요소 (type, anchor, x, y, w, h, l·r·t·b(늘이기 여백),
   [{t:'복사',cls:'pri',fn:()=>{const t=$('#exTxt');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('복사했습니다')).catch(()=>{try{document.execCommand('copy')}catch(e){}toast('선택된 텍스트를 복사하세요')});return false}},{t:'닫기'}]);
   const fill=()=>{$('#exTxt').value=JSON.stringify(exportData($('#exImg').checked))};fill();$('#exImg').onchange=fill;
 }
+/* ===================== 게임 내보내기 (js/engine/exporter.js) ===================== */
+function gameExport(kind){
+  if(!window.TEXPORT){toast(_t('내보내기 모듈(js/engine/exporter.js)을 불러오지 못했습니다'));return}
+  try{if(play)stopPlay()}catch(e){}
+  TEXPORT.open(kind,{P:()=>P,exportData,assets:()=>assets,audios:()=>audios,fonts:()=>fonts,models:()=>models,toast,openModal,esc,_t,TS,PER,save:()=>{try{if(!EXAMPLE&&!LEARN_EMBED)save(true)}catch(e){}},
+    dim:m=>is3D(m)?'3d':'2d',anim:()=>anData(),motions:()=>P.motions||[],editUrl:()=>location.href});
+  try{learnEmit('export:'+kind)}catch(_){}
+}
 function doImport(){
   openModal('가져오기',`<p class="hint" style="margin-top:0">내보낸 JSON을 붙여 넣거나 파일을 선택하세요. 현재 프로젝트는 덮어쓰기 됩니다. 에셋 이미지가 포함돼 있으면 함께 가져옵니다.</p><input type="file" id="imFile" accept=".json,application/json" style="margin:8px 0;height:auto;border:0;background:none"><textarea class="big" id="imTxt"></textarea><p class="err" id="imErr"></p>`,
   [{t:'취소'},{t:'적용',cls:'pri',fn:()=>{
     try{
       const p=JSON.parse($('#imTxt').value);if(!validProject(p))throw 0;
       normProject(p);
-      const keep=p.assets,keepAu=p.audio,keepFn=p.fonts;delete p.assets;delete p.audio;delete p.fonts;
+      const keep=p.assets,keepAu=p.audio,keepFn=p.fonts,keepMd=p.models;delete p.assets;delete p.audio;delete p.fonts;delete p.models;
       P={name:p.name||_t('새 게임'),start:p.maps.some(m=>m.id===p.start)?p.start:p.maps[0].id,maps:p.maps,nextN:p.nextN,playerSprite:p.playerSprite,scripts:p.scripts,heroScript:p.heroScript,heroScripts:p.heroScripts,heroTileInit:p.heroTileInit,heroInit:true,roleIds:p.roleIds,roleInit:true,anim:p.anim,animInit:true,animV2:true,mgrs:p.mgrs,mgrInit:true,mgrV2:!!p.mgrV2,vgraphs:Array.isArray(p.vgraphs)?p.vgraphs:[],stiles:p.stiles,stN:p.stN,uiDocs:p.uiDocs,afolders:[],afmap:{},sfmap:p.sfmap||{}};try{UIB.migrate()}catch(e){console.error(e)}
       (async()=>{
         if(Array.isArray(keep)&&keep.some(a=>a.image)){
@@ -11027,6 +11172,7 @@ function doImport(){
         }
         if(Array.isArray(keepAu))for(const r of keepAu){if(!r||!r.data||!r.id||audOf(r.id))continue;const au={id:String(r.id),kind:'audio',name:String(r.name||'sound').slice(0,40),src:r.data,size:+r.size||0,dur:+r.dur||0,mime:r.mime||''};if(audTsl(r.tsl))au.tsl=r.tsl;audios.push(au);try{await audSave(au)}catch(e){}}
         if(Array.isArray(keepFn))for(const r of keepFn){if(!r||!r.data||!r.id||fntOf(r.id))continue;const fa={id:String(r.id),kind:'font',name:String(r.name||'font').slice(0,40),src:r.data,size:+r.size||0};fonts.push(fa);fntLoad(fa);try{await fntSave(fa)}catch(e){}}
+        await mdlLoadList(keepMd);
         sel=null;curId=P.start;pickActiveForMap();resetHistory();renderAll();fitView();markDirty();toast('프로젝트를 가져왔습니다');
       })();
     }catch(e){$('#imErr').textContent='형식이 올바르지 않습니다. 이 도구에서 내보낸 JSON인지 확인하세요.';return false}
@@ -11398,6 +11544,7 @@ async function ssReceive(a){
     markDirty();renderAudio();renderInsp();
     return{ok:true,msg:'「'+au.name+'」'+(dup?'을(를) 한 번 더 넣었다 (복사본)':'을(를) 프로젝트에 넣었다')+' · 위치: '+wh};
   }
+  if(a.kind==='model'||a.cat==='model'||/^data:model\//.test(a.src))return ssReceiveModel(a,bad);
   if(!/^data:image\/png;base64,/.test(a.src)||a.src.length>12e6)return bad('PNG 형식이 올바르지 않거나 8MB를 넘습니다: '+name);
   const dup=byId.has(a.id);
   const tile=a.cat==='tile'||a.kind==='tile'||/^store_tile_/.test(a.id),sub=tile?'타일':'사물';
@@ -12188,7 +12335,7 @@ menuEl.addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b||b.dis
 document.addEventListener('pointerdown',e=>{lastPtrDoc=e.target&&e.target.ownerDocument||document},true);
 document.addEventListener('pointerdown',e=>{if(!menuEl.hidden&&!e.target.closest('#menu,[data-menu],.pmenu,#hAdd,#sdd,#iAddComp,#uAddComp,#uAddScript'))hideMenu()});
 const menuDefs={
-  file:()=>[{label:'새 씬',fn:addScene},{label:'저장',key:kb('file.save'),fn:()=>save(false)},{sep:1},{label:'프로젝트 설정…',fn:openProjectSettings},{label:'설정…',key:kb('app.settings'),fn:openSettings},{sep:1},{label:'가져오기…',fn:doImport},{label:'내보내기…',fn:doExport}],
+  file:()=>[{label:'새 씬',fn:addScene},{label:'저장',key:kb('file.save'),fn:()=>save(false)},{sep:1},{label:'프로젝트 설정…',fn:openProjectSettings},{label:'설정…',key:kb('app.settings'),fn:openSettings},{sep:1},{label:'가져오기…',fn:doImport},{label:'내보내기…',fn:doExport},{sep:1},{label:'웹 게임으로 내보내기 (HTML · CSS · JS · 에셋)…',fn:()=>gameExport('html')},{label:'유니티 프로젝트로 내보내기…',fn:()=>gameExport('unity')}],
   edit:()=>[{label:'실행 취소',key:kb('edit.undo'),disabled:!undo.length,fn:doUndo},{label:'다시 실행',key:kb('edit.redo'),disabled:!redo.length,fn:doRedo},{sep:1},
     {label:'복사',key:kb('edit.copy'),fn:doCopy},{label:'붙여넣기',key:kb('edit.paste'),disabled:!(clipCtx==='assets'?pClip:hClip),fn:doPaste},{sep:1},
     {label:'이름 바꾸기',key:kb('edit.rename'),fn:renameSelection},{label:'복제',key:kb('edit.duplicate'),disabled:!getSel(),fn:duplicateSel},{label:'그룹으로 묶기…',key:kb('edit.group'),disabled:!getSel()&&!(cur().objs.some(o=>hsel.has(o.id))),fn:groupSelected},{label:'삭제',key:kb('edit.delete'),disabled:!hsel.size,fn:deleteSelection},{sep:1},{label:'씬 설정',fn:openSceneSettings}],
@@ -12884,6 +13031,7 @@ function startPlay(){
 /* 마이페이지의 「실행」으로 열었으면 플레이를 끝낼 때 내 프로젝트로 돌아감 */
 let prjRunExit=false;
 function stopPlay(){
+  if(GAME_MODE&&play&&!gameQuit){return}
   if(prjRunExit&&play){prjRunExit=false;try{if(dirty)localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}
     /* 마이페이지가 새 창으로 열었으면 창을 닫고, 닫히지 않으면 마이페이지로 */
     try{window.close()}catch(e){}setTimeout(()=>{location.href='mypage.html'},250);return}
@@ -13240,6 +13388,7 @@ function loop(t){
   try{psTick(play,dt)}catch(e){console.error(e)}if(!play)return;
   /* 애니메이터: 스크립트 Update 뒤에 상태·전환을 계산 (대화창이 열려 있어도 그림은 움직임) */
   animTick(play,play.dead?0:dt);if(!play)return;
+  if(window.MOTION3D){try{MOTION3D.tick(play,play.dead?0:dt)}catch(e){console.error(e)}}
   /* 타임라인(플레이어블 디렉터): 애니메이터 다음 (애니메이션 트랙이 애니메이터 포즈를 덮어씀) */
   if(TLH){TLH.tick(play,play.dead?0:dt);if(!play)return}
   camStep(play,dt);
@@ -14192,8 +14341,8 @@ document.getElementById('bLearn').onclick=learnToggle;
    가이드 안의 「관련 학습」 카드에서 레슨으로 이어지고, 「직접 해 보기」를 누르면 학습 창이 축소되고 그 창이 앞으로 나옵니다(guideTry).
    상황별 안내: 주인공 스크립트를 만들었을 때 · 처음 Debug.Log가 콘솔에 찍힐 때 · 애니메이터/애니메이션 탭을 처음 열 때 (각각 한 번만).
    새 레슨을 만들면 LEARN_LESSONS(해시 → 제목)와 LEARN_PANEL(창 → 해시들)에 한 줄만 더하면 됩니다. */
-const LEARN_LESSONS={'lesson-1':'타일맵 · 게임 오브젝트 · UI','lesson-2':'콘솔 출력','lesson-3':'컴포넌트 활용','lesson-4':'변수 · 캐릭터 · 아이템 · UI','lesson-5':'주인공 스크립트 만들기','lesson-6':'애니메이션 다루기','lesson-7':'특수 타일 (룰 · 애니메이션)','lesson-8':'씬과 매니저','lesson-9':'UI 빌더로 화면 만들기','lesson-10':'대화창 UI 스크립트','lesson-11':'비주얼 스크립트 첫걸음','lesson-12':'오브젝트 · UI 상호작용','lesson-13':'프리팹으로 몬스터 배치','lesson-14':'타임라인으로 컷씬 만들기','lesson-23':'2D 플랫포머: 리지드바디 2D · 점프 · 충돌','lesson-24':'생성과 기록: Instantiate · 코루틴 · PlayerPrefs','lesson-25':'비주얼 스크립트 심화: 상태 머신으로 경비병 AI'};
-const LEARN_PANEL={assets:['lesson-13','lesson-24'],tl:['lesson-14'],hier:['lesson-1','lesson-8','lesson-13'],insp:['lesson-3','lesson-4','lesson-23'],console:['lesson-2'],script:['lesson-2','lesson-5','lesson-10','lesson-23','lesson-24'],palette:['lesson-1','lesson-7'],animator:['lesson-6'],anim:['lesson-6'],uib:['lesson-9'],vs:['lesson-11','lesson-12','lesson-25']};
+const LEARN_LESSONS={'lesson-1':'타일맵 · 게임 오브젝트 · UI','lesson-2':'콘솔 출력','lesson-3':'컴포넌트 활용','lesson-4':'변수 · 캐릭터 · 아이템 · UI','lesson-5':'주인공 스크립트 만들기','lesson-6':'애니메이션 다루기','lesson-7':'특수 타일 (룰 · 애니메이션)','lesson-8':'씬과 매니저','lesson-9':'UI 빌더로 화면 만들기','lesson-10':'대화창 UI 스크립트','lesson-11':'비주얼 스크립트 첫걸음','lesson-12':'오브젝트 · UI 상호작용','lesson-13':'프리팹으로 몬스터 배치','lesson-14':'타임라인으로 컷씬 만들기','lesson-23':'2D 플랫포머: 리지드바디 2D · 점프 · 충돌','lesson-24':'생성과 기록: Instantiate · 코루틴 · PlayerPrefs','lesson-25':'비주얼 스크립트 심화: 상태 머신으로 경비병 AI','lesson-26':'저장과 불러오기','lesson-27':'3D 모션'};
+const LEARN_PANEL={assets:['lesson-13','lesson-24'],tl:['lesson-14'],hier:['lesson-1','lesson-8','lesson-13'],insp:['lesson-3','lesson-4','lesson-23'],console:['lesson-2'],script:['lesson-2','lesson-5','lesson-10','lesson-23','lesson-24','lesson-26','lesson-27'],palette:['lesson-1','lesson-7'],animator:['lesson-6'],anim:['lesson-6','lesson-27'],uib:['lesson-9'],vs:['lesson-11','lesson-12','lesson-25']};
 const LEARN_NUDGES={
   console:{h:'lesson-2',t:'콘솔 출력 배우기',d:'Debug.Log로 콘솔에 값을 찍어 보는 방법을 연습해 볼까요?'},
   anim:{h:'lesson-6',t:'애니메이션 다루기 배우기',d:'애니메이터의 상태 · 전환과 애니메이션 클립을 직접 만져 보며 익힌다.'},
@@ -14218,6 +14367,8 @@ const LEARN_INFO={
   'lesson-23':{lv:3,s:'옆에서 보는 구름 정원 맵에서 리지드바디 2D로 중력을 받게 하고, velocity로 걷고, Raycast로 땅을 확인해 점프하고, 가시 · 구덩이 · 버섯에 트리거와 충돌로 반응하는 플랫포머 주인공을 만든다.',kw:['Rigidbody2D','Physics2D.Raycast','OnCollisionEnter2D'],steps:['리지드바디 2D로 떨어지게 하기','velocity로 좌우 걷기','땅에 있을 때만 점프 (Raycast)','가시 · 구덩이에 빠지면 처음 자리로','밟으면 튕겨 오르는 버섯 (OnCollisionEnter2D)']},
   'lesson-24':{lv:3,s:'별똥별 프리팹을 Instantiate로 찍어 내고, 떨어지다 Destroy되며 파티클을 터뜨리고, 맞으면 화면을 흔들고, 코루틴으로 점점 어렵게, PlayerPrefs로 최고 기록을 남긴다.',kw:['Instantiate','코루틴','PlayerPrefs'],steps:['프리팹을 Instantiate로 찍어 내기','떨어지고 · 터지고 · 사라지기 (Destroy · 파티클)','맞으면 아프게 · 화면 흔들기','코루틴으로 점점 어렵게','PlayerPrefs로 최고 기록 남기기']},
   'lesson-25':{lv:3,s:'상태 그래프로 순찰 · 추격 · 잡음 상태를 나누고 거리 조건 전환으로 잇는 경비병 AI를 만든다. 추격은 C# 메서드 부르기로, 잡음은 커스텀 이벤트와 상태 끝내기로 처리한다.',kw:['상태 그래프','전환','C# 메서드 부르기'],steps:['상태 그래프 만들기: 순찰 · 추격','순찰: 변수 · 계산 · 타이머로 왔다 갔다','전환: 가까우면 추격, 멀어지면 순찰','추격: C# 메서드 부르기로 쫓아가기','잡음: 커스텀 이벤트 · 상태 끝내기']},
+  'lesson-26':{lv:3,s:'PlayerPrefs로 동전 수 · 깃발 위치 · 밤 모드 설정을 저장하고 시작할 때 불러와 이어하기를 만든다. DeleteAll로 새로 시작하고, JsonUtility로 여러 값을 한 슬롯에 담는다.',kw:['PlayerPrefs','이어하기','JsonUtility'],steps:['동전 수 기억하기 (GetInt · SetInt)','깃발에서 이어하기 (SetFloat · HasKey)','설정 저장하기 (bool → 1 · 0)','새로 시작하기 (DeleteAll · DeleteKey)','저장 슬롯: JSON으로 한 번에 (JsonUtility)']},
+  'lesson-27':{lv:2,s:'3D 캐릭터(사람형)에 3D 모션 컴포넌트로 걷기 · 점프 · 춤을 입히고, 빠르기 · 세기를 바꾸고, 모션 창에서 키를 찍어 내 모션을 만들고, 스크립트로 바꾼 뒤 웹 게임 · 유니티 프로젝트로 내보낸다.',kw:['3D 모션','모션 창','Motion3D.Play'],steps:['3D 캐릭터 만들고 모션 고르기','빠르기 · 세기로 느낌 바꾸기','내 모션 만들기: 키를 찍어 「만세」','스크립트로 모션 바꾸기 (Motion3D.Play)','게임 내보내기: 웹 게임 · 유니티 프로젝트']},
   'lesson-14':{lv:3,s:'플레이어블 디렉터와 타임라인으로 주인공 · 촌장 · 선물 상자 · 음악 · 대사가 시간에 맞춰 움직이는 컷씬을 만들고, 광장 입구에 들어서면 재생되도록 스크립트를 짠다.',kw:['타임라인','플레이어블 디렉터','컷씬'],steps:['컷씬 감독 붙이기 (플레이어블 디렉터)','주인공 걸어 들어오기 (녹화)','촌장 마중 · 선물 상자 나타나기','음악과 대사 넣기 (오디오 · 시그널)','광장 입구에 들어서면 컷씬 시작 (스크립트)']},
 };
 if(window.TI18N)TI18N.add({"중상급":["Upper-intermediate","中上級","中高级"],"상급":["Advanced","上級","高级"],
@@ -14427,6 +14578,150 @@ function audRename(a){anAsk('오디오 이름','이름',a.name,v=>{a.name=anUniq
 /* ===================== 글꼴 (글꼴 에셋 · 텍스트 UI의 글꼴) =====================
    글꼴 에셋: 오디오처럼 IndexedDB 'assets' 저장소에 kind:'font'로 저장 (TTF · OTF · WOFF · WOFF2)
    텍스트 props.font: '' = 기본 · 'g:키' = 기본 제공 글꼴(UI_FONTS · 구글 웹 글꼴) · 'f:에셋 id' = 가져온 글꼴 */
+/* ===================== 3D 모델 에셋 (glTF · GLB — model3d.js) =====================
+   에셋 스토어의 「3D 모델」이나 내 컴퓨터의 .glb · .gltf 를 가져와 3D 씬에 놓는다.
+   IndexedDB 'assets' 저장소에 kind:'model' 로 저장 (모든 프로젝트가 함께 씀) · 이미지 · 오디오 목록과 섞지 않음
+   게임 오브젝트: props.mesh = {shape:'model', model:모델 id, anim:애니메이션 이름('' = 멈춤), speed, tint, gloss, shadow, emit} */
+let models=[],mdSel=null;
+const MDL_EXT=/\.(glb|gltf|obj|stl|ply)$/i,MDL_NOPE=/\.(blend|fbx|dae|3ds|max|c4d|ma|mb|usdz?|x3d|skp)$/i,MDL_SIDE=/\.(mtl|bin)$/i,MDL_MAX=50*1024*1024,MDL_ACCEPT='.glb,.gltf,.obj,.mtl,.stl,.ply,.bin,.blend,.fbx,model/gltf-binary';
+const isModelFile=f=>MDL_EXT.test(f.name||'')||MDL_NOPE.test(f.name||'')||/^model\/gltf/.test(f.type||'');
+const mdlOf=id=>id?models.find(a=>a.id===id)||null:null;
+const mdlRec=a=>({id:a.id,n:-1,kind:'model',name:a.name,src:a.src,size:a.size||0,thumb:a.thumb||'',tris:a.tris||0,anims:a.anims||[],dims:a.dims||[1,1,1],fmt:a.fmt||'glb'});
+async function mdlSave(a){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('assets','readwrite');tx.objectStore('assets').put(ascoped(mdlRec(a)));tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+const mdlMd=a=>a&&window.M3D?M3D.get(a.id,a.src):null;
+/* 이 모델이 씬에서 몇 번 쓰였는지 */
+function mdlUse(id){let n=0;P.maps.forEach(m=>m.objs.forEach(o=>{const q=o.props&&o.props.mesh;if(q&&q.shape==='model'&&q.model===id)n++}));return n}
+/* data URL → 모델 에셋 (읽어 보고 정보 · 미리보기까지 채움) */
+async function mdlFromSrc(src,name,o){
+  o=o||{};if(!window.M3D)throw new Error('model3d.js 없음');
+  const md=await M3D.parse(M3D.dataUrlBytes(src)),inf=M3D.info(md);
+  const a={id:o.id||('mdl_'+uid()),kind:'model',name:anUniq(models.map(x=>x.name),String(name||'model').slice(0,40)),src,size:o.size||Math.floor((src.length-src.indexOf(',')-1)*3/4),
+    tris:inf.tris,anims:inf.anims,dims:inf.dims,fmt:o.fmt||'glb',thumb:''};
+  /* 미리보기: 스토어가 준 그림이 있으면 그걸 쓰고, 없으면 직접 그림 */
+  if(typeof o.thumb==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(o.thumb)&&o.thumb.length<400000)a.thumb=o.thumb;
+  else{try{const m2=await M3D.load(a.id,src);a.thumb=M3D.thumb(m2,128)}catch(e){}}
+  return a;
+}
+/* files: 3D 모델 파일(+ 함께 끌어 온 .mtl · .bin · 텍스처) — .obj · .stl · .ply 는 GLB로 바꿔서 보관 */
+async function importModels(files){
+  let ok=0,last=null;const nope=[];
+  files=files.filter(f=>{if(f.size>MDL_MAX){toast(_t('50MB 이하의 3D 모델만 가져올 수 있습니다: {name}',{name:f.name}));return false}return true});
+  let res=[];try{res=await M3D.convertFiles(files)}catch(e){toast(String(e&&e.message||e));return 0}
+  for(const r of res){
+    if(r.nope){nope.push(r);continue}
+    if(r.err){toast(_t('3D 모델을 읽지 못했습니다: {name}',{name:r.name})+' — '+r.err);continue}
+    try{const a=await mdlFromSrc(r.src,r.name,{size:r.size,fmt:r.fmt});models.push(a);await mdlSave(a);if(!aMode&&aFol)P.afmap[a.id]=aFol;ok++;last=a}
+    catch(e){toast(_t('3D 모델을 읽지 못했습니다: {name}',{name:r.name})+' — '+(e&&e.message||e))}
+  }
+  if(nope.length)mdlNopeHelp(nope);
+  if(ok){mdSel=last.id;aSelId=null;auSel=null;markDirty();renderAssets();toast(_t('3D 모델 {n}개를 가져왔습니다 · 더블클릭하면 씬에 놓입니다',{n:ok}))}
+  return ok;
+}
+/* 씬에 놓기: 3D 씬은 보고 있는 곳 바닥에, 2D 씬이면 안내 */
+function placeModel(a){
+  const m=cur();if(!m||!a)return;if(play){toast(_t('플레이 중에는 놓을 수 없습니다'));return}
+  if(!is3D(m)){toast(_t('3D 모델은 3D 씬에 놓을 수 있습니다 · 씬 설정에서 3D로 바꾸거나 3D 씬을 만드세요'));return}
+  if(m.objs.length>=MAXOBJ){toast(_t('게임 오브젝트는 씬당 {n}개까지 만들 수 있습니다',{n:MAXOBJ}));return}
+  const t=v3Of(m).t,o=addObj(m,'empty',Math.round(t[0]*2)/2,0,{name:a.name});o.z=Math.round(t[2]*2)/2;if(!o.z)delete o.z;
+  const anim=(a.anims||[]).find(n=>/idle|대기|stand/i.test(n))||'';
+  o.props.mesh=Object.assign(MESH_DEF('model'),{model:a.id,anim,color:'#ffffff'});
+  const d=a.dims||[1,1,1];o.props.col3=Object.assign(COL3_DEF(),{auto:true});
+  sel=o.id;setHsel(new Set([o.id]),o.id);if(layerSel!=='obj')setLayer('obj');
+  commit();markDirty();renderInsp();renderHier();renderAssets();need();toast(_t('{name}을(를) 씬에 놓았습니다',{name:a.name})+(d[1]>20||d[1]<.05?' · '+_t('크기가 {h}m라서 변환의 크기를 조절해 보세요',{h:d[1]}):''));
+}
+function mdlRename(a){anAsk('3D 모델 이름','이름',a.name,v=>{a.name=anUniq(models.filter(x=>x!==a).map(x=>x.name),v);mdlSave(a).catch(()=>{});renderAssets();renderInsp()})}
+function mdlDelete(a){
+  const n=mdlUse(a.id);
+  openModal('3D 모델 삭제',`<p style="margin:0"><b data-i18n-skip>${esc(a.name)}</b>을(를) 삭제합니다. 모든 프로젝트에서 사라집니다.${n?`<br><span class="hint">${esc(_t('이 모델을 쓰는 오브젝트 {n}개는 큐브로 바뀝니다.',{n}))}</span>`:''}</p>`,
+    [{t:'취소'},{t:'삭제',cls:'danger',fn:()=>{models=models.filter(x=>x!==a);idbDel(a.id).catch(()=>{});delete P.afmap[a.id];if(mdSel===a.id)mdSel=null;try{M3D.forget(a.id)}catch(e){}
+      P.maps.forEach(m=>m.objs.forEach(o=>{const q=o.props&&o.props.mesh;if(q&&q.shape==='model'&&q.model===a.id){q.shape='cube';delete q.model;delete q.anim}}));commit();markDirty();renderAssets();renderInsp();need();toast(_t('3D 모델을 삭제했습니다'))}}]);
+}
+function mdlInfoTxt(a){const d=a.dims||[];return _t('삼각형 {n}개',{n:a.tris||0})+' · '+(d.length?d.map(v=>(+v).toFixed(2)).join('×')+'m':'')+' · '+audFmtSize(a.size||0)+((a.anims||[]).length?' · '+_t('애니메이션 {n}개',{n:a.anims.length}):'')}
+const mdlThumbHTML=(a,sz)=>a.thumb?`<img class="mdth" src="${a.thumb}" alt="" draggable="false"${sz?` style="width:${sz}px;height:${sz}px"`:''}>`:`<span class="mdic">${ico('m3model')}</span>`;
+function mdlDetHTML(a){
+  const u=mdlUse(a.id);
+  return`<div class="asset det mddet" data-mdl="${a.id}"><div class="ahead">${mdlThumbHTML(a,44)}<div class="an"><b>${enm(a.name)}</b><small>${esc(mdlInfoTxt(a))}${u?' · '+esc(_t('{n}개 오브젝트',{n:u})):''}</small>${(a.anims||[]).length?`<small class="mdan">${a.anims.map(n=>`<i>${esc(n)}</i>`).join('')}</small>`:''}</div>
+    <button class="btn sm" type="button" data-md="place" title="${esc(_t('보고 있는 곳에 이 모델을 놓는다'))}">${esc(_t('씬에 놓기'))}</button><button class="ib" type="button" data-md="ren" title="이름 바꾸기" aria-label="이름 바꾸기">${ico('pencil')}</button><button class="ib" type="button" data-md="del" title="삭제" aria-label="삭제">${ico('trash')}</button></div></div>`;
+}
+/* 스토어에서 받은 모델 */
+async function ssReceiveModel(a,bad){
+  const name=String(a.name||'3D 모델').slice(0,30);
+  let src=a.src;
+  if(/^data:(application\/octet-stream|model\/gltf\+json|application\/json)[;,]/.test(src))src=src.replace(/^data:[^;,]+/,/gltf\+json|json/.test(src.slice(0,40))?'data:model/gltf+json':'data:model/gltf-binary');
+  if(!/^data:model\/gltf(-binary|\+json)[;,]/.test(src))return bad(_t('3D 모델 형식이 올바르지 않습니다 (GLB · glTF만): {name}',{name}));
+  if(src.length>MDL_MAX*1.37)return bad(_t('3D 모델이 50MB를 넘습니다: {name}',{name}));
+  const dup=models.some(x=>x.id===a.id);
+  const dest=await ssAsk(name,'3D 모델');if(dest===null)return bad('「'+name+'」 불러오기를 취소했어요');ssDest=dest;
+  let md;try{md=await mdlFromSrc(src,name,{id:ssUniq(a.id,x=>models.some(q=>q.id===x)),size:+a.size||0,thumb:a.thumb,fmt:'glb'})}
+  catch(e){return bad(_t('3D 모델을 읽지 못했습니다: {name}',{name})+' — '+(e&&e.message||e))}
+  models.push(md);await mdlSave(md);const wh=ssPlace(md.id,'3D 모델',dest);mdSel=md.id;aSelId=null;auSel=null;
+  markDirty();renderAssets();renderInsp();
+  return{ok:true,msg:'「'+md.name+'」'+(dup?'을(를) 한 번 더 넣었다 (복사본)':'을(를) 프로젝트에 넣었다')+' · 위치: '+wh+' · '+_t('더블클릭하면 씬에 놓입니다')};
+}
+/* 플레이 중 애니메이션 시계 */
+function mdlTime(o){if(!play)return 0;if(!play.m3t)play.m3t=new Map();let s=play.m3t.get(o.id);const q=o.props.mesh;
+  if(!s||s.anim!==q.anim){s={anim:q.anim,t0:performance.now()};play.m3t.set(o.id,s)}return(performance.now()-s.t0)/1000*(q.speed==null?1:+q.speed)}
+/* r3Items 에서 부름: 모델 → 아이템 여러 개 */
+function mdlItems(o,q,Mobj){
+  const a=mdlOf(q.model);if(!a)return[{id:o.id,o,shape:'cube',M:Mobj,color:'#ff4fd8',gloss:0,cast:false}];
+  const md=mdlMd(a);if(!md){if(window.M3D&&M3D.isBad(a.id))return[{id:o.id,o,shape:'cube',M:Mobj,color:'#ff4fd8',gloss:0,cast:false}];return[]}
+  const its=M3D.items(md,o.id,Mobj,{anim:q.anim||'',time:mdlTime(o),tint:q.color&&q.color.toLowerCase()!=='#ffffff'?q.color:null,gloss:q.gloss!=null&&q.glossSet?+q.gloss:null,unlit:!!q.emit,cast:q.shadow!==false,skinKey:'o:'+o.id});
+  its.forEach(it=>it.o=o);return its;
+}
+/* 인스펙터 「3D 모델 가져오기…」 → 가져온 모델을 고른 오브젝트에 바로 씀 */
+const mdlFileIn=(()=>{const i=document.createElement('input');i.type='file';i.multiple=true;i.accept=MDL_ACCEPT+',.png,.jpg,.jpeg';i.hidden=true;document.body.append(i);
+  i.addEventListener('change',async()=>{const fs=[...(i.files||[])];i.value='';if(!fs.length)return;const n=await importModels(fs);const o=getSel(),a=mdlOf(mdSel);
+    if(n&&o&&o.props.mesh&&o.props.mesh.shape==='model'&&a){o.props.mesh.model=a.id;o.props.mesh.anim=(a.anims||[]).find(x=>/idle|대기|stand/i.test(x))||'';commit();renderInsp();need()}});return i})();
+function mdlPick(){mdlFileIn.click()}
+/* .blend · .fbx 같은 파일: 브라우저에서 읽을 수 없어서 블렌더에서 glTF로 내보내는 법을 알려 줌 */
+function mdlNopeHelp(list){
+  const names=list.map(r=>`<b data-i18n-skip>${esc(r.name)}</b> <small>(${esc(r.err)})</small>`).join('<br>'),bl=list.some(r=>/\.blend$/i.test(r.name));
+  openModal('이 3D 파일은 바로 넣을 수 없어요',`<p style="margin-top:0">${names}</p>
+    <p>${esc(_t(bl?'블렌더(.blend) 파일은 블렌더 프로그램만 열 수 있는 형식이라 브라우저에서 읽을 수 없어요. 블렌더에서 GLB로 내보낸 뒤 끌어다 놓으세요.':'이 형식은 브라우저에서 읽을 수 없어요. 블렌더(무료)에서 열어 GLB로 내보낸 뒤 끌어다 놓으세요.'))}</p>
+    <ol class="mdhelp">${(bl?[]:['블렌더에서 파일 → 가져오기(Import)로 이 파일을 연다']).concat(['파일(File) → 내보내기(Export) → glTF 2.0 (.glb/.gltf)','형식(Format): glTF Binary (.glb) · 포함(Include)에서 「선택한 것만」은 끄기','애니메이션이 있으면 「Animation」 칸을 켠 채로 내보내기','만든 .glb 파일을 이 창(엔진)으로 끌어다 놓기']).map(t=>`<li>${esc(_t(t))}</li>`).join('')}</ol>
+    <p class="hint">${esc(_t('바로 넣을 수 있는 형식: GLB · glTF(+ .bin · 텍스처) · OBJ(+ .mtl · 텍스처) · STL · PLY'))}</p>`,[{t:'확인',cls:'pri'}]);
+}
+/* 내보낸 프로젝트 · 예제 · 웹 게임 데이터의 models[] → 모델 에셋 */
+async function mdlLoadList(list){if(!Array.isArray(list))return;for(const r of list){if(!r||!r.data||!r.id||mdlOf(r.id))continue;
+  const a={id:String(r.id),kind:'model',name:String(r.name||'model').slice(0,40),src:r.data,size:+r.size||0,tris:+r.tris||0,anims:Array.isArray(r.anims)?r.anims.map(String):[],dims:Array.isArray(r.dims)?r.dims.map(Number):[1,1,1],fmt:r.fmt||'glb',thumb:typeof r.thumb==='string'?r.thumb:''};
+  if(!/^data:/.test(a.src)){try{const res=await fetch(a.src);const b=await res.blob();a.src=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).replace(/^data:[^;,]*/,'data:model/gltf-binary'));fr.readAsDataURL(b)})}catch(e){continue}}
+  models.push(a);if(!GAME_MODE){try{await mdlSave(a)}catch(e){}}}}
+/* 읽기를 마치면 다시 그림 */
+addEventListener('m3d:loaded',()=>{try{need()}catch(e){}});
+/* 모델 경계 상자 (콜라이더 자동 크기) */
+function mdlBounds(id){const a=mdlOf(id),md=a&&mdlMd(a);if(md)return md.bounds;const d=a&&a.dims||[1,1,1];return[[-d[0]/2,0,-d[2]/2],[d[0]/2,d[1],d[2]/2]]}
+if(window.TI18N)TI18N.add({
+ '50MB 이하의 3D 모델만 가져올 수 있습니다: {name}':['Only 3D models up to 50MB can be imported: {name}','50MB 以下の 3D モデルのみ読み込めます：{name}','只能导入 50MB 以下的 3D 模型：{name}'],
+ '3D 모델을 읽지 못했습니다: {name}':['Could not read the 3D model: {name}','3D モデルを読み込めませんでした：{name}','无法读取 3D 模型：{name}'],
+ '3D 모델 {n}개를 가져왔습니다 · 더블클릭하면 씬에 놓입니다':['Imported {n} 3D model(s) · double-click to place in the scene','3D モデルを {n} 個読み込みました・ダブルクリックでシーンに配置','已导入 {n} 个 3D 模型 · 双击放入场景'],
+ '플레이 중에는 놓을 수 없습니다':['Cannot place while playing','プレイ中は配置できません','运行中无法放置'],
+ '3D 모델은 3D 씬에 놓을 수 있습니다 · 씬 설정에서 3D로 바꾸거나 3D 씬을 만드세요':['3D models go in 3D scenes · switch the scene to 3D or create a 3D scene','3D モデルは 3D シーンに配置できます・シーン設定で 3D にするか 3D シーンを作ってください','3D 模型只能放在 3D 场景 · 请在场景设置中切换为 3D 或新建 3D 场景'],
+ '{name}을(를) 씬에 놓았습니다':['Placed {name} in the scene','{name} をシーンに配置しました','已将 {name} 放入场景'],
+ '크기가 {h}m라서 변환의 크기를 조절해 보세요':['it is {h} m tall, so try adjusting the Transform scale','高さが {h} m なので Transform のスケールを調整してみてください','高度为 {h} 米，可调整变换的缩放'],
+ '3D 모델 이름':['3D model name','3D モデル名','3D 模型名称'],'3D 모델 삭제':['Delete 3D model','3D モデルを削除','删除 3D 模型'],
+ '이 모델을 쓰는 오브젝트 {n}개는 큐브로 바뀝니다.':['{n} object(s) using this model will become cubes.','このモデルを使う {n} 個のオブジェクトはキューブになります。','使用此模型的 {n} 个对象将变为立方体。'],
+ '3D 모델을 삭제했습니다':['Deleted the 3D model','3D モデルを削除しました','已删除 3D 模型'],'삼각형 {n}개':['{n} triangles','三角形 {n}','{n} 个三角形'],'애니메이션 {n}개':['{n} animations','アニメーション {n}','{n} 个动画'],
+ '보고 있는 곳에 이 모델을 놓는다':['Place this model where you are looking','見ている場所にこのモデルを置く','把此模型放到当前视图位置'],'씬에 놓기':['Place in scene','シーンに配置','放入场景'],
+ '3D 모델 형식이 올바르지 않습니다 (GLB · glTF만): {name}':['Invalid 3D model format (GLB/glTF only): {name}','3D モデルの形式が正しくありません（GLB・glTF のみ）：{name}','3D 模型格式无效（仅限 GLB/glTF）：{name}'],
+ '3D 모델이 50MB를 넘습니다: {name}':['The 3D model is over 50MB: {name}','3D モデルが 50MB を超えています：{name}','3D 模型超过 50MB：{name}'],
+ '더블클릭하면 씬에 놓입니다':['double-click to place it in the scene','ダブルクリックでシーンに配置','双击放入场景'],'3D 모델':['3D Model','3D モデル','3D 模型'],
+ '모델':['Model','モデル','模型'],'애니메이션':['Animation','アニメーション','动画'],'(멈춤)':['(none)','（停止）','（无）'],'재생 속도':['Speed','再生速度','播放速度'],'색 곱하기':['Tint','色を乗算','颜色叠加'],
+ '(모델 없음 — 프로젝트 패널에서 가져오기)':['(no models — import in the Project panel)','（モデルなし — プロジェクトパネルで読み込み）','（无模型 — 在项目面板中导入）'],
+ '3D 화면을 잠시 그릴 수 없어요 — 그래픽(GPU)이 멈췄거나 브라우저가 3D를 막았어요':['Can\'t draw the 3D view right now — the GPU stopped or the browser blocked 3D','3D 画面を描画できません — GPU が停止したかブラウザが 3D をブロックしました','暂时无法绘制 3D 画面 — GPU 已停止或浏览器阻止了 3D'],'저절로 다시 시도해요 · 계속되면 페이지를 새로고침하거나 브라우저를 다시 시작하세요':['Retrying automatically · if it continues, reload the page or restart the browser','自動で再試行します・続く場合はページを再読み込みするかブラウザを再起動してください','会自动重试 · 若持续请刷新页面或重启浏览器'],'브라우저 설정 → 시스템 → 「가능한 경우 그래픽 가속 사용」이 켜져 있는지도 확인하세요':['Also check Settings → System → "Use graphics acceleration when available"','設定 → システム →「グラフィック アクセラレーションが使用可能な場合は使用する」も確認してください','另请检查 设置 → 系统 →“使用图形加速（如果可用）”'],'이 3D 파일은 바로 넣을 수 없어요':['This 3D file can\'t be imported directly','この 3D ファイルはそのままでは読み込めません','无法直接导入此 3D 文件'],
+ '블렌더(.blend) 파일은 블렌더 프로그램만 열 수 있는 형식이라 브라우저에서 읽을 수 없어요. 블렌더에서 GLB로 내보낸 뒤 끌어다 놓으세요.':['A .blend file can only be opened by Blender, so the browser can\'t read it. Export it from Blender as GLB, then drag it in.','.blend は Blender 専用の形式なのでブラウザでは読めません。Blender で GLB に書き出してからドラッグしてください。','.blend 只能由 Blender 打开，浏览器无法读取。请在 Blender 中导出为 GLB 后拖入。'],
+ '이 형식은 브라우저에서 읽을 수 없어요. 블렌더(무료)에서 열어 GLB로 내보낸 뒤 끌어다 놓으세요.':['The browser can\'t read this format. Open it in Blender (free), export as GLB, then drag it in.','この形式はブラウザで読めません。Blender（無料）で開いて GLB に書き出してからドラッグしてください。','浏览器无法读取此格式。请用 Blender（免费）打开并导出为 GLB 后拖入。'],
+ '블렌더에서 파일 → 가져오기(Import)로 이 파일을 연다':['In Blender, open the file with File → Import','Blender で ファイル → インポート から開く','在 Blender 中用 文件 → 导入 打开'],
+ '파일(File) → 내보내기(Export) → glTF 2.0 (.glb/.gltf)':['File → Export → glTF 2.0 (.glb/.gltf)','ファイル → エクスポート → glTF 2.0 (.glb/.gltf)','文件 → 导出 → glTF 2.0 (.glb/.gltf)'],
+ '형식(Format): glTF Binary (.glb) · 포함(Include)에서 「선택한 것만」은 끄기':['Format: glTF Binary (.glb) · turn off "Selected Objects" under Include','形式: glTF Binary (.glb)・Include の「選択のみ」はオフ','格式：glTF Binary (.glb) · 在 Include 中关闭“仅选中”'],
+ '애니메이션이 있으면 「Animation」 칸을 켠 채로 내보내기':['If it has animations, keep "Animation" turned on','アニメーションがあれば「Animation」をオンのまま書き出す','若有动画，保持“Animation”开启再导出'],
+ '만든 .glb 파일을 이 창(엔진)으로 끌어다 놓기':['Drag the .glb file into the engine','できた .glb をエンジンにドラッグ','把生成的 .glb 拖进引擎'],
+ '바로 넣을 수 있는 형식: GLB · glTF(+ .bin · 텍스처) · OBJ(+ .mtl · 텍스처) · STL · PLY':['Formats you can drop in directly: GLB · glTF (+ .bin, textures) · OBJ (+ .mtl, textures) · STL · PLY','そのまま読み込める形式: GLB・glTF（+ .bin・テクスチャ）・OBJ（+ .mtl・テクスチャ）・STL・PLY','可直接导入：GLB · glTF（+ .bin、纹理）· OBJ（+ .mtl、纹理）· STL · PLY'],
+ '3D 모델 가져오기…':['Import 3D model…','3D モデルを読み込む…','导入 3D 模型…'],'선택한 오브젝트의 모델로 쓰기':['Use as the selected object\'s model','選択したオブジェクトのモデルにする','用作所选对象的模型'],
+ '가져온 3D 모델(GLB · glTF)을 그린다. 다른 모양을 고르면 기본 도형으로 돌아간다.':['Draws an imported 3D model (GLB/glTF). Pick another shape to go back to a primitive.','読み込んだ 3D モデル（GLB・glTF）を描画します。','绘制导入的 3D 模型（GLB/glTF）。'],
+ '플레이하면 고른 애니메이션이 되풀이된다. 편집 중에는 첫 장면으로 보인다.':['The chosen animation loops in Play mode. While editing, its first frame is shown.','プレイ中は選んだアニメーションを繰り返します。編集中は最初のフレームを表示します。','运行时循环播放所选动画，编辑时显示第一帧。'],
+ '흰색이면 모델 원래 색 그대로다. 다른 색을 고르면 그 색을 곱해 물들인다.':['White keeps the model\'s own colors; other colors tint it.','白ならモデル本来の色のまま。他の色を選ぶと乗算で色付けします。','白色保持原色，其他颜色会叠加着色。'],
+ '3D 모델을 그린다. 크기는 변환의 크기로, 방향은 회전으로 바꾼다.':['Draws a 3D model. Change size with the Transform scale and direction with rotation.','3D モデルを描画します。','绘制 3D 模型。'],'{n}개 오브젝트':['{n} objects','{n} 個のオブジェクト','{n} 个对象']
+});
 let fonts=[],fnSel=null;
 const UI_FONTS={
   sans:{n:'기본 고딕',en:'IBM Plex Sans KR',fam:'"IBM Plex Sans KR",sans-serif'},
@@ -14860,7 +15155,7 @@ function learnSync(force){if(!LEARN_EMBED||!P)return;let s='';try{s=JSON.stringi
 /* 실습장은 문제마다 그 씬에 쓰인 기본 에셋만: 이전 문제의 에셋을 지우고, 프로젝트에 나오는 base_… 에셋(+ 주인공이 있으면 고양이 시트)만 넣음 */
 async function learnAssetsReset(proj){
   try{const all=await idbAll();await idbDelKeys(all.filter(r=>r&&r.pj===ASCOPE).map(r=>r.id))}catch(e){}
-  assets=[];reindex();audios=[];fonts=[];activeN=null;stamp=null;aSelId=null;auSel=null;try{fnSel=null}catch(e){}
+  assets=[];reindex();audios=[];fonts=[];models=[];mdSel=null;activeN=null;stamp=null;aSelId=null;auSel=null;try{fnSel=null}catch(e){}
   try{localStorage.removeItem(BASE_DEL)}catch(e){}
   const need=new Set((JSON.stringify(proj).match(/base_[a-z0-9_]+/g)||[]).filter(id=>(window.THANIYA_BASE_ASSETS||[]).some(b=>b.id===id)));
   if((proj.maps||[]).some(m=>(m.objs||[]).some(o=>o.type==='spawn')))need.add('base_hero');
@@ -14913,6 +15208,11 @@ if(window.TI18N)TI18N.add({"예제":["Example","サンプル","示例"],"예제 
  "저장 안 함":["Don't save","保存しない","不保存"],"내 프로젝트로 저장":["Save to my projects","マイプロジェクトに保存","保存到我的项目"],"예제를 내 프로젝트로 저장했어요":["Saved the example to your projects","サンプルをマイプロジェクトに保存しました","已将示例保存到我的项目"],
  "예제를 찾을 수 없습니다":["Example not found","サンプルが見つかりません","找不到示例"],"예제를 불러왔어요 · 저장 버튼을 눌러야 저장돼요":["Example loaded · press Save to keep it","サンプルを読み込みました · 保存を押すと保存されます","示例已载入 · 按“保存”才会保存"]});
 async function exData(){
+  if(GAME_MODE){const g=JSON.parse(JSON.stringify(window.THANIYA_GAME)),F=window.THANIYA_GAME_FILES||{},loc=location.protocol==='file:';
+    /* file:// 로 열면 캔버스 · WebGL이 파일 그림을 못 읽으므로 game/assets.js 에 넣어 둔 데이터를 씀 (웹 서버에서는 파일 그대로) */
+    const R=p=>typeof p==='string'&&!/^data:/.test(p)&&(loc||!navigator.onLine||!p)&&F[p]?F[p]:p;
+    (g.assets||[]).forEach(a=>{if(a.image)a.image=R(a.image)});(g.audio||[]).forEach(a=>{if(a.data)a.data=R(a.data)});(g.fonts||[]).forEach(a=>{if(a.data)a.data=R(a.data)});(g.models||[]).forEach(a=>{if(a.data)a.data=R(a.data)});
+    return{meta:{id:'thaniya-game'},proj:g}}
   const r=(window.THANIYA_EXAMPLES||[]).find(x=>x&&x.id===EX_ID);
   if(r&&r.data)return{meta:r,proj:JSON.parse(JSON.stringify(r.data))};
   try{const res=await fetch('examples/'+EX_ID+'.json',{cache:'no-store'});if(res.ok)return{meta:r||{id:EX_ID},proj:await res.json()}}catch(e){}
@@ -14921,8 +15221,8 @@ async function exData(){
 /* 내보내기 형식 그대로 받음: 타일 값 = 내보낸 쪽 assets[].n 기준 → 이 브라우저의 에셋 번호로 바꿈 · 「에셋id:칸」 글자도 받음 */
 async function exLoad(proj){
   try{if(play)stopPlay()}catch(e){}
-  const meta=Array.isArray(proj.assets)?proj.assets:[],au=proj.audio,fn=proj.fonts;
-  ['format','version','tileSize','tilesPerSheetMax','assets','audio','fonts'].forEach(k=>delete proj[k]);
+  const meta=Array.isArray(proj.assets)?proj.assets:[],au=proj.audio,fn=proj.fonts,mdl=proj.models;
+  ['format','version','tileSize','tilesPerSheetMax','assets','audio','fonts','models'].forEach(k=>delete proj[k]);
   /* 기본 에셋: 프로젝트에 나오는 base_… 만 (+ 주인공이 있으면 고양이) */
   await learnAssetsReset({maps:proj.maps,x:JSON.stringify(meta.filter(r=>!r.image).map(r=>r.id))+JSON.stringify(proj)});
   /* 예제가 직접 가져온 그림 (data URL) */
@@ -14931,6 +15231,7 @@ async function exLoad(proj){
       slices:Array.isArray(r.sprites)?r.sprites.map(q=>({id:q.id||uid(),name:String(q.name||''),x:+q.x||0,y:+q.y||0,w:+q.w||32,h:+q.h||32,px:q.pivotX!=null?+q.pivotX:.5,py:q.pivotY!=null?+q.pivotY:.5})):[]})}catch(e){}}
   if(Array.isArray(au))for(const r of au){if(!r||!r.data||!r.id||audOf(r.id))continue;const a={id:String(r.id),kind:'audio',name:String(r.name||'sound').slice(0,40),src:r.data,size:+r.size||0,dur:+r.dur||0,mime:r.mime||''};if(audTsl(r.tsl))a.tsl=r.tsl;audios.push(a);try{await audSave(a)}catch(e){}}
   if(Array.isArray(fn))for(const r of fn){if(!r||!r.data||!r.id||fntOf(r.id))continue;const a={id:String(r.id),kind:'font',name:String(r.name||'font').slice(0,40),src:r.data,size:+r.size||0};fonts.push(a);fntLoad(a);try{await fntSave(a)}catch(e){}}
+  await mdlLoadList(mdl);
   const oldN=new Map(meta.map(r=>[+r.n,r.id]));
   (proj.maps||[]).forEach(m=>(m.l||[]).forEach(a=>{for(let i=0;i<a.length;i++){const v=a[i];
     if(typeof v==='string'){const k=v.lastIndexOf(':'),as=byId.get(v.slice(0,k));a[i]=as?encode(as.n,+v.slice(k+1)||0):0}
@@ -14949,7 +15250,9 @@ async function exStart(){
   const d=await exData();
   if(!d||!(await exLoad(d.proj))){toast(_t('예제를 찾을 수 없습니다'));return}
   document.title=(P.name||'')+' · '+_t('예제')+' · Thaniya Engine';
-  exReady=true;renderStatus();toast(_t('예제를 불러왔어요 · 저장 버튼을 눌러야 저장돼요'));
+  exReady=true;renderStatus();
+  if(GAME_MODE){gameBoot();return}
+  toast(_t('예제를 불러왔어요 · 저장 버튼을 눌러야 저장돼요'));
 }
 /* 저장 = 새 내 프로젝트 만들기 (프로젝트 JSON · 에셋 레코드 복사 · 마이페이지 목록) → 그 프로젝트로 다시 엶 */
 async function exSave(dest){
@@ -14969,7 +15272,17 @@ function exAskLeave(dest){
   openModal(_t('예제를 저장할까요?'),`<p class="hint" style="margin:0">${esc(_t('저장하지 않은 예제는 나가면 사라져요. 내 프로젝트로 저장하면 마이페이지에서 이어서 만들 수 있어요.'))}</p>`,
     [{t:_t('취소')},{t:_t('저장 안 함'),fn:()=>{exLeaving=true;location.href=dest}},{t:_t('내 프로젝트로 저장'),cls:'pri',fn:()=>{exSave(dest);}}]);
 }
-if(EXAMPLE){
+/* 게임 모드: 곧바로 창 가득 플레이 · 정지 대신 처음부터 다시 · Application.Quit 은 끝 화면 */
+let gameQuit=false;
+function gameBoot(){
+  document.title=(P.name||'Game');
+  try{const hp=document.querySelector('#play .help');if(hp)hp.textContent=hp.textContent.replace(/\s*·\s*[^·]*Esc\s*$/,'')}catch(e){}
+  const go=()=>{try{playMode='window';if(!play)startPlay()}catch(e){console.error(e)}const b=document.getElementById('gameBoot');if(b&&play)b.remove();else if(b)b.querySelector('b').textContent='▶ '+(P.name||'Game')};
+  requestAnimationFrame(()=>requestAnimationFrame(go));
+}
+function gameEnd(){const d=document.createElement('div');d.id='gameEnd';d.innerHTML='<div><b>'+esc(P.name||'Game')+'</b><p>'+esc(_t('게임이 끝났습니다'))+'</p><button type="button">'+esc(_t('다시 시작'))+'</button></div>';document.body.append(d);d.querySelector('button').onclick=()=>{d.remove();gameQuit=false;startPlay()}}
+if(GAME_MODE){const b=document.createElement('div');b.id='gameBoot';b.innerHTML='<b>…</b><small>Thaniya Engine</small>';b.onclick=()=>{try{if(!play){playMode='window';startPlay()}}catch(e){}if(play)b.remove()};document.body.append(b)}
+if(EXAMPLE&&!GAME_MODE){
   document.documentElement.classList.add('ex-mode');
   /* 엔진 안 링크(로고 → 마이페이지 등)로 나갈 때 */
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||exLeaving)return;
@@ -14980,6 +15293,9 @@ if(EXAMPLE){
 }
 if(!LEARN_EMBED&&PRJ_Q.get('guide')){const gid=String(PRJ_Q.get('guide')).replace(/[^\w-]/g,'');setTimeout(()=>{try{if(GUIDE_NAMES[gid])guideTry(gid)}catch(e){}},1400);try{const u=new URL(location.href);u.searchParams.delete('guide');history.replaceState(null,'',u)}catch(e){}}
 if(!EXAMPLE&&PRJ_Q.get('exsaved')==='1'){setTimeout(()=>toast(_t('예제를 내 프로젝트로 저장했어요')),900);try{const u=new URL(location.href);u.searchParams.delete('exsaved');history.replaceState(null,'',u)}catch(e){}}
+/* ===================== 3D 모션 모듈 연결 ===================== */
+if(window.MOTION3D)MOTION3D.use({P:()=>P,cur:()=>cur(),need:()=>need(),commit:()=>commit(),markDirty:()=>markDirty(),toast:s=>toast(s),renderInsp:()=>renderInsp(),play:()=>play,objOn:(m,o)=>objOn(m,o),
+  fmt:v=>csFmt(v),log:(t,msg)=>clog(t,msg),goProxy:(m,o)=>goProxy(m,o),trProxy:(m,o)=>trProxy(m,o),emit:k=>{try{learnEmit(k)}catch(e){}}});
 /* ===================== 시작 ===================== */
 if(EXAMPLE){try{localStorage.removeItem(KEY)}catch(e){}}
 P=load();curId=P.maps.some(m=>m.id===P.start)?P.start:P.maps[0].id;P.start=P.maps.some(m=>m.id===P.start)?P.start:curId;

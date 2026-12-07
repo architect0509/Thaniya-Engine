@@ -1988,14 +1988,15 @@ html[data-theme="light"] .lnav button.lhome{background:#e9bd0c;color:#1a1400}
 </main>
 </div>
 
-<script src="js/engine/script-engine.js?v=20261203m"></script>
-<script src="js/engine/script-editor.js?v=20261203m"></script>
+<script src="js/engine/script-engine.js?v=20261207a"></script>
+<script src="js/engine/script-editor.js?v=20261207h"></script>
 <script src="js/engine/anim-editor.js?v=20261126b"></script>
 <script src="js/engine/ui-builder.js?v=20261126b"></script>
 <script src="js/engine/visual-script.js?v=20261203m"></script>
 <script src="js/learning/learn-preview.js?v=20261126b"></script>
 <script src="js/learning/guides.js?v=20261126b"></script>
 <script src="js/learning/lessons-plus.js?v=20261126b"></script>
+<script src="js/learning/lessons-save-motion.js?v=20261207a"></script>
 <script src="examples/examples.js?v=20261126a"></script>
 <script>
 /* ===== 학습 사이트용 실행기: 엔진의 C# 해석기를 그대로 사용하고, Debug.Log 출력만 가로챕니다 ===== */
@@ -4527,6 +4528,8 @@ const LESSONS=[
   {...L23,problems:L23P,hash:'lesson-23',cats:['feature','cs'],lv:3,kw:['Rigidbody2D','Physics2D.Raycast','OnCollisionEnter2D'],preview:'rb.velocity = new Vector2(x * moveSpeed, rb.velocity.y);\nbool grounded = Physics2D.Raycast(\n    transform.position, Vector2.down, 0.6f);\nif (grounded && Input.GetKeyDown(KeyCode.Space))\n    rb.velocity = new Vector2(rb.velocity.x, -jumpPower);'},
   {...L24,problems:L24P,hash:'lesson-24',cats:['cs'],lv:3,kw:['Instantiate','코루틴','PlayerPrefs'],preview:'Instantiate(starPrefab, pos, Quaternion.identity);\nDestroy(gameObject);\nyield return new WaitForSeconds(5f);\nPlayerPrefs.SetInt("best", score);'},
   {...L25,problems:L25P,hash:'lesson-25',cats:['vs'],lv:3,kw:['상태 그래프','전환','C# 메서드 부르기'],preview:'[순찰] ── 주인공과 거리 < 3 ──▶ [추격]\n[추격] ── 주인공과 거리 > 5 ──▶ [순찰]\n[추격] ── 거리 < 0.8 ──▶ [잡음]\n[잡음] ── 상태가 끝나면 ──▶ [순찰]'},
+  {...L26,problems:L26P,hash:'lesson-26',cats:['cs'],lv:3,kw:['PlayerPrefs','이어하기','JsonUtility'],preview:'PlayerPrefs.SetInt("coins", coins);\ncoins = PlayerPrefs.GetInt("coins", 0);\nif (PlayerPrefs.HasKey("spotX")) …\nPlayerPrefs.SetString("slot1", JsonUtility.ToJson(this));'},
+  {...L27,problems:L27P,hash:'lesson-27',cats:['feature','cs'],dim:'3d',lv:2,kw:['3D 모션','모션 창','Motion3D.Play'],preview:'3D 캐릭터 (사람형) + 3D 모션 = 걷기 · 점프 · 춤\n모션 창 → 키 ◆ 찍어 「만세」\nmotion = GetComponent<Motion3D>();\nmotion.Play("Walk");\n파일 › 웹 게임 · 유니티로 내보내기'}
 ];
 /* ===== 난이도 · 키워드 (레슨 번호 대신) ===== */
 const LVN=['','입문','초급','중급','중상급','상급'];
@@ -6775,7 +6778,7 @@ document.addEventListener('click',e=>{
 /* ===================== 추천 학습 로드맵 (왼쪽 → 오른쪽 트리 · 분류와 상관없이 쉽고 중요한 것부터) ===================== */
 const RM_TIERS=['첫걸음','기본 다지기','값과 상호작용','움직임과 구조','연출과 대화','심화','종합 프로젝트','예제로 응용'];
 /* 예제 카드(참고용): 학습 기록 · 완료 · 추천에는 들어가지 않음. after = 이 레슨 다음 열에 붙음 */
-const RM_EX=[{id:'coins',after:'lesson-4'},{id:'subway',after:'lesson-5'},{id:'escape',after:'lesson-10'},{id:'tycoon',after:'lesson-10'},{id:'boss',after:'lesson-16'},{id:'street',after:'lesson-20'},{id:'jump',after:'lesson-22'},{id:'platform',after:'lesson-23'},{id:'stars',after:'lesson-24'},{id:'vsguard',after:'lesson-25'}];
+const RM_EX=[{id:'coins',after:'lesson-4'},{id:'subway',after:'lesson-5'},{id:'escape',after:'lesson-10'},{id:'tycoon',after:'lesson-10'},{id:'boss',after:'lesson-16'},{id:'street',after:'lesson-20'},{id:'jump',after:'lesson-22'},{id:'platform',after:'lesson-23'},{id:'stars',after:'lesson-24'},{id:'vsguard',after:'lesson-25'},{id:'market',after:'lesson-27'}];
 /* h 레슨 · t 단계(열) · req 먼저 하면 좋은 레슨(첫째 = 트리에서 이어지는 줄기, 나머지는 마우스를 올렸을 때만 점선) · why 이 단계에 두는 까닭 */
 const RM=[
  {h:'lesson-2',t:0,req:[],why:'모든 C# 스크립트의 출발점이에요. 값이 어떻게 바뀌는지 콘솔로 확인하는 법을 먼저 익혀 두면 이후 모든 레슨이 쉬워져요.'},
@@ -6804,6 +6807,8 @@ const RM=[
  {h:'lesson-23',t:4,req:['lesson-5','lesson-19'],why:'옆에서 보는 플랫포머를 리지드바디 2D · Raycast · 충돌 메서드로 만들어요. 주인공 이동 스크립트(레슨 5)를 물리로 바꾸는 단계예요.'},
  {h:'lesson-24',t:4,req:['lesson-4','lesson-13'],why:'프리팹을 플레이 중에 찍어 내고(Instantiate) 지우고(Destroy), 코루틴과 PlayerPrefs로 난이도와 기록을 다뤄요. 거의 모든 게임에 쓰이는 패턴이에요.'},
  {h:'lesson-25',t:3,req:['lesson-12'],why:'상태 그래프로 순찰 · 추격 · 잡음을 나누는 경비병 AI를 만들어요. 비주얼 스크립트에서 몬스터 AI를 짜는 표준 방법이에요.'},
+ {h:'lesson-26',t:3,req:['lesson-4','lesson-24'],why:'모은 것 · 위치 · 설정을 저장하고 이어하기를 만들어요. PlayerPrefs와 JSON 슬롯은 거의 모든 게임에 쓰이는 저장 방법이에요.'},
+ {h:'lesson-27',t:3,req:['lesson-17'],why:'3D 캐릭터의 몸통 · 팔 · 다리를 모션으로 움직이고, 키를 찍어 내 모션을 만들고, 스크립트로 바꾼 뒤 웹 게임 · 유니티로 내보내요.'},
 ].filter(r=>LESSONS.some(L=>L.hash===r.h));
 if(window.TI18N)TI18N.add({"추천 학습 로드맵":["Recommended learning roadmap","おすすめ学習ロードマップ","推荐学习路线图"],
  "분류와 상관없이 쉽고 중요한 것부터 차례로 이어져요. 카드를 누르면 소개가 보여요.":["Easy and important lessons first, regardless of category. Click a card for an overview.","分類に関係なく、やさしく大切なものから順につながります。カードを押すと紹介が表示されます。","不分类别，从简单重要的开始依次衔接。点击卡片查看简介。"],
@@ -6838,7 +6843,7 @@ const rmCatDots=L=>`<span class="rm-cd" aria-hidden="true">${(L.cats||[]).map(c=
    예제 카드는 앞 레슨(after)을 따라감 · 선은 양쪽 카드가 모두 보일 때만 밝게 */
 const RM_TP={'lesson-1':['ed','ui'],'lesson-2':['csb'],'lesson-3':['csb'],'lesson-4':['csb','ui'],'lesson-5':['csg'],'lesson-6':['anim'],'lesson-7':['ed'],'lesson-8':['csg','ed'],
  'lesson-9':['ui'],'lesson-10':['csg','ui'],'lesson-11':['vs'],'lesson-12':['vs','ui'],'lesson-13':['ed'],'lesson-14':['anim','csg'],'lesson-15':['fx'],'lesson-16':['csg','fx'],
- 'lesson-17':['ed'],'lesson-18':['csg'],'lesson-19':['phys'],'lesson-20':['csg','phys'],'lesson-21':['phys','csg'],'lesson-22':['csg'],'lesson-23':['phys','csg'],'lesson-24':['csg','fx'],'lesson-25':['vs']};
+ 'lesson-17':['ed'],'lesson-18':['csg'],'lesson-19':['phys'],'lesson-20':['csg','phys'],'lesson-21':['phys','csg'],'lesson-22':['csg'],'lesson-23':['phys','csg'],'lesson-24':['csg','fx'],'lesson-25':['vs'],'lesson-26':['csg'],'lesson-27':['anim','csg']};
 /* [묶음 키, 묶음 이름, [[값, 이름, 설명]]] */
 const TPG=[
  ['eng','엔진',[['2d','2D 게임','타일맵 · 스프라이트로 만드는 2D'],['3d','3D 엔진','3D 씬 · 메시 · 3D 물리 · 3인칭 카메라']]],
