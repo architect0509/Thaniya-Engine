@@ -190,7 +190,7 @@ function enToKo(code){
 const koTypes=s=>String(s||'').replace(/[A-Za-z_]\w*/g,w=>KO_TY_R[w]||KO_KW_R[w]||w);
 const CS_UIT=new Set(['RectTransform','Button','Text','Image','Slider','CanvasGroup','TMP_Text','TextMeshProUGUI']);
 /* 인스펙터 슬롯(오브젝트를 끌어다 놓는 칸)이 되는 필드 형식 — 컴포넌트 형식이면 그 오브젝트의 컴포넌트(예: PlayableDirector)를 씀 */
-const CS_OBJT=new Set(['GameObject','Transform','Light','Light2D','SpriteRenderer','MeshRenderer','Renderer','UIGroup','PlayableDirector','Animator','AudioSource','Volume','Rigidbody2D','BoxCollider2D','Collider2D','Rigidbody','BoxCollider','Collider','ParticleSystem',...CS_UIT]);
+const CS_OBJT=new Set(['Motion3D','GameObject','Transform','Light','Light2D','SpriteRenderer','MeshRenderer','Renderer','UIGroup','PlayableDirector','Animator','AudioSource','Volume','Rigidbody2D','BoxCollider2D','Collider2D','Rigidbody','BoxCollider','Collider','ParticleSystem',...CS_UIT]);
 /* 내가 만든 스크립트 형식(예: public PlayerHealth player;)도 오브젝트 슬롯 — 호스트가 CSHOST.isScriptType 으로 알려 줌 */
 const csKind=t=>CS_OBJT.has(t)||(typeof CSHOST.isScriptType==='function'&&/^[A-Z][\w]*$/.test(t)&&CSHOST.isScriptType(t))?'obj':t in CS_NUM?'num':t==='bool'?'bool':t==='string'?'str':t==='Vector2'||t==='Vector3'?'vec':t==='Color'?'color':'ref';
 function parseCS(code){

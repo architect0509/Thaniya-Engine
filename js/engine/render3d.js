@@ -97,13 +97,13 @@ const SHAPES={
 
 /* ---------------- 셰이더 ---------------- */
 const VS=`#version 300 es
-layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec2 aU;
+layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec2 aU;layout(location=3) in vec4 aC;
 uniform mat4 uVP,uM;uniform mat3 uNM;uniform vec4 uUV;
-out vec3 vW;out vec3 vN;out vec2 vU;
-void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=uNM*aN;vU=uUV.xy+aU*uUV.zw;gl_Position=uVP*w;}`;
+out vec3 vW;out vec3 vN;out vec2 vU;out vec4 vC;
+void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=uNM*aN;vU=uUV.xy+aU*uUV.zw;vC=aC;gl_Position=uVP*w;}`;
 const FS=`#version 300 es
 precision highp float;precision highp sampler2DShadow;
-in vec3 vW;in vec3 vN;in vec2 vU;out vec4 o;
+in vec3 vW;in vec3 vN;in vec2 vU;in vec4 vC;out vec4 o;
 uniform vec3 uCol;uniform float uGloss;uniform sampler2D uTex;uniform int uHasTex;uniform int uUnlit;
 uniform vec3 uCam;uniform vec3 uSkyT,uSkyH,uSkyG;uniform float uAmb;
 uniform int uNL;uniform vec4 uLP[8];uniform vec4 uLD[8];uniform vec4 uLC[8];
@@ -117,7 +117,7 @@ float shadow(vec3 w,vec3 n,vec3 L){
   return t/9.;
 }
 void main(){
-  vec4 base=vec4(lin(uCol),1.);
+  vec4 base=vec4(lin(uCol)*vC.rgb,1.);
   if(uHasTex==1){vec4 t=texture(uTex,vU);if(t.a<.5)discard;base*=vec4(lin(t.rgb),1.);}
   if(uUnlit==1){o=vec4(pow(base.rgb,vec3(1./2.2)),1.);return;}
   vec3 N=normalize(vN),V=normalize(uCam-vW);if(dot(N,V)<0.)N=-N;
@@ -184,20 +184,35 @@ function compile(gl,vs,fs){
 }
 const hex=(h,d)=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(h||''));if(!m)return d||[1,1,1];const n=parseInt(m[1],16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
 
-let okCache=null;
-function ok(){if(okCache!=null)return okCache;try{const c=document.createElement('canvas');okCache=!!c.getContext('webgl2')}catch(e){okCache=false}return okCache}
+/* WebGL2를 쓸 수 있는지: 된다는 결과만 기억 · 안 되면 2초마다 다시 확인 (GPU가 잠깐 멈췄다 돌아오는 경우) */
+let okCache=false,okAt=-1e9;
+function ok(){if(okCache)return true;const t=performance.now();if(t-okAt<2000)return false;okAt=t;
+  try{const c=document.createElement('canvas'),gl=c.getContext('webgl2');okCache=!!gl;if(gl){const e=gl.getExtension('WEBGL_lose_context');if(e)e.loseContext()}}catch(e){okCache=false}return okCache}
+/* 왜 안 되는지: 'none' = 브라우저에 WebGL2가 아예 없음 · 'blocked' = 있지만 지금 막힘(GPU 멈춤 · 그래픽 가속 꺼짐) */
+const why=()=>typeof WebGL2RenderingContext==='undefined'?'none':'blocked';
 
 function create(){
   const canvas=document.createElement('canvas');canvas.width=2;canvas.height=2;
   const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,premultipliedAlpha:false});
-  if(!gl)return null;
+  if(!gl){okCache=false;okAt=performance.now();return null}
+  /* GPU가 멈춰 그림판을 잃으면 lost=true → 쓰는 쪽이 새로 만듦 */
+  let lost=false;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;okCache=false;okAt=-1e9});
   const P=compile(gl,VS,FS),SKY=compile(gl,QUAD_VS,SKY_FS),GRID=compile(gl,GRID_VS,GRID_FS),DEP=compile(gl,DEPTH_VS,DEPTH_FS),OUT=compile(gl,QUAD_VS,OUTL_FS);
   /* 도형 버퍼 */
+  /* 도형 버퍼: 처음 쓸 때 만듦 · 3D 모델 부품처럼 나중에 SHAPES에 더한 도형도 (ver가 바뀌면 다시 올림) */
   const meshes={};
-  for(const k in SHAPES){const G=SHAPES[k].mk(),vao=gl.createVertexArray();gl.bindVertexArray(vao);
-    const buf=(data,loc,n)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0)};
-    buf(G.p,0,3);buf(G.n,1,3);buf(G.u,2,2);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(G.i),gl.STATIC_DRAW);
-    meshes[k]={vao,n:G.i.length}}
+  function meshOf(k){
+    const S=SHAPES[k];if(!S||!S.mk)return null;let me=meshes[k];const ver=S.ver||0;if(me&&me.ver===ver)return me;
+    const G=S.mk();if(!G||!G.p||!G.i||!G.i.length)return null;
+    const dyn=!!me,vao=me?me.vao:gl.createVertexArray();gl.bindVertexArray(vao);const bufs=me?me.bufs:{};
+    const buf=(name,data,loc,n)=>{let b=bufs[name];if(!data){if(b)gl.disableVertexAttribArray(loc);return}if(!b)b=bufs[name]=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data instanceof Float32Array?data:new Float32Array(data),dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0)};
+    buf('p',G.p,0,3);buf('n',G.n,1,3);buf('u',G.u,2,2);buf('c',G.c||null,3,4);
+    const n=G.i.length;let maxI=0;for(let i=0;i<n;i++)if(G.i[i]>maxI)maxI=G.i[i];
+    const big=maxI>65535,ib=bufs.i||(bufs.i=gl.createBuffer());gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?(G.i instanceof Uint32Array?G.i:new Uint32Array(G.i)):new Uint16Array(G.i),gl.STATIC_DRAW);
+    gl.bindVertexArray(null);me=meshes[k]={vao,n,ver,bufs,type:big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT};return me;
+  }
+  for(const k in SHAPES)if(!SHAPES[k].custom)meshOf(k);
+  gl.vertexAttrib4f(3,1,1,1,1);   /* 꼭짓점 색이 없는 도형은 흰색 */
   const qvao=gl.createVertexArray();gl.bindVertexArray(qvao);{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)}
   gl.bindVertexArray(null);
   /* 그림자 지도 */
@@ -248,7 +263,7 @@ function create(){
       shM=mul(ortho(-R,R,-R,R,.1,R*4),V);
       gl.bindFramebuffer(gl.FRAMEBUFFER,shFb);gl.viewport(0,0,SH,SH);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
       gl.useProgram(DEP.p);gl.uniformMatrix4fv(DEP.U.uVP,false,shM);
-      for(const it of items){if(it.cast===false||it.tex&&it.shape==='quad')continue;const me=meshes[it.shape];if(!me)continue;gl.uniformMatrix4fv(DEP.U.uM,false,it.M);gl.bindVertexArray(me.vao);gl.drawElements(gl.TRIANGLES,me.n,gl.UNSIGNED_SHORT,0)}
+      for(const it of items){if(it.cast===false||it.tex&&it.shape==='quad')continue;const me=meshOf(it.shape);if(!me)continue;gl.uniformMatrix4fv(DEP.U.uM,false,it.M);gl.bindVertexArray(me.vao);gl.drawElements(gl.TRIANGLES,me.n,me.type,0)}
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
     }
     /* 2) 하늘 */
@@ -269,11 +284,11 @@ function create(){
     gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,shTex);gl.uniform1i(U.uSh,1);gl.uniform1i(U.uHasSh,shM?1:0);gl.uniform1f(U.uShTex,SH);
     if(shM)gl.uniformMatrix4fv(U.uShM,false,shM);
     gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uTex,0);
-    for(const it of items){const me=meshes[it.shape];if(!me)continue;
+    for(const it of items){const me=meshOf(it.shape);if(!me)continue;
       gl.uniformMatrix4fv(U.uM,false,it.M);gl.uniformMatrix3fv(U.uNM,false,nm3(it.M));gl.uniform3fv(U.uCol,hex(it.color,[.8,.8,.82]));gl.uniform1f(U.uGloss,it.gloss==null?.2:it.gloss);
       const t=texOf(it.tex);gl.bindTexture(gl.TEXTURE_2D,t||white);gl.uniform1i(U.uHasTex,t?1:0);gl.uniform1i(U.uUnlit,it.unlit?1:0);
       gl.uniform4fv(U.uUV,it.uv||[0,0,1,1]);
-      gl.bindVertexArray(me.vao);gl.drawElements(gl.TRIANGLES,me.n,gl.UNSIGNED_SHORT,0)}
+      gl.bindVertexArray(me.vao);gl.drawElements(gl.TRIANGLES,me.n,me.type,0)}
     /* 4) 편집용 격자 */
     if(F.grid){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
       gl.useProgram(GRID.p);const S=Math.max(60,(F.gridFade||80));gl.uniformMatrix4fv(GRID.U.uVP,false,M.vp);gl.uniform3fv(GRID.U.uC,[Math.round(F.cam.pos[0]),0,Math.round(F.cam.pos[2])]);gl.uniform1f(GRID.U.uS,S);gl.uniform3fv(GRID.U.uCam,F.cam.pos);gl.uniform1f(GRID.U.uFade,S*.9);
@@ -281,13 +296,13 @@ function create(){
     /* 5) 선택 외곽선 */
     if(F.sel&&F.sel.size){const sel=items.filter(it=>F.sel.has(it.id));
       if(sel.length){const K=maskFor(W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,K.fb);gl.viewport(0,0,W,H);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);
-        gl.useProgram(DEP.p);gl.uniformMatrix4fv(DEP.U.uVP,false,M.vp);for(const it of sel){const me=meshes[it.shape];if(!me)continue;gl.uniformMatrix4fv(DEP.U.uM,false,it.M);gl.bindVertexArray(me.vao);gl.drawElements(gl.TRIANGLES,me.n,gl.UNSIGNED_SHORT,0)}
+        gl.useProgram(DEP.p);gl.uniformMatrix4fv(DEP.U.uVP,false,M.vp);for(const it of sel){const me=meshOf(it.shape);if(!me)continue;gl.uniformMatrix4fv(DEP.U.uM,false,it.M);gl.bindVertexArray(me.vao);gl.drawElements(gl.TRIANGLES,me.n,me.type,0)}
         gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.useProgram(OUT.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,K.tex);gl.uniform1i(OUT.U.uMask,0);
         gl.uniform2f(OUT.U.uPx,1/W,1/H);gl.uniform3fv(OUT.U.uC,hex(F.selColor||'#f28c28'));gl.bindVertexArray(qvao);gl.drawArrays(gl.TRIANGLES,0,6);gl.enable(gl.DEPTH_TEST)}}
     gl.bindVertexArray(null);
     return M;
   }
-  return{canvas,render,gl};
+  return{canvas,render,gl,lost:()=>lost||gl.isContextLost()};
 }
 /* 광선 ↔ 아이템 (로컬 경계 상자) · 가장 가까운 거리 */
 function hitItem(it,R){
@@ -300,5 +315,5 @@ function hitItem(it,R){
   /* 로컬 t → 세계 거리 */
   const lp=[o[0]+d[0]*t,o[1]+d[1]*t,o[2]+d[2]*t],wp=tp(it.M,lp);return Math.hypot(wp[0]-R.o[0],wp[1]-R.o[1],wp[2]-R.o[2]);
 }
-window.R3D={create,ok,math:MATH,shapes:SHAPES,hitItem,hex};
+window.R3D={create,ok,why,math:MATH,shapes:SHAPES,hitItem,hex};
 })();

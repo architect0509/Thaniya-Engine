@@ -397,6 +397,7 @@ window.TOUR={start:start,close:close,reset:function(){try{localStorage.removeIte
 /* 처음 열었을 때 한 번 */
 function auto(){
   if(seen())return;
+  if(window.THANIYA_GAME)return; /* 내보낸 웹 게임에서는 띄우지 않음 */
   if(window.top!==window)return;
   if(document.body.classList.contains('popbody'))return;
   var tries=0;

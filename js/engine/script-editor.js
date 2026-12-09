@@ -1630,6 +1630,8 @@ const EDHELP={
     ta.setRangeText(nv.slice(p0,e1),p0,e0,'end');ta.setSelectionRange(pos,pos);
     try{ac.mute=true;ta.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertFromPaste'}))}catch(_){ta.dispatchEvent(new Event('input',{bubbles:true}))}finally{ac.mute=false}
     try{acHide()}catch(_){}
+    /* 넣은 코드 영역(사각형)을 밝게 반짝여 알려 줌 — 스크롤이 끝난 뒤 */
+    const fs0=p0,fe0=e1;setTimeout(()=>{try{edCodeFlash(ta,fs0,fe0)}catch(_){}},30);
     /* 넣은 곳이 보이게 */
     try{const lh=parseFloat(csedWin(ta).getComputedStyle(ta).lineHeight)||20,ln=nv.slice(0,pos).split('\n').length-1,top=ln*lh;
       if(top<ta.scrollTop||top>ta.scrollTop+ta.clientHeight-2*lh){ta.scrollTop=Math.max(0,top-ta.clientHeight/3);ta.dispatchEvent(new Event('scroll'))}}catch(_){}
@@ -1683,7 +1685,18 @@ function edHelpHook(ta){
     if(ta.selectionStart!==ta.selectionEnd)return false;
     const v=ta.value,a=ta.selectionStart,ls=v.lastIndexOf('\n',a-1)+1,le0=v.indexOf('\n',a),le=le0<0?v.length:le0;
     const line=v.slice(ls,le),m=/^([ \t]*)(help|도움말)[ \t]*$/i.exec(line);
-    if(!m||a<ls+m[1].length+m[2].length)return false;
+    if(!m){   /* 코드가 있는 줄 끝에 help → 그 줄 설명 창 (오른쪽에 아무것도 없을 때만) */
+      const k=/^(.*?\S)([ \t]*)(help|도움말)[ \t]*$/i.exec(line);
+      if(!k||a<le-(line.length-line.replace(/[ \t]+$/,'').length)||a<ls+k[1].length+k[2].length+k[3].length)return false;
+      const code=k[1];
+      if(/[\p{L}\p{N}_]$/u.test(code)&&!k[2])return false;                 /* myhelp 같은 이름의 일부 */
+      if(/\/\//.test(code.replace(/"(?:\\.|[^"\\])*"/g,'""'))||((code.match(/(^|[^\\])"/g)||[]).length%2))return false;   /* 주석 · 글자 안 */
+      const s0=ls+k[1].length;ta.setRangeText('',s0,le,'end');ta.setSelectionRange(s0,s0);
+      try{ac.mute=true;ta.dispatchEvent(new Event('input',{bubbles:true}))}finally{ac.mute=false}
+      try{acHide()}catch(_){}
+      LINEHELP.open(ta,ls);return true;
+    }
+    if(a<ls+m[1].length+m[2].length)return false;
     const s=ls+m[1].length;ta.setRangeText('',s,le,'end');ta.setSelectionRange(s,s);
     try{ac.mute=true;ta.dispatchEvent(new Event('input',{bubbles:true}))}finally{ac.mute=false}
     EDHELP.open(ta);return true;
@@ -1692,8 +1705,166 @@ function edHelpHook(ta){
   ta.addEventListener('compositionend',()=>setTimeout(check,0));
   ta.addEventListener('keydown',e=>{if(e.key==='F1'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();e.stopPropagation();EDHELP.open(ta)}});
 }
+/* ======================================================================
+ *  ③ 넣은 코드 반짝이기 edCodeFlash(ta, 시작, 끝) — 그 글자들을 감싸는 사각형을 밝게 두 번 반짝인 뒤 사라짐
+ * ====================================================================== */
+function edTextW(cs,s){const c=edTextW.c||(edTextW.c=document.createElement('canvas').getContext('2d'));c.font=cs.font||(cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily);return c.measureText(String(s).replace(/\t/g,'    ')).width}
+function edCodeFlash(ta,s,e){
+  if(!ta||!ta.isConnected)return;
+  const v=ta.value;s=Math.max(0,Math.min(s,v.length));e=Math.max(s,Math.min(e,v.length));
+  while(s<e&&/\s/.test(v[s]))s++;while(e>s&&/\s/.test(v[e-1]))e--;if(e<=s)return;
+  const d=ta.ownerDocument,tw=csedWin(ta),cs=tw.getComputedStyle(ta),lh=parseFloat(cs.lineHeight)||21;
+  const l0=v.slice(0,s).split('\n').length-1,l1=v.slice(0,e).split('\n').length-1,L=v.split('\n');
+  let x0=Infinity,x1=0;
+  for(let i=l0;i<=l1;i++){const t=L[i]||'';if(!t.trim())continue;
+    const st=i===l0?s-(v.lastIndexOf('\n',s-1)+1):/^[ \t]*/.exec(t)[0].length,en=i===l1?e-(v.lastIndexOf('\n',e-1)+1):t.length;
+    x0=Math.min(x0,edTextW(cs,t.slice(0,st)));x1=Math.max(x1,edTextW(cs,t.slice(0,en)))}
+  if(!isFinite(x0))return;
+  const r=ta.getBoundingClientRect(),pl=parseFloat(cs.paddingLeft)||0,pt=parseFloat(cs.paddingTop)||0,pad=4;
+  if(!d.getElementById('edFlashCss')){const st=d.createElement('style');st.id='edFlashCss';st.textContent=
+    '.edflash{position:fixed;z-index:2147482980;pointer-events:none;overflow:hidden}'+
+    '.edflash i{position:absolute;border-radius:6px;border:1.5px solid rgba(255,214,77,.95);background:rgba(255,226,110,.26);box-shadow:0 0 0 2px rgba(255,214,77,.25),0 0 22px rgba(255,214,77,.55),inset 0 0 18px rgba(255,240,170,.35);animation:edflash 1.5s ease-out forwards}'+
+    '@keyframes edflash{0%{opacity:0;transform:scale(.985)}10%{opacity:1;transform:scale(1)}28%{opacity:.35}42%{opacity:1}70%{opacity:.85}100%{opacity:0}}'+
+    '@media (prefers-reduced-motion:reduce){.edflash i{animation:edflashR 1.2s ease-out forwards}@keyframes edflashR{0%,60%{opacity:1}100%{opacity:0}}}';d.head.append(st)}
+  const w=d.createElement('div');w.className='edflash';
+  w.style.left=r.left+'px';w.style.top=r.top+'px';w.style.width=r.width+'px';w.style.height=r.height+'px';
+  const b=d.createElement('i');
+  b.style.left=Math.round(pl+x0-ta.scrollLeft-pad)+'px';b.style.top=Math.round(pt+l0*lh-ta.scrollTop-2)+'px';
+  b.style.width=Math.round(x1-x0+pad*2)+'px';b.style.height=Math.round((l1-l0+1)*lh+4)+'px';
+  w.append(b);d.body.append(w);
+  const off=()=>{w.remove();ta.removeEventListener('scroll',off)};ta.addEventListener('scroll',off);setTimeout(off,1600);
+}
+window.edCodeFlash=edCodeFlash;
+
+/* ======================================================================
+ *  ④ 줄 설명 LINEHELP — 코드가 있는 줄 끝에 help(또는 도움말)를 치면 그 줄을 쉽게 풀어 주는 작은 창
+ *     · 한 줄 요약(이 줄이 하는 일) + 줄에 나온 낱말 설명(AC_DOC · 내 변수 · 숫자 · 글자)
+ * ====================================================================== */
+const LHS={win:null,ta:null};
+const lhStrip=c=>c.replace(/"(?:\\.|[^"\\])*"/g,'"…"').replace(/'(?:\\.|[^'\\])'/g,"'…'");
+const lhC=x=>'<code>'+csedEsc(x)+'</code>';
+/* 이 스크립트에서 만든 변수 · 함수 */
+function lhDecls(src){
+  const vars=new Map(),fns=new Set();
+  const T='(?:[A-Za-z_][\\w.]*(?:<[^>]*>)?(?:\\[\\])?)';
+  for(const m of src.matchAll(new RegExp('(?:^|[;{}\\n(,])\\s*(?:\\[[^\\]]*\\]\\s*)*(?:(?:public|private|protected|internal|static|readonly|const)\\s+)*('+T+')\\s+([A-Za-z_]\\w*)\\s*(?=[=;,)])','g'))){
+    if(['return','new','else','in','out','ref','using','case','goto','throw'].includes(m[1]))continue;if(!vars.has(m[2]))vars.set(m[2],m[1])}
+  for(const m of src.matchAll(/(?:void|[A-Za-z_][\w<>\[\]]*)\s+([A-Za-z_]\w*)\s*\([^)]*\)\s*\{?\s*$/gm))fns.add(m[1]);
+  return{vars,fns};
+}
+const LH_TY={int:'정수',float:'소수(실수)',double:'소수(실수)',bool:'참/거짓',string:'글자',Vector2:'2D 위치/방향',Vector3:'3D 위치/방향',GameObject:'게임 오브젝트',Transform:'위치 · 회전 · 크기',Rigidbody2D:'2D 물리 몸체',Rigidbody:'3D 물리 몸체',Animator:'애니메이터',AudioSource:'오디오 소스',Color:'색',Quaternion:'회전',char:'글자 한 개',long:'큰 정수',var:'(값을 보고 정하는 형식)'};
+const tyKo=t=>LH_TY[t]?t+' ('+LH_TY[t]+')':t;
+function lhSummary(line,src,D){
+  const t=line.trim(),c=lhStrip(t).replace(/\s*\/\/.*$/,'');let m;
+  if(/^\/\/|^\/\*|^\*/.test(t))return'주석이에요. 컴퓨터는 읽지 않고 사람이 읽으라고 남긴 설명이에요.';
+  if(c==='{')return'블록 { 의 시작이에요. 바로 위 줄(함수 · if · for …)에 딸린 코드가 여기서부터 } 까지예요.';
+  if(/^}\s*;?$/.test(c))return'블록 } 의 끝이에요. 짝이 되는 { 부터 여기까지가 한 묶음이에요.';
+  if(m=/^using\s+([\w.]+)\s*;/.exec(c))return lhC(m[1])+' 묶음(네임스페이스)에 있는 기능을 이 파일에서 이름만으로 쓰겠다는 뜻이에요.';
+  if(m=/^(?:public\s+)?class\s+(\w+)\s*(?::\s*(\w+))?/.exec(c))return lhC(m[1])+'이라는 스크립트(클래스)를 만들어요.'+(m[2]==='MonoBehaviour'?' MonoBehaviour를 이어받아서 게임 오브젝트에 붙여 쓸 수 있어요. 파일 이름과 같아야 해요.':'');
+  if(m=/^\[\s*(\w+)/.exec(c)){const d=AC_DOC[m[1]];return'속성 '+lhC('['+m[1]+']')+'이에요. 바로 아래 변수가 인스펙터에 어떻게 보일지 정해요.'+(d?' '+d[0]:'')}
+  const ev=/^(?:(?:public|private|protected|static|override|virtual|async)\s+)*(void|IEnumerator|[A-Za-z_][\w<>\[\]]*)\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*\{?$/.exec(c);
+  if(ev&&!['return','new','else'].includes(ev[1])){
+    const d=AC_DOC[ev[2]],ps=ev[3].trim()?ev[3].split(',').map(x=>x.trim().split(/\s+/)).map(x=>lhC(x[x.length-1])+'('+tyKo(x[x.length-2]||'')+')').join(', '):'';
+    if(d&&/호출|불려|부릅/.test(d[0]))return'유니티가 알아서 부르는 함수 '+lhC(ev[2]+'()')+'예요. '+d[0]+(ps?' 받는 값: '+ps+'.':'');
+    return lhC(ev[2]+'()')+'라는 함수를 만들어요. 다른 곳에서 '+lhC(ev[2]+'(…)')+'로 부르면 { } 안의 코드가 실행돼요.'+(ps?' 받는 값: '+ps+'.':'')+(ev[1]==='void'?' 돌려주는 값은 없어요(void).':ev[1]==='IEnumerator'?' 코루틴이에요 — StartCoroutine으로 시작하고 yield return으로 기다릴 수 있어요.':' 끝에서 '+lhC(ev[1])+' 형식 값을 return으로 돌려줘요.');
+  }
+  if(m=/^(?:\[[^\]]*\]\s*)*((?:(?:public|private|protected|static|readonly|const)\s+)*)([A-Za-z_][\w.]*(?:<[^>]*>)?(?:\[\])?)\s+([A-Za-z_]\w*)\s*(?:=\s*(.+?))?\s*;$/.exec(c)){
+    if(!['return','new','else','throw'].includes(m[2])){
+      const pub=/public/.test(m[1]),cst=/const/.test(m[1]);
+      return tyKo(m[2])+' 형식 변수 '+lhC(m[3])+'을(를) 만들어요'+(m[4]?' — 처음 값은 '+lhC(m[4])+'.':'.')+(cst?' const라서 값을 바꿀 수 없어요.':pub?' public이라 인스펙터에서 값을 바꿀 수 있어요.':'');
+    }
+  }
+  if(m=/^(?:\}\s*)?else\s+if\s*\((.*)\)\s*\{?$/.exec(c))return'바로 앞 if가 거짓이었을 때, '+lhC(m[1])+'이(가) 참이면 아래 코드를 실행해요.';
+  if(/^(?:\}\s*)?else\s*\{?$/.test(c))return'바로 앞 if(와 else if)가 모두 거짓일 때 아래 코드를 실행해요.';
+  if(m=/^if\s*\((.*)\)\s*(.*)$/.exec(c))return'조건 '+lhC(m[1])+'이(가) 참일 때만 '+(m[2]&&m[2]!=='{'?'뒤의 '+lhC(m[2].replace(/^\{\s*|\s*\}$/g,''))+'를 실행해요.':'아래 줄(또는 { } 안)을 실행해요.');
+  if(m=/^while\s*\((.*)\)/.exec(c))return lhC(m[1])+'이(가) 참인 동안 { } 안을 계속 되풀이해요. 언젠가 거짓이 되지 않으면 멈추지 않으니 조심해요.';
+  if(m=/^for\s*\(([^;]*);([^;]*);([^)]*)\)/.exec(c))return'반복문이에요. 처음에 '+lhC(m[1].trim())+', '+lhC(m[2].trim())+'인 동안 { } 안을 실행하고 한 번 돌 때마다 '+lhC(m[3].trim())+'.';
+  if(m=/^foreach\s*\(\s*(.+?)\s+in\s+(.+)\)/.exec(c))return lhC(m[2].trim())+' 안의 것을 하나씩 꺼내 '+lhC(m[1].trim().split(/\s+/).pop())+'에 담아 { } 안을 실행해요.';
+  if(m=/^switch\s*\((.*)\)/.exec(c))return lhC(m[1])+'의 값에 따라 맞는 case로 가요.';
+  if(m=/^case\s+(.+):/.exec(c))return'switch 값이 '+lhC(m[1])+'일 때 여기서부터 break까지 실행해요.';
+  if(/^break\s*;/.test(c))return'반복이나 switch에서 바로 빠져나가요.';
+  if(/^continue\s*;/.test(c))return'반복의 이번 차례를 건너뛰고 다음 차례로 가요.';
+  if(m=/^yield\s+return\s+(.+);/.exec(c))return'코루틴을 잠깐 멈추고 '+lhC(m[1])+(/WaitForSeconds/.test(m[1])?'만큼 기다린 뒤 다음 줄부터 이어가요.':' 다음에 이어가요.');
+  if(m=/^return\s*(.*);/.exec(c))return m[1]?'함수를 끝내고 '+lhC(m[1])+' 값을 돌려줘요.':'함수를 여기서 끝내요(아래 줄은 실행하지 않아요).';
+  if(m=/^([\w.\[\]]+)\s*(\+\+|--)\s*;$/.exec(c))return lhC(m[1])+'을(를) 1 '+(m[2]==='++'?'늘려요':'줄여요')+'.';
+  if(m=/^((?:[A-Za-z_][\w<>]*\s+)?)([\w.\[\]]+)\s*(=|\+=|-=|\*=|\/=)\s*(.+);$/.exec(c)){
+    const op={'=':'넣어요','+=':'더해요','-=':'빼요','*=':'곱해요','/=':'나눠요'}[m[3]],nv=m[1].trim();
+    return(nv&&nv!=='return'?tyKo(nv)+' 형식 변수 '+lhC(m[2])+'을(를) 만들고 ':lhC(m[2])+'에 ')+lhC(m[4])+(m[3]==='='?'을(를) 넣어요.':'을(를) '+op+'.');
+  }
+  if(m=/^([\w.<>\[\]]+)\s*\((.*)\)\s*;$/.exec(c)){const nm=m[1],last=nm.split('.').pop(),dd=AC_DOC[nm]||AC_DOC[last.replace(/<.*$/,'')];
+    return lhC(nm+'('+(m[2]?'…':'')+')')+'을(를) 불러서 실행해요.'+(dd?' '+dd[0]:D.fns.has(last)?' 이 스크립트에서 만든 함수예요.':'')}
+  return'C# 코드 한 줄이에요. 아래 낱말 설명을 참고하세요.';
+}
+function lhTerms(line,D){
+  const c=lhStrip(line).replace(/\/\/.*$/,''),out=[],seen=new Set();
+  const add=(k,txt)=>{if(seen.has(k)||out.length>=7)return;seen.add(k);out.push([k,txt])};
+  for(const m of c.matchAll(/([A-Za-z_]\w*)(?:\s*\.\s*([A-Za-z_]\w*))?(?:\s*\.\s*([A-Za-z_]\w*))?/g)){
+    const a=m[1],b=m[2],cc=m[3];
+    const ab=b&&(AC_DOC[a+'.'+b]),bD=b&&AC_DOC[b],aD=AC_DOC[a];
+    if(a==='KeyCode'&&b){add('KeyCode.'+b,'키보드 · 마우스 키 '+b+'예요.');continue}
+    if(ab)add(a+'.'+b,ab[0]);
+    else{
+      if(D.vars.has(a))add(a,'이 스크립트의 변수예요 · 형식 '+tyKo(D.vars.get(a))+'.');
+      else if(D.fns.has(a)&&!AC_DOC[a])add(a+'()','이 스크립트에서 만든 함수예요.');
+      else if(aD&&!/^(public|private|void|int|float|bool|string|new|return|if|else|var|this|true|false|null|static|class|using)$/.test(a))add(a,aD[0]);
+      if(b&&bD)add((D.vars.has(a)?a+'.':'')+b,bD[0]);
+    }
+    if(cc&&AC_DOC[cc])add(cc,AC_DOC[cc][0]);
+  }
+  const num=/(?<![\w.])(\d+\.?\d*)f\b/.exec(c);if(num)add(num[0],'뒤의 f는 소수(float) 숫자라는 표시예요.');
+  if(/"/.test(line))add('"…"','따옴표 안은 글자(문자열)예요. 화면에 보이거나 이름을 찾을 때 그대로 쓰여요.');
+  if(/==/.test(c))add('==','두 값이 같은지 비교해요 (= 하나는 넣기).');
+  if(/!=/.test(c))add('!=','두 값이 다른지 비교해요.');
+  if(/&&/.test(c))add('&&','그리고 — 양쪽이 모두 참이어야 참이에요.');
+  if(/\|\|/.test(c))add('||','또는 — 둘 중 하나만 참이어도 참이에요.');
+  if(/(^|[^=!<>])!(?!=)/.test(c))add('!','참/거짓을 뒤집어요 (아니다).');
+  if(/\?.*:/.test(c)&&!/^case/.test(c.trim()))add('? :','조건 ? 참일 때 값 : 거짓일 때 값.');
+  return out;
+}
+const LINEHELP={
+  isOpen(){return!!(LHS.win&&LHS.win.isConnected)},
+  close(back){const w=LHS.win,ta=LHS.ta;LHS.win=null;if(w){w.remove();if(w._off)w._off()}if(back&&ta&&ta.isConnected){try{ta.focus({preventScroll:true})}catch(_){}}},
+  open(ta,ls){
+    const d=ta.ownerDocument,tw=csedWin(ta);assistCss(d);this.close(false);try{EDHELP.close(false)}catch(_){}
+    const v=ta.value,le0=v.indexOf('\n',ls),line=v.slice(ls,le0<0?v.length:le0),D=lhDecls(v);
+    if(!line.trim())return;
+    LHS.ta=ta;
+    let sum='',terms=[];try{sum=lhSummary(line,v,D);terms=lhTerms(line,D)}catch(e){sum='C# 코드 한 줄이에요.'}
+    let hl='';try{hl=csHighlight(line.trim())}catch(_){hl=csedEsc(line.trim())}hl=hl.replace(/(\s|<br>)+$/,'');
+    if(!d.getElementById('lhCss')){const st=d.createElement('style');st.id='lhCss';st.textContent=
+      '.lhwin{width:min(440px,calc(100vw - 24px))}.lhwin .lhb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:9px;max-height:min(60vh,420px);overflow:auto}'+
+      '.lhwin pre{margin:0;padding:7px 9px;border-radius:8px;background:#131317;border:1px solid rgba(255,255,255,.08);font:12px/1.5 var(--f-mono,"JetBrains Mono",Consolas,monospace);white-space:pre-wrap;word-break:break-all}'+
+      '.lhwin .lhs{font-size:13px;line-height:1.55;color:#f4f4f7}.lhwin .lhs code,.lhwin .lht code{font:12px var(--f-mono,monospace);background:rgba(233,189,12,.12);color:#ffe08a;padding:0 4px;border-radius:4px}'+
+      '.lhwin .lht{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:12px;color:#c9c9d3;border-top:1px solid rgba(255,255,255,.08);padding-top:9px}.lhwin .lht code{white-space:nowrap;justify-self:start}'+
+      '.lhwin .lhf{color:#8b8b96;font-size:11px}';d.head.append(st)}
+    const w=d.createElement('div');w.className='aswin lhwin';w.setAttribute('role','dialog');w.setAttribute('aria-label',csedT('이 줄 설명'));
+    w.innerHTML='<div class="ashd"><span class="asic">?</span><b>'+csedEsc(csedT('이 줄 설명'))+'</b><small>help</small><span class="sp"></span><button class="asx" type="button" data-a="x" aria-label="'+csedEsc(csedT('닫기'))+'">✕</button></div>'+
+      '<div class="lhb"><pre class="hl">'+hl+'</pre><div class="lhs">'+sum+'</div>'+
+      (terms.length?'<div class="lht">'+terms.map(([k,t])=>'<code>'+csedEsc(k)+'</code><span>'+csedEsc(t)+'</span>').join('')+'</div>':'')+
+      '<div class="lhf">'+csedEsc(csedT('Esc 닫기 · 빈 줄에 help = 예시 코드 도움말 · F1'))+'</div></div>';
+    d.body.append(w);LHS.win=w;
+    /* 그 줄 바로 아래(공간이 없으면 위)에 */
+    const cs=tw.getComputedStyle(ta),lh=parseFloat(cs.lineHeight)||21,r=ta.getBoundingClientRect(),ln=v.slice(0,ls).split('\n').length-1;
+    const ly=r.top+(parseFloat(cs.paddingTop)||0)+ln*lh-ta.scrollTop;let x=r.left+(parseFloat(cs.paddingLeft)||0)+edTextW(cs,/^[ \t]*/.exec(line)[0])-ta.scrollLeft,y=ly+lh+4;
+    const W=w.offsetWidth,H=w.offsetHeight;if(y+H>tw.innerHeight-8)y=Math.max(8,ly-H-4);x=Math.max(8,Math.min(x,tw.innerWidth-W-8));
+    w.style.left=Math.round(x)+'px';w.style.top=Math.round(y)+'px';
+    /* 그 줄을 살짝 반짝여 어느 줄 설명인지 보여 줌 */
+    try{edCodeFlash(ta,ls,le0<0?v.length:le0)}catch(_){}
+    /* 끌어서 옮기기 · 닫기 */
+    const hd=w.querySelector('.ashd');hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const sx=e.clientX-w.offsetLeft,sy=e.clientY-w.offsetTop;const mv=ev=>{w.style.left=(ev.clientX-sx)+'px';w.style.top=(ev.clientY-sy)+'px'},up=()=>{tw.removeEventListener('pointermove',mv);tw.removeEventListener('pointerup',up)};tw.addEventListener('pointermove',mv);tw.addEventListener('pointerup',up)});
+    w.addEventListener('click',e=>{if(e.target.closest('[data-a="x"]'))this.close(true)});
+    const kd=e=>{if(e.key==='Escape'&&this.isOpen()){e.preventDefault();e.stopPropagation();this.close(true)}};
+    const pd=e=>{if(this.isOpen()&&!w.contains(e.target))this.close(false)};
+    const inp=()=>{if(this.isOpen())this.close(false)};
+    setTimeout(()=>{d.addEventListener('keydown',kd,true);d.addEventListener('pointerdown',pd,true);ta.addEventListener('input',inp)},0);
+    w._off=()=>{d.removeEventListener('keydown',kd,true);d.removeEventListener('pointerdown',pd,true);ta.removeEventListener('input',inp)};
+    try{ta.focus({preventScroll:true})}catch(_){}
+  }
+};
+window.LINEHELP=LINEHELP;
 /* ---- 번역 (영어 · 日本語 · 中文) ---- */
 if(window.TI18N)TI18N.add({
+ '이 줄 설명':['Explain this line','この行の説明','解释这一行'],'Esc 닫기 · 빈 줄에 help = 예시 코드 도움말 · F1':['Esc to close · help on an empty line = code examples · F1','Esc で閉じる・空行で help = コード例ヘルプ・F1','Esc 关闭 · 空行输入 help = 示例代码帮助 · F1'],
  '번역기':['Translator','翻訳機','翻译器'],'영어 이름 만들기':['Make English name','英語の名前を作る','生成英文名称'],'모두 선택':['Select all','すべて選択','全选'],
  'Shift+우클릭 = 브라우저 기본 메뉴':['Shift+right-click = browser menu','Shift+右クリック = ブラウザのメニュー','Shift+右键 = 浏览器菜单'],
  '이름 번역기':['Name translator','名前翻訳機','名称翻译器'],'코드 이름':['Code name','コード名','代码名称'],'오브젝트 이름':['Object name','オブジェクト名','对象名称'],
