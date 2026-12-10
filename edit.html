@@ -2625,7 +2625,7 @@ function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 $$('[data-ic]').forEach(el=>el.insertAdjacentHTML('afterbegin',ico(el.dataset.ic)));
 const APP_VER='v11.26-01';
-$('#brand').innerHTML='<a class="bhome" href="mypage.html" title="마이페이지로 (내 프로젝트)">'+ico('logo')+'Thaniya Engine</a><small class="bver" title="이 파일의 수정 버전 · 설정 > 정보">'+APP_VER+'</small>';
+$('#brand').innerHTML='<a class="bhome" href="mypage.html" title="마이페이지로">'+ico('logo')+'Thaniya Engine</a><small class="bver" title="이 파일의 수정 버전 · 설정 > 정보">'+APP_VER+'</small>';
 
 /* ===================== 에셋 ===================== */
 let assets=[], byN=new Map(), byId=new Map(), activeN=null, stamp=null, solidMode=false, palD=0,palE=32, expanded=new Set();

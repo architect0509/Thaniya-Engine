@@ -129,6 +129,7 @@ TI18N.add({
 "게임 오브젝트를 클릭해 배치하고, 이동 도구(W)로 선택·이동한다.":["Click to place game objects, and select/move them with the Move tool (W).", "クリックしてゲームオブジェクトを配置し、移動ツール (W) で選択・移動します。", "点击放置游戏对象，用移动工具 (W) 选择和移动。"],
 "UI 요소를 클릭해 배치하고, 끌어서 이동하며 모서리 핸들로 크기를 바꾼다. 점선 사각형이 UI 캔버스이고 플레이 화면 위에 겹쳐 표시된다.":["Click to place UI elements, drag to move them, and resize with the corner handles. The dashed rectangle is the UI canvas, overlaid on the play screen.", "クリックして UI 要素を配置し、ドラッグで移動、角のハンドルでサイズを変えます。点線の四角形が UI キャンバスで、プレイ画面の上に重ねて表示されます。", "点击放置 UI 元素，拖动可移动，用角上的手柄调整大小。虚线矩形是 UI 画布，会叠加显示在游戏画面上。"],
 "마이페이지로 (내 프로젝트)":["Go to My Page (my projects)", "マイページへ（マイプロジェクト）", "前往我的页面（我的项目）"],
+"마이페이지로":["Go to My Page", "マイページへ", "前往我的页面"],
 "이 파일의 수정 버전 · 설정 > 정보":["Revision of this file · Settings > About", "このファイルの改訂版 · 設定 > 情報", "此文件的修订版本 · 设置 > 关于"],
 "기본":["Default", "既定", "默认"],
 "저장할 에셋 변경 사항이 없습니다":["No asset changes to save", "保存するアセットの変更はありません", "没有需要保存的素材更改"],
